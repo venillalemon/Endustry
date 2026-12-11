@@ -1,0 +1,15 @@
+{
+  "game": "endfield-1.7",
+  "nodes": [
+    {"id": "pump",      "type": "machine", "recipe": "pump:pump_1:item_liquid_water"},
+    {"id": "planter",   "type": "machine", "recipe": "planter_plant_grass_1_1"},
+    {"id": "collector", "type": "machine", "recipe": "seedcollector_plant_grass_1_1"},
+    {"id": "store",     "type": "depot_in"}
+  ],
+  "links": [
+    {"source": "pump",      "target": "planter"},
+    {"source": "planter",   "target": "collector"},
+    {"source": "planter",   "target": "store"},
+    {"source": "collector", "target": "planter"}
+  ]
+}

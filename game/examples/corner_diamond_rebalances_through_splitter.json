@@ -1,0 +1,36 @@
+{
+  "game": "endfield-1.7",
+  "nodes": [
+    {"id": "ore", "type": "depot_out", "item": "item_iron_ore"},
+    {"id": "furnace", "type": "machine", "recipe": "furnance_iron_nugget_1"},
+    {"id": "nugget_split", "type": "splitter"},
+    {"id": "parts1", "type": "machine", "recipe": "component_iron_cmpt_1"},
+    {"id": "parts2", "type": "machine", "recipe": "component_iron_cmpt_1"},
+    {"id": "parts_join", "type": "converger"},
+    {"id": "bottle_shaper", "type": "machine", "recipe": "shaper_iron_bottle_1"},
+    {"id": "filler", "type": "machine", "recipe": "filling_bottled_iron_grass_1"},
+    {"id": "packer", "type": "machine", "recipe": "tools_proc_food_4_1"},
+    {"id": "drink_store", "type": "depot_in"},
+    {"id": "grass", "type": "depot_out", "item": "item_plant_grass_1"},
+    {"id": "grass_grinder", "type": "machine", "recipe": "grinder_plant_grass_powder_1_1"},
+    {"id": "pool", "type": "machine", "recipe": "pool_liquid_plant_grass_1_1"},
+    {"id": "water_pump", "type": "machine", "recipe": "pump:pump_2:item_liquid_water"}
+  ],
+  "links": [
+    {"source": "ore", "target": "furnace"},
+    {"source": "furnace", "target": "nugget_split"},
+    {"source": "nugget_split", "target": "parts1"},
+    {"source": "parts1", "target": "parts_join"},
+    {"source": "parts_join", "target": "packer"},
+    {"source": "packer", "target": "drink_store"},
+    {"source": "nugget_split", "target": "parts2"},
+    {"source": "parts2", "target": "parts_join"},
+    {"source": "nugget_split", "target": "bottle_shaper"},
+    {"source": "bottle_shaper", "target": "filler"},
+    {"source": "filler", "target": "packer"},
+    {"source": "grass", "target": "grass_grinder"},
+    {"source": "grass_grinder", "target": "pool"},
+    {"source": "pool", "target": "filler"},
+    {"source": "water_pump", "target": "pool"}
+  ]
+}

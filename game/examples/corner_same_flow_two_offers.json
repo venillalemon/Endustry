@@ -1,0 +1,11 @@
+{
+  "game": "endfield-1.7",
+  "nodes": [
+    {"id": "planter",   "type": "machine", "recipe": "planter_plant_moss_3_1"},
+    {"id": "collector", "type": "machine", "recipe": "seedcollector_plant_moss_3_1"}
+  ],
+  "links": [
+    {"source": "planter",   "target": "collector"},
+    {"source": "collector", "target": "planter"}
+  ]
+}

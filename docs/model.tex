@@ -1,0 +1,212 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[leqno]{amsmath}
+\usepackage{amsthm,needspace}
+\usepackage{amssymb,microtype}
+\makeatletter
+\renewcommand{\tagform@}[1]{\maketag@@@{\textbf{(\ignorespaces#1\unskip)}}}
+\makeatother
+\usepackage{xcolor}
+\definecolor{refblue}{HTML}{214D79}
+\usepackage[colorlinks=true,linkcolor=refblue,pdfusetitle,bookmarksnumbered=true]{hyperref}
+
+% Keep the full parenthesized reference inside the clickable area.
+\renewcommand{\eqref}[1]{\hyperref[#1]{\textup{(\ref*{#1})}}}
+\newcommand{\Erules}{\hyperref[eq:a]{\textup{(E)}}}
+\newcommand{\In}{\mathrm{In}}
+\newcommand{\Out}{\mathrm{Out}}
+\newcommand{\capv}{\mathrm{cap}}
+\newcommand{\EM}{E_{\mathrm M}}
+\newcommand{\EZ}{E_0}
+\newtheorem{theorem}{Theorem}
+
+\title{Steady-State Flow in a Production Line}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Production line model}
+
+In \emph{Arknights: Endfield}, the Automated Industry Complex (AIC) is the factory system with which the player automatically produces gear, explosives, batteries, tactical items, and other materials.\footnote{Official description: \url{https://endfield.gryphline.com/en-us}.} Players build production lines in AIC area, and a production line consists of machines joined by belts and pipes. 
+
+Each machine runs a recipe: in one cycle it consumes fixed quantities of items at its inputs and produces fixed quantities at its outputs. We can show them in a diagram
+$$
+x\mathrm{A}+y\mathrm{B}\to z\mathrm{C}+w\mathrm{D}, \quad s\;\mathrm{times/min}.
+$$
+
+Splitters and mergers divide and combine the streams on belts and pipes. Raw materials enter a line from mining machines or from the depot, and products are returned to the depot, where they are used or supplied to outposts (for regional stock bills). We model the whole production line and compute its steady state: the flow on every belt and pipe, the rate at which every facility runs, and the production rate of each industrial products.
+
+\subsection{Machines and flows}
+
+We model the production line as a directed graph $G=(N,E)$, the \emph{material flow graph}. The nodes $N$ are the machines, splitters, and mergers. The edges $E$ are the belts and pipes, each pointing in the direction of material flow. We write $\In(n)$ and $\Out(n)$ for the sets of incoming and outgoing edges at node $n\in N$. Each machine port is connected to exactly one edge, so we use the edge itself to identify the port. 
+
+In one cycle, machine $n$ consumes $\alpha_{n,i}$ items at input $i$ and produces $\beta_{n,j}$ items at output $j$. At full speed it completes $X_n$ cycles per minute:
+$$
+\sum_{i\in\In(n)}\alpha_{n,i}\mathrm{Input}_i\to\sum_{j\in\Out(n)}\beta_{n,i}\mathrm{Output}_j,\quad s\;\mathrm{times/min}\;(s\leq X_n).
+$$
+
+Each edge $e\in E$ carries two quantities. The offer $o_e$ is the rate at which items can be sent along $e$ if everything sent is accepted at the receiving end. The acceptance rate $a_e$ is the rate at which items can be received along $e$ if the supply at the sending end is unlimited. Both rates account for the capacity of $e$ and hence are at most $\capv_e$. The node at the tail of $e$ determines $o_e$, and the node at its head determines $a_e$, each from the offers and acceptance rates on its other edges. The form of the rule depends on the node type.
+
+To find how much material a machine can accept at input $i$, suppose that input has ample supply. The other inputs and all the outputs then determine how fast the machine can run, up to its full speed $X_n$. Multiplying this rate by $\alpha_{n,i}$ and applying the capacity limit on edge $i$ gives the upper bound on $a_i$. Similarly, to find the offer at output $j$, suppose everything produced at that port can be carried away. We take the minimum over an empty set to be $+\infty$. For a machine $n$,
+\begin{align}
+a_i &\le \min\!\left(\capv_i,\ \alpha_{n,i}
+ \min\!\left(X_n,\ \min_{k\in\In(n)\setminus\{i\}}\frac{o_k}{\alpha_{n,k}},
+                    \ \min_{j\in\Out(n)}\frac{a_j}{\beta_{n,j}}\right)\right),
+ &&(i\in\In(n)) \tag{E1}\label{eq:a}\\
+o_j &\le \min\!\left(\capv_j,\ \beta_{n,j}
+ \min\!\left(X_n,\ \min_{i\in\In(n)}\frac{o_i}{\alpha_{n,i}},
+                    \ \min_{k\in\Out(n)\setminus\{j\}}\frac{a_k}{\beta_{n,k}}\right)\right).
+ &&(j\in\Out(n)) \tag{E2}\label{eq:o}
+\end{align}
+
+The actual flow and machine rate must also account for the port we temporarily left out:
+\begin{align}
+ f_e &\le \min(o_e,a_e), &&(e\in E) \tag{F}\label{eq:f}\\
+ x_n &\le \min\!\left(X_n,\ \min_{i\in\In(n)}\frac{o_i}{\alpha_{n,i}},
+                          \ \min_{j\in\Out(n)}\frac{a_j}{\beta_{n,j}}\right).
+ &&(\forall\ \text{machine } n) \tag{X}\label{eq:x}
+\end{align}
+The model assumes that equipment runs as fast as conditions allow. At steady state, the inequalities above and those in the splitter and merger rules below therefore hold with equality. For example, if even one input cannot keep up with consumption at full speed, the machine's steady-state rate falls below $X_n$.
+
+\subsection{Splitters and mergers}
+
+A splitter has one incoming edge $i$ and one or more outputs. Incoming material is divided equally among the outputs as long as each can accept its share. Once an output reaches its acceptance limit, the remaining material is divided equally among the other outputs.
+
+Consider a splitter offered $10$ items per minute. Its two outputs can accept $2$ and $9$ items per minute, respectively, and the edge capacities are large enough to impose no further limit. The first output could receive $5$ items per minute if it could accept that many. It actually takes only $2$, leaving $8$ for the second output. Thus the actual output flows are $2$ and $8$, whereas the rates the splitter can offer at the two ports are $5$ and $8$. This distinction explains why we calculate a separate water level for each output.
+
+To compute the water level $L_{n,j}$ at output $j$, temporarily lift the acceptance limit at that port. At level $L$, every other output $k$ takes $\min(a_k,L)$, leaving exactly $L$ for $j$. These amounts must sum to the upstream offer $o_i$. Thus
+\begin{align}
+ a_i &\le \min\!\left(\capv_i,\ \sum_{k\in\Out(n)}a_k\right), &&(\text{splitter } n,\ \In(n)=\{i\}) \tag{E3}\label{eq:sa}\\
+ o_j &\le \min(\capv_j,L_{n,j}), &&(\text{splitter } n,\ j\in\Out(n)) \tag{E4}\label{eq:so}\\
+ o_i &= L_{n,j}+\sum_{k\in\Out(n)\setminus\{j\}}\min(a_k,L_{n,j}). &&(\text{splitter } n,\ \In(n)=\{i\},\ j\in\Out(n)) \tag{E5}\label{eq:sl}
+\end{align}
+The right-hand side of \eqref{eq:sl} increases continuously and strictly from zero to infinity as $L_{n,j}$ increases, so the water level is unique.
+
+A merger has one outgoing edge $j$ and one or more inputs. The inputs share the downstream acceptance rate equally. If an input cannot supply its share, the unused portion is divided equally among the remaining inputs. To compute the water level at input $i$, temporarily lift the limit on its offer and retain the offers $o_k$ at all other inputs. Thus
+\begin{align}
+ o_j &\le \min\!\left(\capv_j,\ \sum_{k\in\In(n)}o_k\right), &&(\text{merger } n,\ \Out(n)=\{j\}) \tag{E6}\label{eq:mo}\\
+ a_i &\le \min(\capv_i,L_{n,i}), &&(\text{merger } n,\ i\in\In(n)) \tag{E7}\label{eq:ma}\\
+ a_j &= L_{n,i}+\sum_{k\in\In(n)\setminus\{i\}}\min(o_k,L_{n,i}). &&(\text{merger } n,\ \Out(n)=\{j\},\ i\in\In(n)) \tag{E8}\label{eq:ml}
+\end{align}
+We write \Erules{} for the eight rules \eqref{eq:a}--\eqref{eq:ml}. All variables are nonnegative. Given $o,a,L$ satisfying \Erules{} with equality, taking equality in \eqref{eq:f} and \eqref{eq:x} determines $f$ and $x$.
+
+\Needspace{12\baselineskip}
+\section{Flow conservation at steady state}
+
+\begin{theorem}\label{thm:conservation}
+If \Erules{}, \eqref{eq:f}, and \eqref{eq:x} hold with equality, the flows at each machine's ports agree with its recipe, and total inflow equals total outflow at each splitter and merger. These are \eqref{eq:cm} and \eqref{eq:cs}, respectively:
+\begin{align}
+ f_i &= \alpha_{n,i}x_n,\qquad f_j = \beta_{n,j}x_n,
+ &&(\textup{machine } n,\ i\in\In(n),\ j\in\Out(n)) \tag{M}\label{eq:cm}\\
+ \sum_{i\in\In(n)} f_i &= \sum_{j\in\Out(n)} f_j. &&(\textup{splitter or merger } n) \tag{K}\label{eq:cs}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+The capacity of each edge bounds both its offer and its acceptance rate, so
+\begin{equation}
+ o_e\le\capv_e,\qquad a_e\le\capv_e.\qquad(e\in E)\label{eq:cap}
+\end{equation}
+Consider input $i$ of a machine. Substitute \eqref{eq:a} into $f_i=\min(o_i,a_i)$. Since $o_i\le\capv_i$, we can drop $\capv_i$ from the minimum. Dividing by $\alpha_{n,i}$ gives
+\[
+ \frac{f_i}{\alpha_{n,i}}=
+ \min\!\left(\frac{o_i}{\alpha_{n,i}},\ X_n,\
+        \min_{k\in\In(n)\setminus\{i\}}\frac{o_k}{\alpha_{n,k}},\
+        \min_{j\in\Out(n)}\frac{a_j}{\beta_{n,j}}\right)=x_n.
+\]
+The first term restores the input omitted in \eqref{eq:a}. For output $j$, substitute \eqref{eq:o} into $f_j=\min(o_j,a_j)$ and use $a_j\le\capv_j$ to drop the capacity term. The same calculation gives $f_j/\beta_{n,j}=x_n$.
+
+Now consider a splitter with incoming edge $i$. By \eqref{eq:sa}, \eqref{eq:so}, and \eqref{eq:cap},
+\[
+ f_i=\min\!\left(o_i,\sum_k a_k\right),\qquad f_j=\min(a_j,L_{n,j}).
+\]
+We distribute $f_i$ among the outputs subject to their acceptance limits and check that output $j$ receives exactly $f_j$. All sums in this part of the proof range over outputs.
+
+If $o_i\ge\sum_k a_k$, each output $k$ can receive its full acceptance rate $a_k$. Indeed, for any output $j$, substituting $a_j$ for the water level on the right of \eqref{eq:sl} gives a value at most $\sum_k a_k\le o_i$. Strict monotonicity implies $L_{n,j}\ge a_j$, so $f_j=a_j$. Summing gives $\sum_j f_j=f_i$.
+
+If $o_i<\sum_k a_k$, choose $L^*$ such that $\sum_k\min(a_k,L^*)=o_i$. Such a level exists because the sum is continuous and increases from $0$ to $\sum_k a_k$. For an output with $a_j\ge L^*$, setting $L_{n,j}=L^*$ satisfies \eqref{eq:sl}, so $L^*$ is its unique water level. For an output with $a_j<L^*$, substitute $a_j$ for the water level on the right of \eqref{eq:sl}. Each term is at most the amount assigned to the corresponding output at the common level $L^*$. The sum is therefore at most $o_i$, which implies $L_{n,j}\ge a_j$. In both cases the actual flow is $\min(a_j,L^*)$. Summing gives $\sum_j f_j=o_i=f_i$.
+
+Interchanging incoming and outgoing edges and swapping $o$ with $a$ turns the splitter equations into the merger equations. The same argument therefore proves \eqref{eq:cs} for a merger.
+\end{proof}
+
+\section{From the material flow graph to the dependency graph}
+
+In the material flow graph $G=(N,E)$, each edge joins two distinct nodes, and multiple edges may join the same pair of nodes.
+
+For walks and cycles in $G$, we disregard edge directions. A \emph{walk} is a sequence of edges traversed end to end. For $r\ge 2$, a \emph{cycle} consists of $r$ distinct edges $e_1,\dots,e_r$ and $r$ distinct nodes $n_1,\dots,n_r$, where $e_t$ joins $n_t$ to $n_{t+1}$ for $t=1,\dots,r$, with $n_{r+1}=n_1$. In particular, two edges joining the same pair of nodes form a cycle of length two. If $G$ has no cycles, it is a \emph{forest}.
+
+Each edge $e$ carries two variables. The rule at its tail determines $o_e$, and the rule at its head determines $a_e$. The \emph{dependency graph} $H=(V,D)$ has these variables as its vertices, $V=\{o_e,a_e:e\in E\}$, so $|V|=2|E|$. Its arc set $D$ contains $(x,y)$, written $x\to y$, whenever the variable $x$ appears on the right-hand side of the rule for $y$. We use \emph{arc} for an element of $D$ and reserve \emph{edge} for $E$.
+
+Water levels do not need vertices of their own. By \eqref{eq:sl}, $o_i$ and the acceptance rates $a_k$ at the other outputs uniquely determine $L_{n,j}$. After eliminating the water level, these are precisely the variables on the right-hand side of \eqref{eq:so}. The same reasoning applies to \eqref{eq:ma} and \eqref{eq:ml}. We can now read off all the arcs from \Erules{}.
+\begin{itemize}
+\item \textbf{Machine $n$.} For each $i\in\In(n)$, rule \eqref{eq:a} gives $o_k\to a_i$ for $k\in\In(n)$ with $k\ne i$, and $a_j\to a_i$ for $j\in\Out(n)$. For each $j\in\Out(n)$, rule \eqref{eq:o} gives $o_i\to o_j$ for $i\in\In(n)$, and $a_k\to o_j$ for $k\in\Out(n)$ with $k\ne j$.
+\item \textbf{Splitter $n$ with incoming edge $i$.} Rule \eqref{eq:sa} gives $a_k\to a_i$ for $k\in\Out(n)$. For each $j\in\Out(n)$, rules \eqref{eq:so} and \eqref{eq:sl} give $o_i\to o_j$, and $a_k\to o_j$ for $k\in\Out(n)$ with $k\ne j$.
+\item \textbf{Merger $n$ with outgoing edge $j$.} Rule \eqref{eq:mo} gives $o_k\to o_j$ for $k\in\In(n)$. For each $i\in\In(n)$, rules \eqref{eq:ma} and \eqref{eq:ml} give $a_j\to a_i$, and $o_k\to a_i$ for $k\in\In(n)$ with $k\ne i$.
+\end{itemize}
+
+All three node types give the same pattern of arcs. Of the two variables on each edge incident to $n$, one is determined by $n$ and the other by the opposite endpoint. On an incoming edge $i$, $n$ determines $a_i$ and the opposite endpoint determines $o_i$. On an outgoing edge $j$, $n$ determines $o_j$ and the opposite endpoint determines $a_j$. Thus, for each ordered pair of distinct edges $e,e'$ incident to $n$, there is an arc from the variable on $e$ determined by the opposite endpoint to the variable on $e'$ determined by $n$. These are all the arcs contributed by $n$. A node incident to $d$ edges contributes $d(d-1)$ arcs. There is no arc between $o_e$ and $a_e$ on the same edge.
+
+For example, consider a machine $n$ with incoming edges $1,2$ and outgoing edge $3$. The other endpoint of each edge is a machine connected only to that edge. Machine $n$ determines $a_1,a_2,o_3$, and the three other machines determine $o_1,o_2,a_3$. The dependency graph has six arcs:
+\[
+ o_1\to a_2,\quad o_1\to o_3,\qquad o_2\to a_1,\quad o_2\to o_3,\qquad a_3\to a_1,\quad a_3\to a_2.
+\]
+The vertices $o_1,o_2,a_3$ have no incoming arcs. Each is determined by a machine with only one incident edge, so its rule involves only constants. For example, $o_1=\min(\capv_1,\beta X)$, where $\beta$ is the number of items produced per cycle and $X$ is the full operating rate of the machine at the tail of edge $1$. We can compute these three variables first, then follow the six arcs to compute the other three. Theorem~\ref{thm:forest} characterizes when such an ordering exists.
+
+\begin{theorem}\label{thm:forest}
+The dependency graph $H$ is a directed acyclic graph (DAG) if and only if the material flow graph $G$ is a forest.
+\end{theorem}
+
+\begin{proof}
+First suppose $G$ is a forest. Each variable $x\in V$ lies on an edge $e$ and is determined at one endpoint of $e$. Delete $e$ from $G$, and let $B(x)$ be the set of nodes still joined to that endpoint by a walk, together with the endpoint itself.
+
+The other endpoint of $e$ is not in $B(x)$. Otherwise, there would be a walk between the two endpoints of $e$ that does not use $e$. We could choose such a walk with no repeated nodes. Together with $e$, it would form a cycle, contradicting the assumption that $G$ is a forest.
+
+Consider an arc $x\to y$, contributed by a node $n$. Then $x$ lies on an edge $e$ incident to $n$ and is determined at the opposite endpoint of $e$, while $y$ is determined at $n$ on another edge $e'\ne e$ incident to $n$. Thus $n\notin B(x)$, and $B(y)$ consists of the nodes reachable from $n$ without using $e'$. For any $w\in B(x)$, take a walk from $w$ to the opposite endpoint of $e$ avoiding $e$. Every node on this walk belongs to $B(x)$, so the walk never visits $n$. In particular it does not use $e'$, which is incident to $n$. Appending $e$ gives a walk from $w$ to $n$ that still avoids $e'$. Hence $w\in B(y)$. Moreover, $n\in B(y)$ whereas $n\notin B(x)$, so
+\[
+ |B(y)|\ge |B(x)|+1.
+\]
+The size of $B$ increases strictly along every arc. Following arcs can therefore never bring us back to the starting variable, and $H$ is a DAG.
+
+Conversely, suppose $G$ contains a cycle with edges $e_1,\dots,e_r$ and nodes $n_1,\dots,n_r$ as above. Let $x_t$ be the variable on $e_t$ determined by $n_t$. At node $n_{t+1}$, the edges $e_t$ and $e_{t+1}$ are distinct. The variable $x_t$ on $e_t$ is determined at its opposite endpoint, while $x_{t+1}$ on $e_{t+1}$ is determined at $n_{t+1}$. Hence $x_t\to x_{t+1}$, with subscripts taken modulo $r$ and $x_{r+1}=x_1$. The variables $x_t$ are distinct because they lie on distinct edges. Thus
+\[
+ x_1\to x_2\to\cdots\to x_r\to x_1
+\]
+is a directed cycle in $H$, so $H$ is not a DAG.
+\end{proof}
+
+\section{The solver's optimization problem}
+
+The implementation is in \texttt{backend/src/ark\_solver}. If only one steady state is needed, any solution of \Erules{} with equality suffices. The implementation can retain the equality in \eqref{eq:x} to obtain machine rates directly and recover edge flows from \eqref{eq:f}. When the same graph admits multiple steady states, we can compare their aggregate flow by solving twice with objective $\sum_{e\in E} f_e$, once to maximize it and once to minimize it. Each edge flow is counted once.
+
+The formulation in \texttt{milp.py} uses \eqref{eq:cm} to reduce the number of flow variables. Let $\EM\subseteq E$ be the set of edges with a machine at one or both ends, and let $\EZ=E\setminus\EM$. For $e\in\EM$, choose an incident machine $n(e)$ and let $c_e$ be the number of items consumed or produced per cycle at that port. If both endpoints are machines, \eqref{eq:cm} gives the same flow at either end. We therefore need an explicit variable $f_e$ only for $e\in\EZ$. In the objective and conservation constraints, write
+\[
+ \varphi_e=\begin{cases}
+ c_e x_{n(e)}, & e\in\EM,\\
+ f_e, & e\in\EZ.
+ \end{cases}
+\]
+With $o,a,L,x$ and the flows $f$ on $\EZ$ as nonnegative variables, the full optimization problem is
+\[
+\begin{aligned}
+ &\max\ \text{or}\ \min && \sum_{e\in E}\varphi_e\\
+ &\text{subject to} && \text{\Erules{} and \eqref{eq:x} with equality},\\
+ & && f_e=\min(o_e,a_e) &&(e\in\EZ),\\
+ & && \sum_{i\in\In(n)}\varphi_i=\sum_{j\in\Out(n)}\varphi_j
+    &&\text{(splitter or merger $n$)}.
+\end{aligned}
+\]
+By \hyperref[thm:conservation]{Theorem~\ref*{thm:conservation}}, $\varphi_e=\min(o_e,a_e)$. Every steady state satisfies the conservation constraint in the last line. Including it explicitly helps the solver narrow its search.
+
+\subsection{Linearizing the minimum}
+In \eqref{eq:a} and \eqref{eq:o}, first distribute the positive recipe coefficient over the inner minimum. For example, the candidates in \eqref{eq:a} become $\capv_i$, $\alpha_{n,i}X_n$, the terms $(\alpha_{n,i}/\alpha_{n,k})o_k$ for the other inputs, and the terms $(\alpha_{n,i}/\beta_{n,j})a_j$ for all outputs. If the capacity is $+\infty$, omit that candidate. In each sum in \eqref{eq:sl} and \eqref{eq:ml}, introduce a separate auxiliary variable $p$ for each two-term minimum.
+
+For each resulting equality $y=\min_r t_r$, replace any constant candidates by their smallest value $c$. If only one candidate remains, write the equality directly. Otherwise, introduce a binary variable $z_r$ for each remaining candidate and impose $\sum_r z_r=1$. For every nonconstant candidate, impose
+\[
+ y\le t_r,\qquad y\ge t_r-U_r(1-z_r).
+\]
+Here $U_r$ is a finite upper bound on $t_r$, computed in \texttt{model.py} from the variable bounds and coefficients. If there is a constant candidate $c$, also impose $y\le c$ and $y\ge c z_c$. These constraints bound $y$ above by every candidate and force it to equal the selected one. The selected value must therefore be the minimum.
+\end{document}

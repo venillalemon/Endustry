@@ -1,0 +1,20 @@
+{
+  "game": "endfield-1.7",
+  "nodes": [
+    {"id": "ore",      "type": "depot_out", "item": "item_iron_ore"},
+    {"id": "furnace",  "type": "machine", "recipe": "furnance_iron_nugget_1"},
+    {"id": "split",    "type": "splitter"},
+    {"id": "fitting",  "type": "machine", "recipe": "component_iron_cmpt_1"},
+    {"id": "shaper",   "type": "machine", "recipe": "shaper_iron_bottle_1"},
+    {"id": "parts",    "type": "depot_in"},
+    {"id": "bottles",  "type": "depot_in"}
+  ],
+  "links": [
+    {"source": "ore",     "target": "furnace"},
+    {"source": "furnace", "target": "split"},
+    {"source": "split",   "target": "fitting"},
+    {"source": "split",   "target": "shaper"},
+    {"source": "fitting", "target": "parts"},
+    {"source": "shaper",  "target": "bottles"}
+  ]
+}

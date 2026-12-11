@@ -1,0 +1,42 @@
+{
+  "game": "endfield-1.7",
+  "nodes": [
+    {"id": "nuggets", "type": "depot_out", "item": "item_iron_nugget"},
+    {"id": "outer_join", "type": "converger"},
+    {"id": "split1", "type": "splitter"},
+    {"id": "inner_join", "type": "converger"},
+    {"id": "split2", "type": "splitter"},
+    {"id": "split3", "type": "splitter"},
+    {"id": "parts", "type": "machine", "recipe": "component_iron_cmpt_1"},
+    {"id": "parts_store", "type": "depot_in"},
+    {"id": "stage2_join", "type": "converger"},
+    {"id": "stage2_three", "type": "splitter"},
+    {"id": "stage2_two", "type": "splitter"},
+    {"id": "four_join", "type": "converger"},
+    {"id": "grinder", "type": "machine", "recipe": "grinder_iron_powder_1"},
+    {"id": "powder_store", "type": "depot_in"},
+    {"id": "bottle_shaper", "type": "machine", "recipe": "shaper_iron_bottle_1"},
+    {"id": "bottle_store", "type": "depot_in"}
+  ],
+  "links": [
+    {"source": "nuggets", "target": "outer_join"},
+    {"source": "outer_join", "target": "split1"},
+    {"source": "split1", "target": "inner_join"},
+    {"source": "inner_join", "target": "split2"},
+    {"source": "split2", "target": "split3"},
+    {"source": "split3", "target": "inner_join"},
+    {"source": "split3", "target": "outer_join"},
+    {"source": "split2", "target": "parts"},
+    {"source": "parts", "target": "parts_store"},
+    {"source": "split1", "target": "stage2_join"},
+    {"source": "stage2_join", "target": "stage2_three"},
+    {"source": "stage2_three", "target": "four_join"},
+    {"source": "stage2_three", "target": "four_join"},
+    {"source": "stage2_three", "target": "stage2_two"},
+    {"source": "stage2_two", "target": "stage2_join"},
+    {"source": "four_join", "target": "grinder"},
+    {"source": "grinder", "target": "powder_store"},
+    {"source": "stage2_two", "target": "bottle_shaper"},
+    {"source": "bottle_shaper", "target": "bottle_store"}
+  ]
+}

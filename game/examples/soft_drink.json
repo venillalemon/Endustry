@@ -1,0 +1,41 @@
+{
+  "game": "endfield-1.7",
+  "nodes": [
+    {"id": "ore1",      "type": "depot_out", "item": "item_iron_ore"},
+    {"id": "ore2",      "type": "depot_out", "item": "item_iron_ore"},
+    {"id": "furnace1",  "type": "machine", "recipe": "furnance_iron_nugget_1"},
+    {"id": "furnace2",  "type": "machine", "recipe": "furnance_iron_nugget_1"},
+    {"id": "fitting",   "type": "machine", "recipe": "component_iron_cmpt_1"},
+    {"id": "shaper",    "type": "machine", "recipe": "shaper_iron_bottle_1"},
+
+    {"id": "pump1",     "type": "machine", "recipe": "pump:pump_1:item_liquid_water"},
+    {"id": "pump2",     "type": "machine", "recipe": "pump:pump_1:item_liquid_water"},
+    {"id": "planter",   "type": "machine", "recipe": "planter_plant_grass_1_1"},
+    {"id": "collector", "type": "machine", "recipe": "seedcollector_plant_grass_1_1"},
+    {"id": "grinder",   "type": "machine", "recipe": "grinder_plant_grass_powder_1_1"},
+    {"id": "pool",      "type": "machine", "recipe": "pool_liquid_plant_grass_1_1"},
+
+    {"id": "filler",    "type": "machine", "recipe": "filling_bottled_iron_grass_1"},
+    {"id": "packer",    "type": "machine", "recipe": "tools_proc_food_4_1"},
+    {"id": "drinks",    "type": "depot_in"}
+  ],
+  "links": [
+    {"id": "ore-a",     "source": "ore1",      "target": "furnace1"},
+    {"id": "ore-b",     "source": "ore2",      "target": "furnace2"},
+    {"id": "nugget-a",  "source": "furnace1",  "target": "fitting"},
+    {"id": "nugget-b",  "source": "furnace2",  "target": "shaper"},
+    {"id": "parts",     "source": "fitting",   "target": "packer"},
+    {"id": "bottles",   "source": "shaper",    "target": "filler"},
+
+    {"id": "water-a",   "source": "pump1",     "target": "planter"},
+    {"id": "grass-a",   "source": "planter",   "target": "collector"},
+    {"id": "grass-b",   "source": "planter",   "target": "grinder"},
+    {"id": "seeds",     "source": "collector", "target": "planter"},
+    {"id": "powder",    "source": "grinder",   "target": "pool"},
+    {"id": "water-b",   "source": "pump2",     "target": "pool"},
+    {"id": "solution",  "source": "pool",      "target": "filler"},
+
+    {"id": "filled",    "source": "filler",    "target": "packer"},
+    {"id": "out",       "source": "packer",    "target": "drinks"}
+  ]
+}

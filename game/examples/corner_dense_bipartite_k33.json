@@ -1,0 +1,40 @@
+{
+  "game": "endfield-1.7",
+  "nodes": [
+    {"id": "ore1", "type": "depot_out", "item": "item_iron_ore"},
+    {"id": "ore2", "type": "depot_out", "item": "item_iron_ore"},
+    {"id": "mine3", "type": "machine", "recipe": "mine:miner_3:item_iron_ore", "speed": 0.5},
+    {"id": "furnace1", "type": "machine", "recipe": "furnance_iron_nugget_1"},
+    {"id": "furnace2", "type": "machine", "recipe": "furnance_iron_nugget_1"},
+    {"id": "furnace3", "type": "machine", "recipe": "furnance_iron_nugget_1"},
+    {"id": "parts", "type": "machine", "recipe": "component_iron_cmpt_1"},
+    {"id": "bottle_shaper", "type": "machine", "recipe": "shaper_iron_bottle_1"},
+    {"id": "grinder", "type": "machine", "recipe": "grinder_iron_powder_1"},
+    {"id": "parts_store", "type": "depot_in"},
+    {"id": "powder_limit", "type": "limiter", "rate": 9},
+    {"id": "powder_store", "type": "depot_in"},
+    {"id": "water_pump", "type": "machine", "recipe": "pump:pump_2:item_liquid_water"},
+    {"id": "filler", "type": "machine", "recipe": "filling_bottled_iron_water"},
+    {"id": "bottle_store", "type": "depot_in"}
+  ],
+  "links": [
+    {"source": "ore1", "target": "furnace1"},
+    {"source": "ore2", "target": "furnace2"},
+    {"source": "mine3", "target": "furnace3"},
+    {"source": "furnace1", "target": "parts"},
+    {"source": "furnace1", "target": "bottle_shaper"},
+    {"source": "furnace1", "target": "grinder"},
+    {"source": "furnace2", "target": "parts"},
+    {"source": "furnace2", "target": "bottle_shaper"},
+    {"source": "furnace2", "target": "grinder"},
+    {"source": "furnace3", "target": "parts"},
+    {"source": "furnace3", "target": "bottle_shaper"},
+    {"source": "furnace3", "target": "grinder"},
+    {"source": "parts", "target": "parts_store"},
+    {"source": "grinder", "target": "powder_limit"},
+    {"source": "powder_limit", "target": "powder_store"},
+    {"source": "bottle_shaper", "target": "filler"},
+    {"source": "filler", "target": "bottle_store"},
+    {"source": "water_pump", "target": "filler"}
+  ]
+}

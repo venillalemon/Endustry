@@ -1,0 +1,35 @@
+{
+  "game": "endfield-1.7",
+  "nodes": [
+    {"id": "water_pump", "type": "machine", "recipe": "pump:pump_2:item_liquid_water"},
+    {"id": "water_split", "type": "splitter"},
+    {"id": "planter", "type": "machine", "recipe": "planter_plant_grass_1_1"},
+    {"id": "collector1", "type": "machine", "recipe": "seedcollector_plant_grass_1_1"},
+    {"id": "collector2", "type": "machine", "recipe": "seedcollector_plant_grass_1_1"},
+    {"id": "grass_split", "type": "splitter"},
+    {"id": "seed_join", "type": "converger"},
+    {"id": "grinder", "type": "machine", "recipe": "grinder_plant_grass_powder_1_1"},
+    {"id": "pool", "type": "machine", "recipe": "pool_liquid_plant_grass_1_1"},
+    {"id": "bottles", "type": "depot_out", "item": "item_iron_bottle"},
+    {"id": "filler", "type": "machine", "recipe": "filling_bottled_iron_grass_1"},
+    {"id": "drink_store", "type": "depot_in"},
+    {"id": "grass_store", "type": "depot_in"}
+  ],
+  "links": [
+    {"source": "water_pump", "target": "water_split"},
+    {"source": "water_split", "target": "planter"},
+    {"source": "planter", "target": "collector1"},
+    {"source": "collector1", "target": "seed_join"},
+    {"source": "seed_join", "target": "planter"},
+    {"source": "planter", "target": "grass_split"},
+    {"source": "grass_split", "target": "collector2"},
+    {"source": "collector2", "target": "seed_join"},
+    {"source": "grass_split", "target": "grinder"},
+    {"source": "grinder", "target": "pool"},
+    {"source": "pool", "target": "filler"},
+    {"source": "filler", "target": "drink_store"},
+    {"source": "water_split", "target": "pool"},
+    {"source": "bottles", "target": "filler"},
+    {"source": "grass_split", "target": "grass_store"}
+  ]
+}

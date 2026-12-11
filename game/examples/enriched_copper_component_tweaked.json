@@ -1,0 +1,377 @@
+{
+ "game": "endfield-1.7",
+ "nodes": [
+  {
+   "id": "ore1",
+   "type": "depot_out",
+   "item": "item_copper_ore"
+  },
+  {
+   "id": "water1",
+   "type": "machine",
+   "recipe": "pump:pump_1:item_liquid_water"
+  },
+  {
+   "id": "furnace1",
+   "type": "machine",
+   "recipe": "furnance_copper_nugget_1"
+  },
+  {
+   "id": "drain1",
+   "type": "machine",
+   "recipe": "liquid_clean_gate_1_item_liquid_sewage_1"
+  },
+  {
+   "id": "grinder1",
+   "type": "machine",
+   "recipe": "grinder_copper_powder_1"
+  },
+  {
+   "id": "pool1",
+   "type": "machine",
+   "recipe": "pool_liquid_copper_1"
+  },
+  {
+   "id": "ore2",
+   "type": "depot_out",
+   "item": "item_copper_ore"
+  },
+  {
+   "id": "water2",
+   "type": "machine",
+   "recipe": "pump:pump_1:item_liquid_water"
+  },
+  {
+   "id": "furnace2",
+   "type": "machine",
+   "recipe": "furnance_copper_nugget_1"
+  },
+  {
+   "id": "drain2",
+   "type": "machine",
+   "recipe": "liquid_clean_gate_1_item_liquid_sewage_1"
+  },
+  {
+   "id": "grinder2",
+   "type": "machine",
+   "recipe": "grinder_copper_powder_1"
+  },
+  {
+   "id": "pool2",
+   "type": "machine",
+   "recipe": "pool_liquid_copper_1"
+  },
+  {
+   "id": "water3",
+   "type": "machine",
+   "recipe": "pump:pump_1:item_liquid_water"
+  },
+  {
+   "id": "furnace3",
+   "type": "machine",
+   "recipe": "furnance_copper_nugget_1"
+  },
+  {
+   "id": "drain3",
+   "type": "machine",
+   "recipe": "liquid_clean_gate_1_item_liquid_sewage_1"
+  },
+  {
+   "id": "grinder3",
+   "type": "machine",
+   "recipe": "grinder_copper_powder_1"
+  },
+  {
+   "id": "pool3",
+   "type": "machine",
+   "recipe": "pool_liquid_copper_1"
+  },
+  {
+   "id": "water4",
+   "type": "machine",
+   "recipe": "pump:pump_1:item_liquid_water"
+  },
+  {
+   "id": "furnace4",
+   "type": "machine",
+   "recipe": "furnance_copper_nugget_1"
+  },
+  {
+   "id": "drain4",
+   "type": "machine",
+   "recipe": "liquid_clean_gate_1_item_liquid_sewage_1"
+  },
+  {
+   "id": "grinder4",
+   "type": "machine",
+   "recipe": "grinder_copper_powder_1"
+  },
+  {
+   "id": "pool4",
+   "type": "machine",
+   "recipe": "pool_liquid_copper_1"
+  },
+  {
+   "id": "acid2",
+   "type": "machine",
+   "recipe": "pump:pump_2:item_liquid_acid"
+  },
+  {
+   "id": "acid3",
+   "type": "machine",
+   "recipe": "pump:pump_2:item_liquid_acid"
+  },
+  {
+   "id": "acid4",
+   "type": "machine",
+   "recipe": "pump:pump_2:item_liquid_acid"
+  },
+  {
+   "id": "purifier",
+   "type": "machine",
+   "recipe": "liquid_purifier_copper_enr_1"
+  },
+  {
+   "id": "join",
+   "type": "converger"
+  },
+  {
+   "id": "ironpowder",
+   "type": "depot_out",
+   "item": "item_iron_powder"
+  },
+  {
+   "id": "enrpool",
+   "type": "machine",
+   "recipe": "pool_copper_enr_1"
+  },
+  {
+   "id": "drain5",
+   "type": "machine",
+   "recipe": "liquid_clean_gate_1_item_liquid_sewage_1"
+  },
+  {
+   "id": "fitting",
+   "type": "machine",
+   "recipe": "component_copper_enr_cmpt_1"
+  },
+  {
+   "id": "xiranite",
+   "type": "depot_out",
+   "item": "item_xiranite_enr_powder"
+  },
+  {
+   "id": "winder",
+   "type": "machine",
+   "recipe": "winder_equip_script_4_2"
+  },
+  {
+   "id": "store",
+   "type": "depot_in"
+  },
+  {
+   "id": "ore1b",
+   "type": "depot_out",
+   "item": "item_copper_ore"
+  },
+  {
+   "id": "orejoin",
+   "type": "converger"
+  },
+  {
+   "id": "ore34",
+   "type": "depot_out",
+   "item": "item_copper_ore"
+  },
+  {
+   "id": "oresplit",
+   "type": "splitter"
+  },
+  {
+   "id": "ironpowder2",
+   "type": "depot_out",
+   "item": "item_iron_powder"
+  },
+  {
+   "id": "ironjoin",
+   "type": "converger"
+  },
+  {
+   "id": "xlimit",
+   "type": "limiter",
+   "rate": 2
+  }
+ ],
+ "links": [
+  {
+   "source": "water1",
+   "target": "furnace1"
+  },
+  {
+   "source": "furnace1",
+   "target": "drain1"
+  },
+  {
+   "source": "furnace1",
+   "target": "grinder1"
+  },
+  {
+   "source": "grinder1",
+   "target": "pool1"
+  },
+  {
+   "source": "ore2",
+   "target": "furnace2"
+  },
+  {
+   "source": "water2",
+   "target": "furnace2"
+  },
+  {
+   "source": "furnace2",
+   "target": "drain2"
+  },
+  {
+   "source": "furnace2",
+   "target": "grinder2"
+  },
+  {
+   "source": "grinder2",
+   "target": "pool2"
+  },
+  {
+   "source": "water3",
+   "target": "furnace3"
+  },
+  {
+   "source": "furnace3",
+   "target": "drain3"
+  },
+  {
+   "source": "furnace3",
+   "target": "grinder3"
+  },
+  {
+   "source": "grinder3",
+   "target": "pool3"
+  },
+  {
+   "source": "water4",
+   "target": "furnace4"
+  },
+  {
+   "source": "furnace4",
+   "target": "drain4"
+  },
+  {
+   "source": "furnace4",
+   "target": "grinder4"
+  },
+  {
+   "source": "grinder4",
+   "target": "pool4"
+  },
+  {
+   "source": "acid2",
+   "target": "pool2"
+  },
+  {
+   "source": "acid3",
+   "target": "pool3"
+  },
+  {
+   "source": "acid4",
+   "target": "pool4"
+  },
+  {
+   "source": "pool1",
+   "target": "purifier"
+  },
+  {
+   "source": "pool2",
+   "target": "purifier"
+  },
+  {
+   "source": "pool3",
+   "target": "join"
+  },
+  {
+   "source": "pool4",
+   "target": "join"
+  },
+  {
+   "source": "join",
+   "target": "purifier"
+  },
+  {
+   "source": "purifier",
+   "target": "pool1",
+   "item": "item_liquid_acid"
+  },
+  {
+   "source": "purifier",
+   "target": "enrpool",
+   "item": "item_liquid_copper_enr"
+  },
+  {
+   "source": "enrpool",
+   "target": "drain5"
+  },
+  {
+   "source": "enrpool",
+   "target": "fitting"
+  },
+  {
+   "source": "fitting",
+   "target": "winder"
+  },
+  {
+   "source": "winder",
+   "target": "store"
+  },
+  {
+   "source": "ore1",
+   "target": "orejoin"
+  },
+  {
+   "source": "ore1b",
+   "target": "orejoin"
+  },
+  {
+   "source": "orejoin",
+   "target": "furnace1"
+  },
+  {
+   "source": "ore34",
+   "target": "oresplit"
+  },
+  {
+   "source": "oresplit",
+   "target": "furnace3"
+  },
+  {
+   "source": "oresplit",
+   "target": "furnace4"
+  },
+  {
+   "source": "ironpowder",
+   "target": "ironjoin"
+  },
+  {
+   "source": "ironpowder2",
+   "target": "ironjoin"
+  },
+  {
+   "source": "ironjoin",
+   "target": "enrpool"
+  },
+  {
+   "source": "xiranite",
+   "target": "xlimit"
+  },
+  {
+   "source": "xlimit",
+   "target": "winder"
+  }
+ ]
+}

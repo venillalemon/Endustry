@@ -1,0 +1,22 @@
+{
+  "game": "endfield-1.7",
+  "nodes": [
+    {"id": "in",   "type": "depot_out", "item": "item_iron_ore"},
+    {"id": "m0",   "type": "converger"},
+    {"id": "s1",   "type": "splitter"},
+    {"id": "s2",   "type": "splitter"},
+    {"id": "m1",   "type": "converger"},
+    {"id": "out4", "type": "depot_in"},
+    {"id": "out1", "type": "depot_in"}
+  ],
+  "links": [
+    {"source": "in", "target": "m0"},
+    {"source": "m0", "target": "s1"},
+    {"source": "s1", "target": "m1"},
+    {"source": "s1", "target": "m1"},
+    {"source": "s1", "target": "s2"},
+    {"source": "m1", "target": "out4"},
+    {"source": "s2", "target": "out1"},
+    {"source": "s2", "target": "m0"}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "game": "endfield-1.7",
+  "nodes": [
+    {"id": "water_pump", "type": "machine", "recipe": "pump:pump_2:item_liquid_water"},
+    {"id": "filler", "type": "machine", "recipe": "filling_bottled_iron_water"},
+    {"id": "bottle_join", "type": "converger"},
+    {"id": "dismantler", "type": "machine", "recipe": "dismantler_iron_water_1"},
+    {"id": "ore", "type": "depot_out", "item": "item_iron_ore"},
+    {"id": "furnace", "type": "machine", "recipe": "furnance_iron_nugget_1"},
+    {"id": "bottle_shaper", "type": "machine", "recipe": "shaper_iron_bottle_1"},
+    {"id": "water_split", "type": "splitter"},
+    {"id": "seeds1", "type": "depot_out", "item": "item_plant_grass_seed_1"},
+    {"id": "planter1", "type": "machine", "recipe": "planter_plant_grass_1_1"},
+    {"id": "grass_store1", "type": "depot_in"},
+    {"id": "seeds2", "type": "depot_out", "item": "item_plant_grass_seed_1"},
+    {"id": "planter2", "type": "machine", "recipe": "planter_plant_grass_1_1"},
+    {"id": "grass_store2", "type": "depot_in"}
+  ],
+  "links": [
+    {"source": "water_pump", "target": "filler"},
+    {"source": "filler", "target": "dismantler"},
+    {"source": "dismantler", "target": "bottle_join", "item": "item_iron_bottle"},
+    {"source": "bottle_join", "target": "filler"},
+    {"source": "ore", "target": "furnace"},
+    {"source": "furnace", "target": "bottle_shaper"},
+    {"source": "bottle_shaper", "target": "bottle_join"},
+    {"source": "dismantler", "target": "water_split", "item": "item_liquid_water"},
+    {"source": "water_split", "target": "planter1"},
+    {"source": "seeds1", "target": "planter1"},
+    {"source": "planter1", "target": "grass_store1"},
+    {"source": "water_split", "target": "planter2"},
+    {"source": "seeds2", "target": "planter2"},
+    {"source": "planter2", "target": "grass_store2"}
+  ]
+}

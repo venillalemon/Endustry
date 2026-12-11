@@ -1,0 +1,2342 @@
+{
+ "game": "endfield-1.7",
+ "nodes": [
+  {
+   "id": "grass_planter1",
+   "type": "machine",
+   "recipe": "planter_plant_grass_1_1"
+  },
+  {
+   "id": "grass_seeds1",
+   "type": "machine",
+   "recipe": "seedcollector_plant_grass_1_1"
+  },
+  {
+   "id": "grass_grinder1",
+   "type": "machine",
+   "recipe": "grinder_plant_grass_powder_1_1"
+  },
+  {
+   "id": "grass_planter2",
+   "type": "machine",
+   "recipe": "planter_plant_grass_1_1"
+  },
+  {
+   "id": "grass_seeds2",
+   "type": "machine",
+   "recipe": "seedcollector_plant_grass_1_1"
+  },
+  {
+   "id": "grass_grinder2",
+   "type": "machine",
+   "recipe": "grinder_plant_grass_powder_1_1"
+  },
+  {
+   "id": "grass_planter3",
+   "type": "machine",
+   "recipe": "planter_plant_grass_1_1"
+  },
+  {
+   "id": "grass_seeds3",
+   "type": "machine",
+   "recipe": "seedcollector_plant_grass_1_1"
+  },
+  {
+   "id": "grass_planter4",
+   "type": "machine",
+   "recipe": "planter_plant_grass_1_1"
+  },
+  {
+   "id": "grass_seeds4",
+   "type": "machine",
+   "recipe": "seedcollector_plant_grass_1_1"
+  },
+  {
+   "id": "water_grass1",
+   "type": "machine",
+   "recipe": "pump:pump_1:item_liquid_water"
+  },
+  {
+   "id": "water_grass1_split",
+   "type": "splitter"
+  },
+  {
+   "id": "water_grass2",
+   "type": "machine",
+   "recipe": "pump:pump_1:item_liquid_water"
+  },
+  {
+   "id": "water_grass2_split",
+   "type": "splitter"
+  },
+  {
+   "id": "copper_ore1",
+   "type": "depot_out",
+   "item": "item_copper_ore"
+  },
+  {
+   "id": "copper_furnace1",
+   "type": "machine",
+   "recipe": "furnance_copper_nugget_1"
+  },
+  {
+   "id": "copper_ore2",
+   "type": "depot_out",
+   "item": "item_copper_ore"
+  },
+  {
+   "id": "copper_furnace2",
+   "type": "machine",
+   "recipe": "furnance_copper_nugget_1"
+  },
+  {
+   "id": "copper_ore3",
+   "type": "depot_out",
+   "item": "item_copper_ore"
+  },
+  {
+   "id": "copper_furnace3",
+   "type": "machine",
+   "recipe": "furnance_copper_nugget_1"
+  },
+  {
+   "id": "copper_ore4",
+   "type": "depot_out",
+   "item": "item_copper_ore"
+  },
+  {
+   "id": "copper_furnace4",
+   "type": "machine",
+   "recipe": "furnance_copper_nugget_1"
+  },
+  {
+   "id": "copper_ore5",
+   "type": "depot_out",
+   "item": "item_copper_ore"
+  },
+  {
+   "id": "copper_furnace5",
+   "type": "machine",
+   "recipe": "furnance_copper_nugget_1"
+  },
+  {
+   "id": "copper_ore6",
+   "type": "depot_out",
+   "item": "item_copper_ore"
+  },
+  {
+   "id": "copper_furnace6",
+   "type": "machine",
+   "recipe": "furnance_copper_nugget_1"
+  },
+  {
+   "id": "copper_ore7",
+   "type": "depot_out",
+   "item": "item_copper_ore"
+  },
+  {
+   "id": "copper_furnace7",
+   "type": "machine",
+   "recipe": "furnance_copper_nugget_1"
+  },
+  {
+   "id": "copper_ore8",
+   "type": "depot_out",
+   "item": "item_copper_ore"
+  },
+  {
+   "id": "copper_furnace8",
+   "type": "machine",
+   "recipe": "furnance_copper_nugget_1"
+  },
+  {
+   "id": "copper_ore9",
+   "type": "depot_out",
+   "item": "item_copper_ore"
+  },
+  {
+   "id": "copper_furnace9",
+   "type": "machine",
+   "recipe": "furnance_copper_nugget_1"
+  },
+  {
+   "id": "copper_ore10",
+   "type": "depot_out",
+   "item": "item_copper_ore"
+  },
+  {
+   "id": "copper_furnace10",
+   "type": "machine",
+   "recipe": "furnance_copper_nugget_1"
+  },
+  {
+   "id": "copper_ore11",
+   "type": "depot_out",
+   "item": "item_copper_ore"
+  },
+  {
+   "id": "copper_furnace11",
+   "type": "machine",
+   "recipe": "furnance_copper_nugget_1"
+  },
+  {
+   "id": "copper_ore12",
+   "type": "depot_out",
+   "item": "item_copper_ore"
+  },
+  {
+   "id": "copper_furnace12",
+   "type": "machine",
+   "recipe": "furnance_copper_nugget_1"
+  },
+  {
+   "id": "copper_ore13",
+   "type": "depot_out",
+   "item": "item_copper_ore"
+  },
+  {
+   "id": "copper_furnace13",
+   "type": "machine",
+   "recipe": "furnance_copper_nugget_1"
+  },
+  {
+   "id": "copper_ore14",
+   "type": "depot_out",
+   "item": "item_copper_ore"
+  },
+  {
+   "id": "copper_furnace14",
+   "type": "machine",
+   "recipe": "furnance_copper_nugget_1"
+  },
+  {
+   "id": "copper_ore15",
+   "type": "depot_out",
+   "item": "item_copper_ore"
+  },
+  {
+   "id": "copper_furnace15",
+   "type": "machine",
+   "recipe": "furnance_copper_nugget_1"
+  },
+  {
+   "id": "copper_ore16",
+   "type": "depot_out",
+   "item": "item_copper_ore"
+  },
+  {
+   "id": "copper_furnace16",
+   "type": "machine",
+   "recipe": "furnance_copper_nugget_1"
+  },
+  {
+   "id": "water_copper1",
+   "type": "machine",
+   "recipe": "pump:pump_1:item_liquid_water"
+  },
+  {
+   "id": "water_copper1_split",
+   "type": "splitter"
+  },
+  {
+   "id": "water_copper2",
+   "type": "machine",
+   "recipe": "pump:pump_1:item_liquid_water"
+  },
+  {
+   "id": "water_copper2_split",
+   "type": "splitter"
+  },
+  {
+   "id": "water_copper3",
+   "type": "machine",
+   "recipe": "pump:pump_1:item_liquid_water"
+  },
+  {
+   "id": "water_copper3_split",
+   "type": "splitter"
+  },
+  {
+   "id": "water_copper4",
+   "type": "machine",
+   "recipe": "pump:pump_1:item_liquid_water"
+  },
+  {
+   "id": "water_copper4_split",
+   "type": "splitter"
+  },
+  {
+   "id": "water_copper5",
+   "type": "machine",
+   "recipe": "pump:pump_1:item_liquid_water"
+  },
+  {
+   "id": "water_copper5_split",
+   "type": "splitter"
+  },
+  {
+   "id": "water_copper6",
+   "type": "machine",
+   "recipe": "pump:pump_1:item_liquid_water"
+  },
+  {
+   "id": "water_copper6_split",
+   "type": "splitter"
+  },
+  {
+   "id": "water_copper7",
+   "type": "machine",
+   "recipe": "pump:pump_1:item_liquid_water"
+  },
+  {
+   "id": "water_copper7_split",
+   "type": "splitter"
+  },
+  {
+   "id": "water_copper8",
+   "type": "machine",
+   "recipe": "pump:pump_1:item_liquid_water"
+  },
+  {
+   "id": "solution_pool1",
+   "type": "machine",
+   "recipe": "pool_liquid_plant_grass_1_1"
+  },
+  {
+   "id": "bottle_shaper1",
+   "type": "machine",
+   "recipe": "shaper_copper_bottle_1"
+  },
+  {
+   "id": "filler1",
+   "type": "machine",
+   "recipe": "filling_bottled_copper_grass_1"
+  },
+  {
+   "id": "drink_packer1",
+   "type": "machine",
+   "recipe": "tools_proc_food_5_1"
+  },
+  {
+   "id": "fitting1",
+   "type": "machine",
+   "recipe": "component_copper_cmpt_1"
+  },
+  {
+   "id": "fitting2",
+   "type": "machine",
+   "recipe": "component_copper_cmpt_1"
+  },
+  {
+   "id": "solution_pool2",
+   "type": "machine",
+   "recipe": "pool_liquid_plant_grass_1_1"
+  },
+  {
+   "id": "bottle_shaper2",
+   "type": "machine",
+   "recipe": "shaper_copper_bottle_1"
+  },
+  {
+   "id": "filler2",
+   "type": "machine",
+   "recipe": "filling_bottled_copper_grass_1"
+  },
+  {
+   "id": "drink_packer2",
+   "type": "machine",
+   "recipe": "tools_proc_food_5_1"
+  },
+  {
+   "id": "fitting3",
+   "type": "machine",
+   "recipe": "component_copper_cmpt_1"
+  },
+  {
+   "id": "fitting4",
+   "type": "machine",
+   "recipe": "component_copper_cmpt_1"
+  },
+  {
+   "id": "solution_pool3",
+   "type": "machine",
+   "recipe": "pool_liquid_plant_grass_1_1"
+  },
+  {
+   "id": "bottle_shaper3",
+   "type": "machine",
+   "recipe": "shaper_copper_bottle_1"
+  },
+  {
+   "id": "filler3",
+   "type": "machine",
+   "recipe": "filling_bottled_copper_grass_1"
+  },
+  {
+   "id": "drink_packer3",
+   "type": "machine",
+   "recipe": "tools_proc_food_5_1"
+  },
+  {
+   "id": "fitting5",
+   "type": "machine",
+   "recipe": "component_copper_cmpt_1"
+  },
+  {
+   "id": "fitting6",
+   "type": "machine",
+   "recipe": "component_copper_cmpt_1"
+  },
+  {
+   "id": "solution_pool4",
+   "type": "machine",
+   "recipe": "pool_liquid_plant_grass_1_1"
+  },
+  {
+   "id": "bottle_shaper4",
+   "type": "machine",
+   "recipe": "shaper_copper_bottle_1"
+  },
+  {
+   "id": "filler4",
+   "type": "machine",
+   "recipe": "filling_bottled_copper_grass_1"
+  },
+  {
+   "id": "drink_packer4",
+   "type": "machine",
+   "recipe": "tools_proc_food_5_1"
+  },
+  {
+   "id": "fitting7",
+   "type": "machine",
+   "recipe": "component_copper_cmpt_1"
+  },
+  {
+   "id": "fitting8",
+   "type": "machine",
+   "recipe": "component_copper_cmpt_1"
+  },
+  {
+   "id": "water_solution1",
+   "type": "machine",
+   "recipe": "pump:pump_1:item_liquid_water"
+  },
+  {
+   "id": "water_solution1_split",
+   "type": "splitter"
+  },
+  {
+   "id": "water_solution2",
+   "type": "machine",
+   "recipe": "pump:pump_1:item_liquid_water"
+  },
+  {
+   "id": "water_solution2_split",
+   "type": "splitter"
+  },
+  {
+   "id": "drink_join1",
+   "type": "converger"
+  },
+  {
+   "id": "drink_store1",
+   "type": "depot_in"
+  },
+  {
+   "id": "drink_join2",
+   "type": "converger"
+  },
+  {
+   "id": "drink_store2",
+   "type": "depot_in"
+  },
+  {
+   "id": "carbon_furnace1",
+   "type": "machine",
+   "recipe": "furnance_carbon_material_5"
+  },
+  {
+   "id": "carbon_furnace2",
+   "type": "machine",
+   "recipe": "furnance_carbon_material_5"
+  },
+  {
+   "id": "gas_pump",
+   "type": "machine",
+   "recipe": "gas:gas_pump_1:item_gas_inert"
+  },
+  {
+   "id": "disperser",
+   "type": "machine",
+   "recipe": "vaporizer_stable_env_1"
+  },
+  {
+   "id": "purifier",
+   "type": "machine",
+   "recipe": "liquid_purifier_xiranite_poly_1"
+  },
+  {
+   "id": "oven1",
+   "type": "machine",
+   "recipe": "xiranite_oven_xiranite_powder_2"
+  },
+  {
+   "id": "xiranite_pool1",
+   "type": "machine",
+   "recipe": "pool_liquid_liquid_xiranite_1"
+  },
+  {
+   "id": "waste_pool1",
+   "type": "machine",
+   "recipe": "pool_liquid_xiranite_poly_1"
+  },
+  {
+   "id": "water_xiranite1",
+   "type": "machine",
+   "recipe": "pump:pump_1:item_liquid_water"
+  },
+  {
+   "id": "water_xiranite1_split",
+   "type": "splitter"
+  },
+  {
+   "id": "oven2",
+   "type": "machine",
+   "recipe": "xiranite_oven_xiranite_powder_2"
+  },
+  {
+   "id": "xiranite_pool2",
+   "type": "machine",
+   "recipe": "pool_liquid_liquid_xiranite_1"
+  },
+  {
+   "id": "waste_pool2",
+   "type": "machine",
+   "recipe": "pool_liquid_xiranite_poly_1"
+  },
+  {
+   "id": "water_xiranite2",
+   "type": "machine",
+   "recipe": "pump:pump_1:item_liquid_water"
+  },
+  {
+   "id": "water_xiranite2_split",
+   "type": "splitter"
+  },
+  {
+   "id": "oven3",
+   "type": "machine",
+   "recipe": "xiranite_oven_xiranite_powder_2"
+  },
+  {
+   "id": "xiranite_pool3",
+   "type": "machine",
+   "recipe": "pool_liquid_liquid_xiranite_1"
+  },
+  {
+   "id": "waste_pool3",
+   "type": "machine",
+   "recipe": "pool_liquid_xiranite_poly_1"
+  },
+  {
+   "id": "water_xiranite3",
+   "type": "machine",
+   "recipe": "pump:pump_1:item_liquid_water"
+  },
+  {
+   "id": "water_xiranite3_split",
+   "type": "splitter"
+  },
+  {
+   "id": "oven4",
+   "type": "machine",
+   "recipe": "xiranite_oven_xiranite_powder_2"
+  },
+  {
+   "id": "xiranite_pool4",
+   "type": "machine",
+   "recipe": "pool_liquid_liquid_xiranite_1"
+  },
+  {
+   "id": "waste_pool4",
+   "type": "machine",
+   "recipe": "pool_liquid_xiranite_poly_1"
+  },
+  {
+   "id": "water_xiranite4",
+   "type": "machine",
+   "recipe": "pump:pump_1:item_liquid_water"
+  },
+  {
+   "id": "water_xiranite4_split",
+   "type": "splitter"
+  },
+  {
+   "id": "inert_join",
+   "type": "converger"
+  },
+  {
+   "id": "crystal_pool1",
+   "type": "machine",
+   "recipe": "pool_xiranite_poly_1"
+  },
+  {
+   "id": "iron_ore1",
+   "type": "depot_out",
+   "item": "item_iron_ore"
+  },
+  {
+   "id": "iron_furnace1",
+   "type": "machine",
+   "recipe": "furnance_iron_nugget_1"
+  },
+  {
+   "id": "iron_grinder1",
+   "type": "machine",
+   "recipe": "grinder_iron_powder_1"
+  },
+  {
+   "id": "crystal_pool2",
+   "type": "machine",
+   "recipe": "pool_xiranite_poly_1"
+  },
+  {
+   "id": "iron_ore2",
+   "type": "depot_out",
+   "item": "item_iron_ore"
+  },
+  {
+   "id": "iron_furnace2",
+   "type": "machine",
+   "recipe": "furnance_iron_nugget_1"
+  },
+  {
+   "id": "iron_grinder2",
+   "type": "machine",
+   "recipe": "grinder_iron_powder_1"
+  },
+  {
+   "id": "crystal_pool3",
+   "type": "machine",
+   "recipe": "pool_xiranite_poly_1"
+  },
+  {
+   "id": "iron_ore3",
+   "type": "depot_out",
+   "item": "item_iron_ore"
+  },
+  {
+   "id": "iron_furnace3",
+   "type": "machine",
+   "recipe": "furnance_iron_nugget_1"
+  },
+  {
+   "id": "iron_grinder3",
+   "type": "machine",
+   "recipe": "grinder_iron_powder_1"
+  },
+  {
+   "id": "originium_ore1",
+   "type": "depot_out",
+   "item": "item_originium_ore"
+  },
+  {
+   "id": "originium_grinder1",
+   "type": "machine",
+   "recipe": "grinder_originium_powder_1"
+  },
+  {
+   "id": "originium_ore2",
+   "type": "depot_out",
+   "item": "item_originium_ore"
+  },
+  {
+   "id": "originium_grinder2",
+   "type": "machine",
+   "recipe": "grinder_originium_powder_1"
+  },
+  {
+   "id": "originium_ore3",
+   "type": "depot_out",
+   "item": "item_originium_ore"
+  },
+  {
+   "id": "originium_grinder3",
+   "type": "machine",
+   "recipe": "grinder_originium_powder_1"
+  },
+  {
+   "id": "originium_ore4",
+   "type": "depot_out",
+   "item": "item_originium_ore"
+  },
+  {
+   "id": "originium_grinder4",
+   "type": "machine",
+   "recipe": "grinder_originium_powder_1"
+  },
+  {
+   "id": "originium_ore5",
+   "type": "depot_out",
+   "item": "item_originium_ore"
+  },
+  {
+   "id": "originium_grinder5",
+   "type": "machine",
+   "recipe": "grinder_originium_powder_1"
+  },
+  {
+   "id": "originium_ore6",
+   "type": "depot_out",
+   "item": "item_originium_ore"
+  },
+  {
+   "id": "originium_grinder6",
+   "type": "machine",
+   "recipe": "grinder_originium_powder_1"
+  },
+  {
+   "id": "originium_ore7",
+   "type": "depot_out",
+   "item": "item_originium_ore"
+  },
+  {
+   "id": "originium_grinder7",
+   "type": "machine",
+   "recipe": "grinder_originium_powder_1"
+  },
+  {
+   "id": "originium_ore8",
+   "type": "depot_out",
+   "item": "item_originium_ore"
+  },
+  {
+   "id": "originium_grinder8",
+   "type": "machine",
+   "recipe": "grinder_originium_powder_1"
+  },
+  {
+   "id": "originium_ore9",
+   "type": "depot_out",
+   "item": "item_originium_ore"
+  },
+  {
+   "id": "originium_grinder9",
+   "type": "machine",
+   "recipe": "grinder_originium_powder_1"
+  },
+  {
+   "id": "originium_ore10",
+   "type": "depot_out",
+   "item": "item_originium_ore"
+  },
+  {
+   "id": "originium_grinder10",
+   "type": "machine",
+   "recipe": "grinder_originium_powder_1"
+  },
+  {
+   "id": "originium_ore11",
+   "type": "depot_out",
+   "item": "item_originium_ore"
+  },
+  {
+   "id": "originium_grinder11",
+   "type": "machine",
+   "recipe": "grinder_originium_powder_1"
+  },
+  {
+   "id": "originium_ore12",
+   "type": "depot_out",
+   "item": "item_originium_ore"
+  },
+  {
+   "id": "originium_grinder12",
+   "type": "machine",
+   "recipe": "grinder_originium_powder_1"
+  },
+  {
+   "id": "originium_ore13",
+   "type": "depot_out",
+   "item": "item_originium_ore"
+  },
+  {
+   "id": "originium_grinder13",
+   "type": "machine",
+   "recipe": "grinder_originium_powder_1"
+  },
+  {
+   "id": "originium_ore14",
+   "type": "depot_out",
+   "item": "item_originium_ore"
+  },
+  {
+   "id": "originium_grinder14",
+   "type": "machine",
+   "recipe": "grinder_originium_powder_1"
+  },
+  {
+   "id": "originium_ore15",
+   "type": "depot_out",
+   "item": "item_originium_ore"
+  },
+  {
+   "id": "originium_grinder15",
+   "type": "machine",
+   "recipe": "grinder_originium_powder_1"
+  },
+  {
+   "id": "originium_ore16",
+   "type": "depot_out",
+   "item": "item_originium_ore"
+  },
+  {
+   "id": "originium_grinder16",
+   "type": "machine",
+   "recipe": "grinder_originium_powder_1"
+  },
+  {
+   "id": "originium_ore17",
+   "type": "depot_out",
+   "item": "item_originium_ore"
+  },
+  {
+   "id": "originium_grinder17",
+   "type": "machine",
+   "recipe": "grinder_originium_powder_1"
+  },
+  {
+   "id": "originium_ore18",
+   "type": "depot_out",
+   "item": "item_originium_ore"
+  },
+  {
+   "id": "originium_grinder18",
+   "type": "machine",
+   "recipe": "grinder_originium_powder_1"
+  },
+  {
+   "id": "originium_ore19",
+   "type": "depot_out",
+   "item": "item_originium_ore"
+  },
+  {
+   "id": "originium_grinder19",
+   "type": "machine",
+   "recipe": "grinder_originium_powder_1"
+  },
+  {
+   "id": "originium_ore20",
+   "type": "depot_out",
+   "item": "item_originium_ore"
+  },
+  {
+   "id": "originium_grinder20",
+   "type": "machine",
+   "recipe": "grinder_originium_powder_1"
+  },
+  {
+   "id": "originium_mill1",
+   "type": "machine",
+   "recipe": "thickener_originium_enr_powder_1"
+  },
+  {
+   "id": "originium_mill2",
+   "type": "machine",
+   "recipe": "thickener_originium_enr_powder_1"
+  },
+  {
+   "id": "originium_mill3",
+   "type": "machine",
+   "recipe": "thickener_originium_enr_powder_1"
+  },
+  {
+   "id": "originium_mill4",
+   "type": "machine",
+   "recipe": "thickener_originium_enr_powder_1"
+  },
+  {
+   "id": "originium_mill5",
+   "type": "machine",
+   "recipe": "thickener_originium_enr_powder_1"
+  },
+  {
+   "id": "originium_mill6",
+   "type": "machine",
+   "recipe": "thickener_originium_enr_powder_1"
+  },
+  {
+   "id": "originium_mill7",
+   "type": "machine",
+   "recipe": "thickener_originium_enr_powder_1"
+  },
+  {
+   "id": "originium_mill8",
+   "type": "machine",
+   "recipe": "thickener_originium_enr_powder_1"
+  },
+  {
+   "id": "originium_mill9",
+   "type": "machine",
+   "recipe": "thickener_originium_enr_powder_1"
+  },
+  {
+   "id": "originium_mill10",
+   "type": "machine",
+   "recipe": "thickener_originium_enr_powder_1"
+  },
+  {
+   "id": "sand_planter1a",
+   "type": "machine",
+   "recipe": "planter_plant_moss_3_1"
+  },
+  {
+   "id": "sand_planter1b",
+   "type": "machine",
+   "recipe": "planter_plant_moss_3_1"
+  },
+  {
+   "id": "sand_seeds1",
+   "type": "machine",
+   "recipe": "seedcollector_plant_moss_3_1"
+  },
+  {
+   "id": "sand_grinder1",
+   "type": "machine",
+   "recipe": "grinder_plant_moss_powder_3_1"
+  },
+  {
+   "id": "sand_planter2a",
+   "type": "machine",
+   "recipe": "planter_plant_moss_3_1"
+  },
+  {
+   "id": "sand_planter2b",
+   "type": "machine",
+   "recipe": "planter_plant_moss_3_1"
+  },
+  {
+   "id": "sand_seeds2",
+   "type": "machine",
+   "recipe": "seedcollector_plant_moss_3_1"
+  },
+  {
+   "id": "sand_grinder2",
+   "type": "machine",
+   "recipe": "grinder_plant_moss_powder_3_1"
+  },
+  {
+   "id": "sand_planter3a",
+   "type": "machine",
+   "recipe": "planter_plant_moss_3_1"
+  },
+  {
+   "id": "sand_planter3b",
+   "type": "machine",
+   "recipe": "planter_plant_moss_3_1"
+  },
+  {
+   "id": "sand_seeds3",
+   "type": "machine",
+   "recipe": "seedcollector_plant_moss_3_1"
+  },
+  {
+   "id": "sand_grinder3",
+   "type": "machine",
+   "recipe": "grinder_plant_moss_powder_3_1"
+  },
+  {
+   "id": "sand_planter4a",
+   "type": "machine",
+   "recipe": "planter_plant_moss_3_1"
+  },
+  {
+   "id": "sand_planter4b",
+   "type": "machine",
+   "recipe": "planter_plant_moss_3_1"
+  },
+  {
+   "id": "sand_seeds4",
+   "type": "machine",
+   "recipe": "seedcollector_plant_moss_3_1"
+  },
+  {
+   "id": "sand_grinder4",
+   "type": "machine",
+   "recipe": "grinder_plant_moss_powder_3_1"
+  },
+  {
+   "id": "battery_join",
+   "type": "converger"
+  },
+  {
+   "id": "battery_split",
+   "type": "splitter"
+  },
+  {
+   "id": "battery_store",
+   "type": "depot_in"
+  },
+  {
+   "id": "battery_packer1",
+   "type": "machine",
+   "recipe": "tools_proc_battery_5_1"
+  },
+  {
+   "id": "battery_packer2",
+   "type": "machine",
+   "recipe": "tools_proc_battery_5_1"
+  },
+  {
+   "id": "battery_packer3",
+   "type": "machine",
+   "recipe": "tools_proc_battery_5_1"
+  },
+  {
+   "id": "thermal_bank1",
+   "type": "machine",
+   "recipe": "thermal_bank_item_proc_battery_5_1"
+  },
+  {
+   "id": "sewage_join1",
+   "type": "converger"
+  },
+  {
+   "id": "drain1",
+   "type": "machine",
+   "recipe": "liquid_clean_gate_1_item_liquid_sewage_1"
+  },
+  {
+   "id": "sewage_join1b",
+   "type": "converger"
+  },
+  {
+   "id": "sewage_join2",
+   "type": "converger"
+  },
+  {
+   "id": "drain2",
+   "type": "machine",
+   "recipe": "liquid_clean_gate_1_item_liquid_sewage_1"
+  },
+  {
+   "id": "sewage_join2b",
+   "type": "converger"
+  },
+  {
+   "id": "sewage_join3",
+   "type": "converger"
+  },
+  {
+   "id": "drain3",
+   "type": "machine",
+   "recipe": "liquid_clean_gate_1_item_liquid_sewage_1"
+  },
+  {
+   "id": "sewage_join3b",
+   "type": "converger"
+  },
+  {
+   "id": "sewage_join4",
+   "type": "converger"
+  },
+  {
+   "id": "drain4",
+   "type": "machine",
+   "recipe": "liquid_clean_gate_1_item_liquid_sewage_1"
+  }
+ ],
+ "links": [
+  {
+   "source": "grass_planter1",
+   "target": "grass_seeds1"
+  },
+  {
+   "source": "grass_seeds1",
+   "target": "grass_planter1"
+  },
+  {
+   "source": "grass_planter1",
+   "target": "grass_grinder1"
+  },
+  {
+   "source": "grass_planter2",
+   "target": "grass_seeds2"
+  },
+  {
+   "source": "grass_seeds2",
+   "target": "grass_planter2"
+  },
+  {
+   "source": "grass_planter2",
+   "target": "grass_grinder2"
+  },
+  {
+   "source": "grass_planter3",
+   "target": "grass_seeds3"
+  },
+  {
+   "source": "grass_seeds3",
+   "target": "grass_planter3"
+  },
+  {
+   "source": "grass_planter3",
+   "target": "carbon_furnace1"
+  },
+  {
+   "source": "grass_planter4",
+   "target": "grass_seeds4"
+  },
+  {
+   "source": "grass_seeds4",
+   "target": "grass_planter4"
+  },
+  {
+   "source": "grass_planter4",
+   "target": "carbon_furnace2"
+  },
+  {
+   "source": "water_grass1",
+   "target": "water_grass1_split"
+  },
+  {
+   "source": "water_grass1_split",
+   "target": "grass_planter1"
+  },
+  {
+   "source": "water_grass1_split",
+   "target": "grass_planter2"
+  },
+  {
+   "source": "water_grass2",
+   "target": "water_grass2_split"
+  },
+  {
+   "source": "water_grass2_split",
+   "target": "grass_planter3"
+  },
+  {
+   "source": "water_grass2_split",
+   "target": "grass_planter4"
+  },
+  {
+   "source": "copper_ore1",
+   "target": "copper_furnace1"
+  },
+  {
+   "source": "copper_ore2",
+   "target": "copper_furnace2"
+  },
+  {
+   "source": "copper_ore3",
+   "target": "copper_furnace3"
+  },
+  {
+   "source": "copper_ore4",
+   "target": "copper_furnace4"
+  },
+  {
+   "source": "copper_ore5",
+   "target": "copper_furnace5"
+  },
+  {
+   "source": "copper_ore6",
+   "target": "copper_furnace6"
+  },
+  {
+   "source": "copper_ore7",
+   "target": "copper_furnace7"
+  },
+  {
+   "source": "copper_ore8",
+   "target": "copper_furnace8"
+  },
+  {
+   "source": "copper_ore9",
+   "target": "copper_furnace9"
+  },
+  {
+   "source": "copper_ore10",
+   "target": "copper_furnace10"
+  },
+  {
+   "source": "copper_ore11",
+   "target": "copper_furnace11"
+  },
+  {
+   "source": "copper_ore12",
+   "target": "copper_furnace12"
+  },
+  {
+   "source": "copper_ore13",
+   "target": "copper_furnace13"
+  },
+  {
+   "source": "copper_ore14",
+   "target": "copper_furnace14"
+  },
+  {
+   "source": "copper_ore15",
+   "target": "copper_furnace15"
+  },
+  {
+   "source": "copper_ore16",
+   "target": "copper_furnace16"
+  },
+  {
+   "source": "water_copper1",
+   "target": "water_copper1_split"
+  },
+  {
+   "source": "water_copper1_split",
+   "target": "copper_furnace1"
+  },
+  {
+   "source": "water_copper1_split",
+   "target": "copper_furnace2"
+  },
+  {
+   "source": "water_copper2",
+   "target": "water_copper2_split"
+  },
+  {
+   "source": "water_copper2_split",
+   "target": "copper_furnace3"
+  },
+  {
+   "source": "water_copper2_split",
+   "target": "copper_furnace4"
+  },
+  {
+   "source": "water_copper3",
+   "target": "water_copper3_split"
+  },
+  {
+   "source": "water_copper3_split",
+   "target": "copper_furnace5"
+  },
+  {
+   "source": "water_copper3_split",
+   "target": "copper_furnace6"
+  },
+  {
+   "source": "water_copper4",
+   "target": "water_copper4_split"
+  },
+  {
+   "source": "water_copper4_split",
+   "target": "copper_furnace7"
+  },
+  {
+   "source": "water_copper4_split",
+   "target": "copper_furnace8"
+  },
+  {
+   "source": "water_copper5",
+   "target": "water_copper5_split"
+  },
+  {
+   "source": "water_copper5_split",
+   "target": "copper_furnace9"
+  },
+  {
+   "source": "water_copper5_split",
+   "target": "copper_furnace10"
+  },
+  {
+   "source": "water_copper6",
+   "target": "water_copper6_split"
+  },
+  {
+   "source": "water_copper6_split",
+   "target": "copper_furnace11"
+  },
+  {
+   "source": "water_copper6_split",
+   "target": "copper_furnace12"
+  },
+  {
+   "source": "water_copper7",
+   "target": "water_copper7_split"
+  },
+  {
+   "source": "water_copper7_split",
+   "target": "copper_furnace13"
+  },
+  {
+   "source": "water_copper7_split",
+   "target": "copper_furnace14"
+  },
+  {
+   "source": "water_copper8",
+   "target": "copper_furnace15"
+  },
+  {
+   "source": "grass_grinder1",
+   "target": "solution_pool1"
+  },
+  {
+   "source": "solution_pool1",
+   "target": "filler1"
+  },
+  {
+   "source": "copper_furnace9",
+   "target": "bottle_shaper1"
+  },
+  {
+   "source": "copper_furnace10",
+   "target": "bottle_shaper1"
+  },
+  {
+   "source": "bottle_shaper1",
+   "target": "filler1"
+  },
+  {
+   "source": "filler1",
+   "target": "drink_packer1"
+  },
+  {
+   "source": "copper_furnace1",
+   "target": "fitting1"
+  },
+  {
+   "source": "fitting1",
+   "target": "drink_packer1"
+  },
+  {
+   "source": "copper_furnace2",
+   "target": "fitting2"
+  },
+  {
+   "source": "fitting2",
+   "target": "drink_packer1"
+  },
+  {
+   "source": "grass_grinder1",
+   "target": "solution_pool2"
+  },
+  {
+   "source": "solution_pool2",
+   "target": "filler2"
+  },
+  {
+   "source": "copper_furnace11",
+   "target": "bottle_shaper2"
+  },
+  {
+   "source": "copper_furnace12",
+   "target": "bottle_shaper2"
+  },
+  {
+   "source": "bottle_shaper2",
+   "target": "filler2"
+  },
+  {
+   "source": "filler2",
+   "target": "drink_packer2"
+  },
+  {
+   "source": "copper_furnace3",
+   "target": "fitting3"
+  },
+  {
+   "source": "fitting3",
+   "target": "drink_packer2"
+  },
+  {
+   "source": "copper_furnace4",
+   "target": "fitting4"
+  },
+  {
+   "source": "fitting4",
+   "target": "drink_packer2"
+  },
+  {
+   "source": "grass_grinder2",
+   "target": "solution_pool3"
+  },
+  {
+   "source": "solution_pool3",
+   "target": "filler3"
+  },
+  {
+   "source": "copper_furnace13",
+   "target": "bottle_shaper3"
+  },
+  {
+   "source": "copper_furnace14",
+   "target": "bottle_shaper3"
+  },
+  {
+   "source": "bottle_shaper3",
+   "target": "filler3"
+  },
+  {
+   "source": "filler3",
+   "target": "drink_packer3"
+  },
+  {
+   "source": "copper_furnace5",
+   "target": "fitting5"
+  },
+  {
+   "source": "fitting5",
+   "target": "drink_packer3"
+  },
+  {
+   "source": "copper_furnace6",
+   "target": "fitting6"
+  },
+  {
+   "source": "fitting6",
+   "target": "drink_packer3"
+  },
+  {
+   "source": "grass_grinder2",
+   "target": "solution_pool4"
+  },
+  {
+   "source": "solution_pool4",
+   "target": "filler4"
+  },
+  {
+   "source": "copper_furnace15",
+   "target": "bottle_shaper4"
+  },
+  {
+   "source": "copper_furnace16",
+   "target": "bottle_shaper4"
+  },
+  {
+   "source": "bottle_shaper4",
+   "target": "filler4"
+  },
+  {
+   "source": "filler4",
+   "target": "drink_packer4"
+  },
+  {
+   "source": "copper_furnace7",
+   "target": "fitting7"
+  },
+  {
+   "source": "fitting7",
+   "target": "drink_packer4"
+  },
+  {
+   "source": "copper_furnace8",
+   "target": "fitting8"
+  },
+  {
+   "source": "fitting8",
+   "target": "drink_packer4"
+  },
+  {
+   "source": "water_solution1",
+   "target": "water_solution1_split"
+  },
+  {
+   "source": "water_solution1_split",
+   "target": "solution_pool1"
+  },
+  {
+   "source": "water_solution1_split",
+   "target": "solution_pool2"
+  },
+  {
+   "source": "water_solution2",
+   "target": "water_solution2_split"
+  },
+  {
+   "source": "water_solution2_split",
+   "target": "solution_pool3"
+  },
+  {
+   "source": "water_solution2_split",
+   "target": "solution_pool4"
+  },
+  {
+   "source": "drink_packer1",
+   "target": "drink_join1"
+  },
+  {
+   "source": "drink_packer2",
+   "target": "drink_join1"
+  },
+  {
+   "source": "drink_join1",
+   "target": "drink_store1"
+  },
+  {
+   "source": "drink_packer3",
+   "target": "drink_join2"
+  },
+  {
+   "source": "drink_packer4",
+   "target": "drink_join2"
+  },
+  {
+   "source": "drink_join2",
+   "target": "drink_store2"
+  },
+  {
+   "source": "carbon_furnace1",
+   "target": "oven1"
+  },
+  {
+   "source": "carbon_furnace1",
+   "target": "oven2"
+  },
+  {
+   "source": "carbon_furnace2",
+   "target": "oven3"
+  },
+  {
+   "source": "carbon_furnace2",
+   "target": "oven4"
+  },
+  {
+   "source": "gas_pump",
+   "target": "disperser"
+  },
+  {
+   "source": "water_xiranite1",
+   "target": "water_xiranite1_split"
+  },
+  {
+   "source": "water_xiranite1_split",
+   "target": "oven1"
+  },
+  {
+   "source": "water_xiranite1_split",
+   "target": "xiranite_pool1"
+  },
+  {
+   "source": "oven1",
+   "target": "xiranite_pool1"
+  },
+  {
+   "source": "xiranite_pool1",
+   "target": "waste_pool1"
+  },
+  {
+   "source": "copper_furnace1",
+   "target": "waste_pool1"
+  },
+  {
+   "source": "waste_pool1",
+   "target": "purifier"
+  },
+  {
+   "source": "water_xiranite2",
+   "target": "water_xiranite2_split"
+  },
+  {
+   "source": "water_xiranite2_split",
+   "target": "oven2"
+  },
+  {
+   "source": "water_xiranite2_split",
+   "target": "xiranite_pool2"
+  },
+  {
+   "source": "oven2",
+   "target": "xiranite_pool2"
+  },
+  {
+   "source": "xiranite_pool2",
+   "target": "waste_pool2"
+  },
+  {
+   "source": "copper_furnace2",
+   "target": "waste_pool2"
+  },
+  {
+   "source": "waste_pool2",
+   "target": "purifier"
+  },
+  {
+   "source": "water_xiranite3",
+   "target": "water_xiranite3_split"
+  },
+  {
+   "source": "water_xiranite3_split",
+   "target": "oven3"
+  },
+  {
+   "source": "water_xiranite3_split",
+   "target": "xiranite_pool3"
+  },
+  {
+   "source": "oven3",
+   "target": "xiranite_pool3"
+  },
+  {
+   "source": "xiranite_pool3",
+   "target": "waste_pool3"
+  },
+  {
+   "source": "copper_furnace3",
+   "target": "waste_pool3"
+  },
+  {
+   "source": "waste_pool3",
+   "target": "inert_join",
+   "item": "item_liquid_xiranite_lowpoly"
+  },
+  {
+   "source": "water_xiranite4",
+   "target": "water_xiranite4_split"
+  },
+  {
+   "source": "water_xiranite4_split",
+   "target": "oven4"
+  },
+  {
+   "source": "water_xiranite4_split",
+   "target": "xiranite_pool4"
+  },
+  {
+   "source": "oven4",
+   "target": "xiranite_pool4"
+  },
+  {
+   "source": "xiranite_pool4",
+   "target": "waste_pool4"
+  },
+  {
+   "source": "copper_furnace4",
+   "target": "waste_pool4"
+  },
+  {
+   "source": "waste_pool4",
+   "target": "inert_join",
+   "item": "item_liquid_xiranite_lowpoly"
+  },
+  {
+   "source": "inert_join",
+   "target": "purifier"
+  },
+  {
+   "source": "purifier",
+   "target": "copper_furnace16"
+  },
+  {
+   "source": "iron_ore1",
+   "target": "iron_furnace1"
+  },
+  {
+   "source": "iron_furnace1",
+   "target": "iron_grinder1"
+  },
+  {
+   "source": "iron_grinder1",
+   "target": "crystal_pool1"
+  },
+  {
+   "source": "iron_ore2",
+   "target": "iron_furnace2"
+  },
+  {
+   "source": "iron_furnace2",
+   "target": "iron_grinder2"
+  },
+  {
+   "source": "iron_grinder2",
+   "target": "crystal_pool2"
+  },
+  {
+   "source": "iron_ore3",
+   "target": "iron_furnace3"
+  },
+  {
+   "source": "iron_furnace3",
+   "target": "iron_grinder3"
+  },
+  {
+   "source": "iron_grinder3",
+   "target": "crystal_pool3"
+  },
+  {
+   "source": "waste_pool1",
+   "target": "crystal_pool1"
+  },
+  {
+   "source": "waste_pool2",
+   "target": "crystal_pool1"
+  },
+  {
+   "source": "waste_pool3",
+   "target": "crystal_pool2"
+  },
+  {
+   "source": "waste_pool4",
+   "target": "crystal_pool2"
+  },
+  {
+   "source": "purifier",
+   "target": "crystal_pool3"
+  },
+  {
+   "source": "originium_ore1",
+   "target": "originium_grinder1"
+  },
+  {
+   "source": "originium_grinder1",
+   "target": "originium_mill1"
+  },
+  {
+   "source": "originium_ore2",
+   "target": "originium_grinder2"
+  },
+  {
+   "source": "originium_grinder2",
+   "target": "originium_mill1"
+  },
+  {
+   "source": "originium_ore3",
+   "target": "originium_grinder3"
+  },
+  {
+   "source": "originium_grinder3",
+   "target": "originium_mill2"
+  },
+  {
+   "source": "originium_ore4",
+   "target": "originium_grinder4"
+  },
+  {
+   "source": "originium_grinder4",
+   "target": "originium_mill2"
+  },
+  {
+   "source": "originium_ore5",
+   "target": "originium_grinder5"
+  },
+  {
+   "source": "originium_grinder5",
+   "target": "originium_mill3"
+  },
+  {
+   "source": "originium_ore6",
+   "target": "originium_grinder6"
+  },
+  {
+   "source": "originium_grinder6",
+   "target": "originium_mill3"
+  },
+  {
+   "source": "originium_ore7",
+   "target": "originium_grinder7"
+  },
+  {
+   "source": "originium_grinder7",
+   "target": "originium_mill4"
+  },
+  {
+   "source": "originium_ore8",
+   "target": "originium_grinder8"
+  },
+  {
+   "source": "originium_grinder8",
+   "target": "originium_mill4"
+  },
+  {
+   "source": "originium_ore9",
+   "target": "originium_grinder9"
+  },
+  {
+   "source": "originium_grinder9",
+   "target": "originium_mill5"
+  },
+  {
+   "source": "originium_ore10",
+   "target": "originium_grinder10"
+  },
+  {
+   "source": "originium_grinder10",
+   "target": "originium_mill5"
+  },
+  {
+   "source": "originium_ore11",
+   "target": "originium_grinder11"
+  },
+  {
+   "source": "originium_grinder11",
+   "target": "originium_mill6"
+  },
+  {
+   "source": "originium_ore12",
+   "target": "originium_grinder12"
+  },
+  {
+   "source": "originium_grinder12",
+   "target": "originium_mill6"
+  },
+  {
+   "source": "originium_ore13",
+   "target": "originium_grinder13"
+  },
+  {
+   "source": "originium_grinder13",
+   "target": "originium_mill7"
+  },
+  {
+   "source": "originium_ore14",
+   "target": "originium_grinder14"
+  },
+  {
+   "source": "originium_grinder14",
+   "target": "originium_mill7"
+  },
+  {
+   "source": "originium_ore15",
+   "target": "originium_grinder15"
+  },
+  {
+   "source": "originium_grinder15",
+   "target": "originium_mill8"
+  },
+  {
+   "source": "originium_ore16",
+   "target": "originium_grinder16"
+  },
+  {
+   "source": "originium_grinder16",
+   "target": "originium_mill8"
+  },
+  {
+   "source": "originium_ore17",
+   "target": "originium_grinder17"
+  },
+  {
+   "source": "originium_grinder17",
+   "target": "originium_mill9"
+  },
+  {
+   "source": "originium_ore18",
+   "target": "originium_grinder18"
+  },
+  {
+   "source": "originium_grinder18",
+   "target": "originium_mill9"
+  },
+  {
+   "source": "originium_ore19",
+   "target": "originium_grinder19"
+  },
+  {
+   "source": "originium_grinder19",
+   "target": "originium_mill10"
+  },
+  {
+   "source": "originium_ore20",
+   "target": "originium_grinder20"
+  },
+  {
+   "source": "originium_grinder20",
+   "target": "originium_mill10"
+  },
+  {
+   "source": "originium_mill1",
+   "target": "battery_packer1"
+  },
+  {
+   "source": "originium_mill2",
+   "target": "battery_packer1"
+  },
+  {
+   "source": "originium_mill3",
+   "target": "battery_packer1"
+  },
+  {
+   "source": "originium_mill4",
+   "target": "battery_packer1"
+  },
+  {
+   "source": "originium_mill5",
+   "target": "battery_packer2"
+  },
+  {
+   "source": "originium_mill6",
+   "target": "battery_packer2"
+  },
+  {
+   "source": "originium_mill7",
+   "target": "battery_packer2"
+  },
+  {
+   "source": "originium_mill8",
+   "target": "battery_packer2"
+  },
+  {
+   "source": "originium_mill9",
+   "target": "battery_packer3"
+  },
+  {
+   "source": "originium_mill10",
+   "target": "battery_packer3"
+  },
+  {
+   "source": "sand_planter1a",
+   "target": "sand_seeds1"
+  },
+  {
+   "source": "sand_seeds1",
+   "target": "sand_planter1a"
+  },
+  {
+   "source": "sand_seeds1",
+   "target": "sand_planter1b"
+  },
+  {
+   "source": "sand_planter1b",
+   "target": "sand_grinder1"
+  },
+  {
+   "source": "sand_grinder1",
+   "target": "originium_mill1"
+  },
+  {
+   "source": "sand_grinder1",
+   "target": "originium_mill2"
+  },
+  {
+   "source": "sand_grinder1",
+   "target": "originium_mill3"
+  },
+  {
+   "source": "sand_planter2a",
+   "target": "sand_seeds2"
+  },
+  {
+   "source": "sand_seeds2",
+   "target": "sand_planter2a"
+  },
+  {
+   "source": "sand_seeds2",
+   "target": "sand_planter2b"
+  },
+  {
+   "source": "sand_planter2b",
+   "target": "sand_grinder2"
+  },
+  {
+   "source": "sand_grinder2",
+   "target": "originium_mill4"
+  },
+  {
+   "source": "sand_grinder2",
+   "target": "originium_mill5"
+  },
+  {
+   "source": "sand_grinder2",
+   "target": "originium_mill6"
+  },
+  {
+   "source": "sand_planter3a",
+   "target": "sand_seeds3"
+  },
+  {
+   "source": "sand_seeds3",
+   "target": "sand_planter3a"
+  },
+  {
+   "source": "sand_seeds3",
+   "target": "sand_planter3b"
+  },
+  {
+   "source": "sand_planter3b",
+   "target": "sand_grinder3"
+  },
+  {
+   "source": "sand_grinder3",
+   "target": "originium_mill7"
+  },
+  {
+   "source": "sand_grinder3",
+   "target": "originium_mill8"
+  },
+  {
+   "source": "sand_grinder3",
+   "target": "originium_mill9"
+  },
+  {
+   "source": "sand_planter4a",
+   "target": "sand_seeds4"
+  },
+  {
+   "source": "sand_seeds4",
+   "target": "sand_planter4a"
+  },
+  {
+   "source": "sand_seeds4",
+   "target": "sand_planter4b"
+  },
+  {
+   "source": "sand_planter4b",
+   "target": "sand_grinder4"
+  },
+  {
+   "source": "sand_grinder4",
+   "target": "originium_mill10"
+  },
+  {
+   "source": "crystal_pool1",
+   "target": "battery_packer1"
+  },
+  {
+   "source": "battery_packer1",
+   "target": "battery_join"
+  },
+  {
+   "source": "crystal_pool2",
+   "target": "battery_packer2"
+  },
+  {
+   "source": "battery_packer2",
+   "target": "battery_join"
+  },
+  {
+   "source": "crystal_pool3",
+   "target": "battery_packer3"
+  },
+  {
+   "source": "battery_packer3",
+   "target": "battery_join"
+  },
+  {
+   "source": "battery_join",
+   "target": "battery_split"
+  },
+  {
+   "source": "battery_split",
+   "target": "thermal_bank1"
+  },
+  {
+   "source": "battery_split",
+   "target": "battery_store"
+  },
+  {
+   "source": "copper_furnace5",
+   "target": "sewage_join1",
+   "item": "item_liquid_sewage"
+  },
+  {
+   "source": "copper_furnace6",
+   "target": "sewage_join1",
+   "item": "item_liquid_sewage"
+  },
+  {
+   "source": "copper_furnace7",
+   "target": "sewage_join1",
+   "item": "item_liquid_sewage"
+  },
+  {
+   "source": "sewage_join1",
+   "target": "sewage_join1b"
+  },
+  {
+   "source": "copper_furnace8",
+   "target": "sewage_join1b",
+   "item": "item_liquid_sewage"
+  },
+  {
+   "source": "sewage_join1b",
+   "target": "drain1"
+  },
+  {
+   "source": "copper_furnace9",
+   "target": "sewage_join2",
+   "item": "item_liquid_sewage"
+  },
+  {
+   "source": "copper_furnace10",
+   "target": "sewage_join2",
+   "item": "item_liquid_sewage"
+  },
+  {
+   "source": "copper_furnace11",
+   "target": "sewage_join2",
+   "item": "item_liquid_sewage"
+  },
+  {
+   "source": "sewage_join2",
+   "target": "sewage_join2b"
+  },
+  {
+   "source": "copper_furnace12",
+   "target": "sewage_join2b",
+   "item": "item_liquid_sewage"
+  },
+  {
+   "source": "sewage_join2b",
+   "target": "drain2"
+  },
+  {
+   "source": "copper_furnace13",
+   "target": "sewage_join3",
+   "item": "item_liquid_sewage"
+  },
+  {
+   "source": "copper_furnace14",
+   "target": "sewage_join3",
+   "item": "item_liquid_sewage"
+  },
+  {
+   "source": "copper_furnace15",
+   "target": "sewage_join3",
+   "item": "item_liquid_sewage"
+  },
+  {
+   "source": "sewage_join3",
+   "target": "sewage_join3b"
+  },
+  {
+   "source": "copper_furnace16",
+   "target": "sewage_join3b",
+   "item": "item_liquid_sewage"
+  },
+  {
+   "source": "sewage_join3b",
+   "target": "drain3"
+  },
+  {
+   "source": "crystal_pool1",
+   "target": "sewage_join4",
+   "item": "item_liquid_sewage"
+  },
+  {
+   "source": "crystal_pool2",
+   "target": "sewage_join4",
+   "item": "item_liquid_sewage"
+  },
+  {
+   "source": "crystal_pool3",
+   "target": "sewage_join4",
+   "item": "item_liquid_sewage"
+  },
+  {
+   "source": "sewage_join4",
+   "target": "drain4"
+  }
+ ],
+ "zones": {
+  "grass_planter1": "锦草田",
+  "grass_seeds1": "锦草田",
+  "grass_grinder1": "锦草田",
+  "grass_planter2": "锦草田",
+  "grass_seeds2": "锦草田",
+  "grass_grinder2": "锦草田",
+  "grass_planter3": "锦草田",
+  "grass_seeds3": "锦草田",
+  "grass_planter4": "锦草田",
+  "grass_seeds4": "锦草田",
+  "water_grass1": "锦草田",
+  "water_grass1_split": "锦草田",
+  "water_grass2": "锦草田",
+  "water_grass2_split": "锦草田",
+  "copper_ore1": "赤铜块",
+  "copper_furnace1": "赤铜块",
+  "copper_ore2": "赤铜块",
+  "copper_furnace2": "赤铜块",
+  "copper_ore3": "赤铜块",
+  "copper_furnace3": "赤铜块",
+  "copper_ore4": "赤铜块",
+  "copper_furnace4": "赤铜块",
+  "copper_ore5": "赤铜块",
+  "copper_furnace5": "赤铜块",
+  "copper_ore6": "赤铜块",
+  "copper_furnace6": "赤铜块",
+  "copper_ore7": "赤铜块",
+  "copper_furnace7": "赤铜块",
+  "copper_ore8": "赤铜块",
+  "copper_furnace8": "赤铜块",
+  "copper_ore9": "赤铜块",
+  "copper_furnace9": "赤铜块",
+  "copper_ore10": "赤铜块",
+  "copper_furnace10": "赤铜块",
+  "copper_ore11": "赤铜块",
+  "copper_furnace11": "赤铜块",
+  "copper_ore12": "赤铜块",
+  "copper_furnace12": "赤铜块",
+  "copper_ore13": "赤铜块",
+  "copper_furnace13": "赤铜块",
+  "copper_ore14": "赤铜块",
+  "copper_furnace14": "赤铜块",
+  "copper_ore15": "赤铜块",
+  "copper_furnace15": "赤铜块",
+  "copper_ore16": "赤铜块",
+  "copper_furnace16": "赤铜块",
+  "water_copper1": "赤铜块",
+  "water_copper1_split": "赤铜块",
+  "water_copper2": "赤铜块",
+  "water_copper2_split": "赤铜块",
+  "water_copper3": "赤铜块",
+  "water_copper3_split": "赤铜块",
+  "water_copper4": "赤铜块",
+  "water_copper4_split": "赤铜块",
+  "water_copper5": "赤铜块",
+  "water_copper5_split": "赤铜块",
+  "water_copper6": "赤铜块",
+  "water_copper6_split": "赤铜块",
+  "water_copper7": "赤铜块",
+  "water_copper7_split": "赤铜块",
+  "water_copper8": "赤铜块",
+  "solution_pool1": "软饮",
+  "bottle_shaper1": "软饮",
+  "filler1": "软饮",
+  "drink_packer1": "软饮",
+  "fitting1": "软饮",
+  "fitting2": "软饮",
+  "solution_pool2": "软饮",
+  "bottle_shaper2": "软饮",
+  "filler2": "软饮",
+  "drink_packer2": "软饮",
+  "fitting3": "软饮",
+  "fitting4": "软饮",
+  "solution_pool3": "软饮",
+  "bottle_shaper3": "软饮",
+  "filler3": "软饮",
+  "drink_packer3": "软饮",
+  "fitting5": "软饮",
+  "fitting6": "软饮",
+  "solution_pool4": "软饮",
+  "bottle_shaper4": "软饮",
+  "filler4": "软饮",
+  "drink_packer4": "软饮",
+  "fitting7": "软饮",
+  "fitting8": "软饮",
+  "water_solution1": "软饮",
+  "water_solution1_split": "软饮",
+  "water_solution2": "软饮",
+  "water_solution2_split": "软饮",
+  "drink_join1": "软饮",
+  "drink_store1": "软饮",
+  "drink_join2": "软饮",
+  "drink_store2": "软饮",
+  "carbon_furnace1": "碳块",
+  "carbon_furnace2": "碳块",
+  "gas_pump": "息壤",
+  "disperser": "息壤",
+  "purifier": "壤晶",
+  "oven1": "息壤",
+  "xiranite_pool1": "壤晶",
+  "waste_pool1": "壤晶",
+  "water_xiranite1": "息壤",
+  "water_xiranite1_split": "息壤",
+  "oven2": "息壤",
+  "xiranite_pool2": "壤晶",
+  "waste_pool2": "壤晶",
+  "water_xiranite2": "息壤",
+  "water_xiranite2_split": "息壤",
+  "oven3": "息壤",
+  "xiranite_pool3": "壤晶",
+  "waste_pool3": "壤晶",
+  "water_xiranite3": "息壤",
+  "water_xiranite3_split": "息壤",
+  "oven4": "息壤",
+  "xiranite_pool4": "壤晶",
+  "waste_pool4": "壤晶",
+  "water_xiranite4": "息壤",
+  "water_xiranite4_split": "息壤",
+  "inert_join": "壤晶",
+  "crystal_pool1": "壤晶",
+  "iron_ore1": "壤晶",
+  "iron_furnace1": "壤晶",
+  "iron_grinder1": "壤晶",
+  "crystal_pool2": "壤晶",
+  "iron_ore2": "壤晶",
+  "iron_furnace2": "壤晶",
+  "iron_grinder2": "壤晶",
+  "crystal_pool3": "壤晶",
+  "iron_ore3": "壤晶",
+  "iron_furnace3": "壤晶",
+  "iron_grinder3": "壤晶",
+  "originium_ore1": "致密源石粉末",
+  "originium_grinder1": "致密源石粉末",
+  "originium_ore2": "致密源石粉末",
+  "originium_grinder2": "致密源石粉末",
+  "originium_ore3": "致密源石粉末",
+  "originium_grinder3": "致密源石粉末",
+  "originium_ore4": "致密源石粉末",
+  "originium_grinder4": "致密源石粉末",
+  "originium_ore5": "致密源石粉末",
+  "originium_grinder5": "致密源石粉末",
+  "originium_ore6": "致密源石粉末",
+  "originium_grinder6": "致密源石粉末",
+  "originium_ore7": "致密源石粉末",
+  "originium_grinder7": "致密源石粉末",
+  "originium_ore8": "致密源石粉末",
+  "originium_grinder8": "致密源石粉末",
+  "originium_ore9": "致密源石粉末",
+  "originium_grinder9": "致密源石粉末",
+  "originium_ore10": "致密源石粉末",
+  "originium_grinder10": "致密源石粉末",
+  "originium_ore11": "致密源石粉末",
+  "originium_grinder11": "致密源石粉末",
+  "originium_ore12": "致密源石粉末",
+  "originium_grinder12": "致密源石粉末",
+  "originium_ore13": "致密源石粉末",
+  "originium_grinder13": "致密源石粉末",
+  "originium_ore14": "致密源石粉末",
+  "originium_grinder14": "致密源石粉末",
+  "originium_ore15": "致密源石粉末",
+  "originium_grinder15": "致密源石粉末",
+  "originium_ore16": "致密源石粉末",
+  "originium_grinder16": "致密源石粉末",
+  "originium_ore17": "致密源石粉末",
+  "originium_grinder17": "致密源石粉末",
+  "originium_ore18": "致密源石粉末",
+  "originium_grinder18": "致密源石粉末",
+  "originium_ore19": "致密源石粉末",
+  "originium_grinder19": "致密源石粉末",
+  "originium_ore20": "致密源石粉末",
+  "originium_grinder20": "致密源石粉末",
+  "originium_mill1": "致密源石粉末",
+  "originium_mill2": "致密源石粉末",
+  "originium_mill3": "致密源石粉末",
+  "originium_mill4": "致密源石粉末",
+  "originium_mill5": "致密源石粉末",
+  "originium_mill6": "致密源石粉末",
+  "originium_mill7": "致密源石粉末",
+  "originium_mill8": "致密源石粉末",
+  "originium_mill9": "致密源石粉末",
+  "originium_mill10": "致密源石粉末",
+  "sand_planter1a": "砂叶田",
+  "sand_planter1b": "砂叶田",
+  "sand_seeds1": "砂叶田",
+  "sand_grinder1": "砂叶田",
+  "sand_planter2a": "砂叶田",
+  "sand_planter2b": "砂叶田",
+  "sand_seeds2": "砂叶田",
+  "sand_grinder2": "砂叶田",
+  "sand_planter3a": "砂叶田",
+  "sand_planter3b": "砂叶田",
+  "sand_seeds3": "砂叶田",
+  "sand_grinder3": "砂叶田",
+  "sand_planter4a": "砂叶田",
+  "sand_planter4b": "砂叶田",
+  "sand_seeds4": "砂叶田",
+  "sand_grinder4": "砂叶田",
+  "battery_join": "电池",
+  "battery_split": "电池",
+  "battery_store": "电池",
+  "battery_packer1": "电池",
+  "battery_packer2": "电池",
+  "battery_packer3": "电池",
+  "thermal_bank1": "电池",
+  "sewage_join1": "赤铜块",
+  "drain1": "赤铜块",
+  "sewage_join1b": "赤铜块",
+  "sewage_join2": "赤铜块",
+  "drain2": "赤铜块",
+  "sewage_join2b": "赤铜块",
+  "sewage_join3": "赤铜块",
+  "drain3": "赤铜块",
+  "sewage_join3b": "赤铜块",
+  "sewage_join4": "壤晶",
+  "drain4": "壤晶"
+ }
+}

@@ -1,0 +1,24 @@
+{
+  "game": "endfield-1.7",
+  "nodes": [
+    {"id": "pump",       "type": "machine", "recipe": "pump:pump_1:item_liquid_water", "speed": 0.5},
+    {"id": "water_split","type": "splitter"},
+    {"id": "planter1",   "type": "machine", "recipe": "planter_plant_grass_1_1"},
+    {"id": "collector1", "type": "machine", "recipe": "seedcollector_plant_grass_1_1"},
+    {"id": "store1",     "type": "depot_in"},
+    {"id": "planter2",   "type": "machine", "recipe": "planter_plant_grass_1_1"},
+    {"id": "collector2", "type": "machine", "recipe": "seedcollector_plant_grass_1_1"},
+    {"id": "store2",     "type": "depot_in"}
+  ],
+  "links": [
+    {"source": "pump",        "target": "water_split"},
+    {"source": "water_split", "target": "planter1"},
+    {"source": "water_split", "target": "planter2"},
+    {"source": "planter1",    "target": "collector1"},
+    {"source": "planter1",    "target": "store1"},
+    {"source": "collector1",  "target": "planter1"},
+    {"source": "planter2",    "target": "collector2"},
+    {"source": "planter2",    "target": "store2"},
+    {"source": "collector2",  "target": "planter2"}
+  ]
+}

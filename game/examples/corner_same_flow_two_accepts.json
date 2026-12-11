@@ -1,0 +1,19 @@
+{
+  "game": "endfield-1.7",
+  "nodes": [
+    {"id": "powder",   "type": "depot_out", "item": "item_copper_powder"},
+    {"id": "pool",     "type": "machine", "recipe": "pool_liquid_copper_1"},
+    {"id": "purifier", "type": "machine", "recipe": "liquid_purifier_copper_enr_1"},
+    {"id": "bottles",  "type": "depot_out", "item": "item_iron_bottle"},
+    {"id": "filler",   "type": "machine", "recipe": "filling_bottled_iron_copper_enr"},
+    {"id": "store",    "type": "depot_in"}
+  ],
+  "links": [
+    {"source": "powder",   "target": "pool"},
+    {"source": "pool",     "target": "purifier"},
+    {"source": "purifier", "target": "pool",   "item": "item_liquid_acid"},
+    {"source": "purifier", "target": "filler", "item": "item_liquid_copper_enr"},
+    {"source": "bottles",  "target": "filler"},
+    {"source": "filler",   "target": "store"}
+  ]
+}
