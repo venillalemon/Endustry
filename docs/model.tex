@@ -11,6 +11,8 @@
 \makeatother
 \usepackage{xcolor}
 \definecolor{refblue}{HTML}{214D79}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \usepackage[colorlinks=true,linkcolor=refblue,pdfusetitle,bookmarksnumbered=true]{hyperref}
 
 % Keep the full parenthesized reference inside the clickable area.
@@ -148,24 +150,74 @@ Water levels do not need vertices of their own. By \eqref{eq:sl}, $o_i$ and the 
 \item \textbf{Merger $n$ with outgoing edge $j$.} Rule \eqref{eq:mo} gives $o_k\to o_j$ for $k\in\In(n)$. For each $i\in\In(n)$, rules \eqref{eq:ma} and \eqref{eq:ml} give $a_j\to a_i$, and $o_k\to a_i$ for $k\in\In(n)$ with $k\ne i$.
 \end{itemize}
 
-All three node types give the same pattern of arcs. Of the two variables on each edge incident to $n$, one is determined by $n$ and the other by the opposite endpoint. On an incoming edge $i$, $n$ determines $a_i$ and the opposite endpoint determines $o_i$. On an outgoing edge $j$, $n$ determines $o_j$ and the opposite endpoint determines $a_j$. Thus, for each ordered pair of distinct edges $e,e'$ incident to $n$, there is an arc from the variable on $e$ determined by the opposite endpoint to the variable on $e'$ determined by $n$. These are all the arcs contributed by $n$. A node incident to $d$ edges contributes $d(d-1)$ arcs. There is no arc between $o_e$ and $a_e$ on the same edge.
+All three node types give the same pattern of arcs. Of the two variables on each edge incident to $n$, one is determined by $n$ and the other by the opposite endpoint. On an incoming edge $i$, $n$ determines $a_i$ and the opposite endpoint determines $o_i$. On an outgoing edge $j$, $n$ determines $o_j$ and the opposite endpoint determines $a_j$. Thus, for each ordered pair of distinct edges $e,e'$ incident to $n$, there is an arc from the variable on $e$ determined by the opposite endpoint to the variable on $e'$ determined by $n$. These are all the arcs contributed by $n$. A node incident to $d$ edges contributes $d(d-1)$ arcs. There is no arc between $o_e$ and $a_e$ on the same edge. Figure~\ref{fig:construction} shows the construction at a node with two incoming and two outgoing edges.
 
-For example, consider a machine $n$ with incoming edges $1,2$ and outgoing edge $3$. The other endpoint of each edge is a machine connected only to that edge. Machine $n$ determines $a_1,a_2,o_3$, and the three other machines determine $o_1,o_2,a_3$. The dependency graph has six arcs:
-\[
- o_1\to a_2,\quad o_1\to o_3,\qquad o_2\to a_1,\quad o_2\to o_3,\qquad a_3\to a_1,\quad a_3\to a_2.
-\]
-The vertices $o_1,o_2,a_3$ have no incoming arcs. Each is determined by a machine with only one incident edge, so its rule involves only constants. For example, $o_1=\min(\capv_1,\beta X)$, where $\beta$ is the number of items produced per cycle and $X$ is the full operating rate of the machine at the tail of edge $1$. We can compute these three variables first, then follow the six arcs to compute the other three. Theorem~\ref{thm:forest} characterizes when such an ordering exists.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.75cm,y=0.75cm,
+  >={Stealth[length=5pt,width=4pt]},
+  edge/.style={->,line width=0.9pt},
+  faint/.style={black!45},
+  var/.style={circle,draw,fill=white,inner sep=0.8pt,minimum size=0.5cm,font=\small},
+  arc/.style={->,line width=0.5pt}]
+\newcommand{\nodebox}[1][]{%
+  \draw[rounded corners=2pt,#1] (-0.35,-1.8) rectangle (0.35,1.8);
+  \node[#1] at (0,0) {$n$};}
+\newcommand{\edges}[1][]{%
+  \draw[edge,#1] (-3.2,1.15) -- (-0.35,1.15);
+  \draw[edge,#1] (-3.2,-1.15) -- (-0.35,-1.15);
+  \draw[edge,#1] (0.35,1.15) -- (3.2,1.15);
+  \draw[edge,#1] (0.35,-1.15) -- (3.2,-1.15);}
+\newcommand{\vars}{%
+  \node[var] (o1) at (-2.7,1.15) {$o_1$};  \node[var] (a1) at (-1.0,1.15) {$a_1$};
+  \node[var] (o2) at (-2.7,-1.15) {$o_2$}; \node[var] (a2) at (-1.0,-1.15) {$a_2$};
+  \node[var] (o3) at (1.0,1.15) {$o_3$};   \node[var] (a3) at (2.7,1.15) {$a_3$};
+  \node[var] (o4) at (1.0,-1.15) {$o_4$};  \node[var] (a4) at (2.7,-1.15) {$a_4$};}
+% (a) the node and its edges
+\begin{scope}
+  \nodebox \edges
+  \node[font=\small,above] at (-1.8,1.15) {$1$};  \node[font=\small,above] at (-1.8,-1.15) {$2$};
+  \node[font=\small,above] at (1.8,1.15) {$3$};   \node[font=\small,above] at (1.8,-1.15) {$4$};
+  \node[font=\small] at (0,-2.7) {(a) node $n$ and its edges in $G$};
+\end{scope}
+% (b) the two variables on each edge
+\begin{scope}[shift={(7.3,0)}]
+  \nodebox[faint] \edges[faint] \vars
+  \node[font=\small] at (0,-2.7) {(b) $o_e$ at the tail, $a_e$ at the head};
+\end{scope}
+% (c) the arcs contributed by n
+\begin{scope}[shift={(14.6,0)}]
+  \nodebox[black!20] \vars
+  \draw[arc] (o1) -- (a2);  \draw[arc] (o2) -- (a1);
+  \draw[arc] (a3) -- (o4);  \draw[arc] (a4) -- (o3);
+  \draw[arc] (o1) -- (o4);  \draw[arc] (o2) -- (o3);
+  \draw[arc] (a3) -- (a2);  \draw[arc] (a4) -- (a1);
+  \draw[arc] (o1) to[bend left=28] (o3);  \draw[arc] (a3) to[bend right=28] (a1);
+  \draw[arc] (o2) to[bend right=28] (o4); \draw[arc] (a4) to[bend left=28] (a2);
+  \node[font=\small] at (0,-2.7) {(c) the arcs contributed by $n$ in $H$};
+\end{scope}
+\end{tikzpicture}
+\caption{From $G$ to $H$ at a node $n$ with incoming edges $1,2$ and outgoing edges $3,4$. The opposite endpoints determine $o_1,o_2,a_3,a_4$, and $n$ determines $a_1,a_2,o_3,o_4$. Each of the $4\cdot 3=12$ arcs goes from a variable of the first kind to a variable of the second kind on a different edge.}
+\label{fig:construction}
+\end{figure}
+
+Suppose that in Figure~\ref{fig:construction} the opposite endpoint of each edge is a machine connected only to that edge. Then $o_1,o_2,a_3,a_4$ have no incoming arcs, and the rule for each involves only constants. For instance, $o_1=\min(\capv_1,\beta X)$, where $\beta$ is the number of items produced per cycle and $X$ is the full operating rate of the machine at the tail of edge $1$. We can compute these four variables first, then follow the twelve arcs to compute $a_1,a_2,o_3,o_4$. Theorem~\ref{thm:forest} characterizes when such an ordering exists.
 
 \begin{theorem}\label{thm:forest}
 The dependency graph $H$ is a directed acyclic graph (DAG) if and only if the material flow graph $G$ is a forest.
 \end{theorem}
 
 \begin{proof}
-First suppose $G$ is a forest. Each variable $x\in V$ lies on an edge $e$ and is determined at one endpoint of $e$. Delete $e$ from $G$, and let $B(x)$ be the set of nodes still joined to that endpoint by a walk, together with the endpoint itself.
+First suppose $G$ is a forest. For an edge $e$ with tail $u$ and head $v$, write $G-e$ for the graph with the same nodes as $G$ and with edge set $E\setminus\{e\}$. Define
+\begin{align*}
+ B(o_e)&=\text{the node set of the connected component of $G-e$ containing $u$},\\
+ B(a_e)&=\text{the node set of the connected component of $G-e$ containing $v$}.
+\end{align*}
+Both are subsets of $N$. As everywhere in this section, edge directions are disregarded, so these are connected components of the undirected graph, not strongly connected components. In words, for each variable, $B$ is the part of $G$ on the side of the endpoint that determines it.
 
-The other endpoint of $e$ is not in $B(x)$. Otherwise, there would be a walk between the two endpoints of $e$ that does not use $e$. We could choose such a walk with no repeated nodes. Together with $e$, it would form a cycle, contradicting the assumption that $G$ is a forest.
+The sets $B(o_e)$ and $B(a_e)$ are disjoint: $v\notin B(o_e)$ and $u\notin B(a_e)$. Otherwise, some walk in $G-e$ would join $u$ and $v$. We could choose such a walk with no repeated nodes. Together with $e$, it would form a cycle, contradicting the assumption that $G$ is a forest.
 
-Consider an arc $x\to y$, contributed by a node $n$. Then $x$ lies on an edge $e$ incident to $n$ and is determined at the opposite endpoint of $e$, while $y$ is determined at $n$ on another edge $e'\ne e$ incident to $n$. Thus $n\notin B(x)$, and $B(y)$ consists of the nodes reachable from $n$ without using $e'$. For any $w\in B(x)$, take a walk from $w$ to the opposite endpoint of $e$ avoiding $e$. Every node on this walk belongs to $B(x)$, so the walk never visits $n$. In particular it does not use $e'$, which is incident to $n$. Appending $e$ gives a walk from $w$ to $n$ that still avoids $e'$. Hence $w\in B(y)$. Moreover, $n\in B(y)$ whereas $n\notin B(x)$, so
+Consider an arc $x\to y$, contributed by a node $n$. Then $x$ lies on an edge $e$ incident to $n$ and is determined at the opposite endpoint of $e$, while $y$ is determined at $n$ on another edge $e'\ne e$ incident to $n$. Thus $B(x)$ is the component of $G-e$ containing the opposite endpoint, so $n\notin B(x)$, and $B(y)$ is the component of $G-e'$ containing $n$. For any $w\in B(x)$, take a walk from $w$ to the opposite endpoint of $e$ avoiding $e$. Every node on this walk belongs to $B(x)$, so the walk never visits $n$. In particular it does not use $e'$, which is incident to $n$. Appending $e$ gives a walk from $w$ to $n$ that still avoids $e'$. Hence $w\in B(y)$. Moreover, $n\in B(y)$ whereas $n\notin B(x)$, so
 \[
  |B(y)|\ge |B(x)|+1.
 \]

@@ -5,15 +5,13 @@ import { fmt, KIND_NAME, usePack } from './pack'
 import { Picker, type Option } from './Picker'
 import { useActions, useResults } from './state'
 
-type Mark = 'starved' | 'blocked' | undefined
-
 /** One substance: picture on top, amount and name below. Inside a machine it is also the port links plug into. */
-function Tile(props: { item: string; qty?: number; side?: 'in' | 'out'; mark?: Mark; hint?: string }) {
+function Tile(props: { item: string; qty?: number; side?: 'in' | 'out'; hint?: string }) {
   const pack = usePack()
-  const { item, qty, side, mark, hint } = props
+  const { item, qty, side, hint } = props
   const name = pack.itemName(item)
   return (
-    <div className={`tile${mark ? ` ${mark}` : ''}`} title={hint ?? name}>
+    <div className="tile" title={hint ?? name}>
       {side && (
         <Handle
           type={side === 'in' ? 'target' : 'source'}
@@ -24,7 +22,6 @@ function Tile(props: { item: string; qty?: number; side?: 'in' | 'out'; mark?: M
       )}
       <div className="pic">
         <img src={pack.itemIcon(item)} alt="" draggable={false} />
-        {mark && <i>{mark === 'starved' ? '缺' : '堵'}</i>}
       </div>
       <span>
         {qty !== undefined && <b>{fmt(qty)} </b>}
@@ -74,17 +71,14 @@ export function FacilityNode({ id, data, selected }: NodeProps<FNode>) {
     const u = report?.utilization ?? 0
     const side = (items: typeof recipe.inputs, which: 'in' | 'out') =>
       items.map((q, k) => {
-        const mark: Mark =
-          which === 'in' && report?.starved_by.includes(q.item) ? 'starved' : which === 'out' && report?.blocked_by.includes(q.item) ? 'blocked' : undefined
         // the box shows amounts per minute at full speed; the recipe's own numbers are in the hint
         const hint =
           `${pack.itemName(q.item)}：满速每分钟 ${fmt(q.qty * perMin)} 个（每次 ${fmt(q.qty)} 个，${cycle} 秒一次）` +
-          (report ? `\n现在每分钟 ${fmt(q.qty * report.rate)} 个` : '') +
-          (mark === 'starved' ? '\n供应不足，拖慢了这台机器' : mark === 'blocked' ? '\n送不出去，拖慢了这台机器' : '')
+          (report ? `\n现在每分钟 ${fmt(q.qty * report.rate)} 个` : '')
         return (
           <Fragment key={q.item}>
             {k > 0 && <span className="plus">+</span>}
-            <Tile item={q.item} qty={q.qty * perMin} side={which} mark={mark} hint={hint} />
+            <Tile item={q.item} qty={q.qty * perMin} side={which} hint={hint} />
           </Fragment>
         )
       })
@@ -118,11 +112,9 @@ export function FacilityNode({ id, data, selected }: NodeProps<FNode>) {
     const u = report?.utilization ?? 0
     // empty until the user picks an item; nothing is ever picked for them
     const item = data.item
-    const blocked = report !== undefined && item !== undefined && report.blocked_by.includes(item)
     const hint = item
       ? `${pack.itemName(item)}：最多每分钟取 ${fmt(rate)} 个` +
         (report ? `\n现在每分钟 ${fmt(report.rate)} 个` : '') +
-        (blocked ? '\n下游收不下，取货被拖慢' : '') +
         '\n点击更换物品'
       : undefined
     return (
@@ -141,7 +133,7 @@ export function FacilityNode({ id, data, selected }: NodeProps<FNode>) {
               value={data.item ?? ''}
               placeholder="空，点击选择物品"
               onChange={(key) => update(id, { item: key || undefined })}
-              render={() => (item ? <Tile item={item} qty={rate} mark={blocked ? 'blocked' : undefined} hint={hint} /> : <div className="tile empty">空</div>)}
+              render={() => (item ? <Tile item={item} qty={rate} hint={hint} /> : <div className="tile empty">空</div>)}
             />
             <Handle type="source" position={Position.Bottom} id="out" className="dot" />
           </div>

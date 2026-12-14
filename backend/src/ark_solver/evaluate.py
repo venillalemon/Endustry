@@ -82,7 +82,6 @@ def _polish(m: Model, o: list[float], a: list[float], tol: float) -> tuple[list[
 def _state(m: Model, o: list[float], a: list[float]) -> State:
     f = flows(o, a)
     r = lambda v: round(v, DIGITS) + 0.0
-    eps = 10 ** -DIGITS
     edges = {
         m.edge_ids[e]: EdgeResult(flow=r(f[e]), offer=r(o[e]), accept=r(a[e])) for e in range(m.n_edges)
     }
@@ -93,11 +92,5 @@ def _state(m: Model, o: list[float], a: list[float]) -> State:
             nodes[m.node_ids[n]] = NodeResult(throughput=r(through))
             continue
         x = core_rate(m, n, o, a)
-        limited = x < m.rate[n] - eps
-        nodes[m.node_ids[n]] = NodeResult(
-            throughput=r(x),
-            utilization=r(x / m.rate[n]) if m.rate[n] > 0 else 0.0,
-            starved_by=[m.edge_ids[i] for i in m.ins[n] if limited and o[i] / m.alpha[i] <= x + eps],
-            blocked_by=[m.edge_ids[j] for j in m.outs[n] if limited and a[j] / m.beta[j] <= x + eps],
-        )
+        nodes[m.node_ids[n]] = NodeResult(throughput=r(x), utilization=r(x / m.rate[n]) if m.rate[n] > 0 else 0.0)
     return State(residual=residual(m, o, a), edges=edges, nodes=nodes)

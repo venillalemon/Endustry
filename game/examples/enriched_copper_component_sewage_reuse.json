@@ -1,0 +1,35 @@
+{
+  "game": "endfield-1.7",
+  "nodes": [
+    {"id": "hetonite_pump",  "type": "machine",   "recipe": "pump:pump_2:item_liquid_copper_enr"},
+    {"id": "iron_powder",    "type": "depot_out", "item": "item_iron_powder"},
+    {"id": "hetonite_pool",  "type": "machine",   "recipe": "pool_copper_enr_1"},
+    {"id": "fitting",        "type": "machine",   "recipe": "component_copper_enr_cmpt_1"},
+    {"id": "xiranite_pump",  "type": "machine",   "recipe": "pump:pump_2:item_liquid_xiranite"},
+    {"id": "waste_pool",     "type": "machine",   "recipe": "pool_liquid_xiranite_poly_1"},
+    {"id": "xiranite1",      "type": "depot_out", "item": "item_xiranite_powder"},
+    {"id": "xiranite2",      "type": "depot_out", "item": "item_xiranite_powder"},
+    {"id": "oven",           "type": "machine",   "recipe": "xiranite_oven_xiranite_enr_powder_1"},
+    {"id": "gearing",        "type": "machine",   "recipe": "winder_equip_script_4_2"},
+    {"id": "gear_store",     "type": "depot_in"},
+    {"id": "bottles",        "type": "depot_out", "item": "item_copper_bottle"},
+    {"id": "inert_filler",   "type": "machine",   "recipe": "filling_bottled_copper_xiranite_lowpoly"},
+    {"id": "inert_store",    "type": "depot_in"}
+  ],
+  "links": [
+    {"id": "hetonite_solution", "source": "hetonite_pump", "target": "hetonite_pool"},
+    {"id": "iron_powder",       "source": "iron_powder",   "target": "hetonite_pool"},
+    {"id": "hetonite",          "source": "hetonite_pool", "target": "fitting",    "item": "item_copper_enr"},
+    {"id": "sewage",            "source": "hetonite_pool", "target": "waste_pool", "item": "item_liquid_sewage"},
+    {"id": "liquid_xiranite",   "source": "xiranite_pump", "target": "waste_pool"},
+    {"id": "waste",             "source": "waste_pool",    "target": "oven",         "item": "item_liquid_xiranite_poly"},
+    {"id": "inert",             "source": "waste_pool",    "target": "inert_filler", "item": "item_liquid_xiranite_lowpoly"},
+    {"id": "xiranite1",         "source": "xiranite1",     "target": "oven"},
+    {"id": "xiranite2",         "source": "xiranite2",     "target": "oven"},
+    {"id": "parts",             "source": "fitting",       "target": "gearing"},
+    {"id": "heavy_xiranite",    "source": "oven",          "target": "gearing"},
+    {"id": "gear",              "source": "gearing",       "target": "gear_store"},
+    {"id": "bottles",           "source": "bottles",       "target": "inert_filler"},
+    {"id": "inert_bottled",     "source": "inert_filler",  "target": "inert_store"}
+  ]
+}

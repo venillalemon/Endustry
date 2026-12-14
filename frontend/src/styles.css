@@ -288,19 +288,6 @@ input:focus {
   margin-top: 2px;
 }
 
-.tile .pic i {
-  position: absolute;
-  top: -4px;
-  right: -10px;
-  min-width: 16px;
-  height: 16px;
-  padding: 0 2px;
-  font: 700 10px/16px system-ui, sans-serif;
-  color: #fff;
-  background: var(--ink);
-  border-radius: 8px;
-}
-
 .tile.empty {
   justify-content: center;
   height: 58px;
@@ -889,7 +876,7 @@ input:focus {
 .machines li {
   display: grid;
   grid-template-columns: 1fr 44px 40px;
-  grid-template-areas: 'name bar pct' 'state state state';
+  grid-template-areas: 'name bar pct';
   align-items: center;
   column-gap: 8px;
   padding: 3px 6px;
@@ -931,8 +918,3 @@ input:focus {
   text-align: right;
 }
 
-.machines li small {
-  grid-area: state;
-  color: var(--muted);
-  font-size: 11px;
-}

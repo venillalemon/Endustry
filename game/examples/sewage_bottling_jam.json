@@ -1,0 +1,19 @@
+{
+  "game": "endfield-1.7",
+  "nodes": [
+    {"id": "ore",     "type": "depot_out", "item": "item_copper_ore"},
+    {"id": "pump",    "type": "machine",   "recipe": "pump:pump_2:item_liquid_water"},
+    {"id": "furnace", "type": "machine",   "recipe": "furnance_copper_nugget_1"},
+    {"id": "shaper",  "type": "machine",   "recipe": "shaper_copper_bottle_1"},
+    {"id": "filler",  "type": "machine",   "recipe": "filling_bottled_copper_sewage"},
+    {"id": "store",   "type": "depot_in"}
+  ],
+  "links": [
+    {"id": "ore",    "source": "ore",     "target": "furnace"},
+    {"id": "water",  "source": "pump",    "target": "furnace"},
+    {"id": "nugget", "source": "furnace", "target": "shaper", "item": "item_copper_nugget"},
+    {"id": "sewage", "source": "furnace", "target": "filler", "item": "item_liquid_sewage"},
+    {"id": "bottle", "source": "shaper",  "target": "filler"},
+    {"id": "out",    "source": "filler",  "target": "store"}
+  ]
+}

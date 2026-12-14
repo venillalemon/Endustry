@@ -61,7 +61,6 @@ A core with no input ports is a source, and one with no output ports is a sink. 
 | `edges[id].accept` | `a`: what the target side could take if the source sent everything. |
 | `nodes[id].throughput` | Core: runs per minute. Split or merge: units per minute. |
 | `nodes[id].utilization` | Core only: runs ÷ `rate`. |
-| `nodes[id].starved_by`, `blocked_by` | Core only: the in-edges and out-edges that hold it below `rate`. |
 | `unique` | `false` when the steady state depends on the initial state (a loop that must be primed). Then the result is the steady state with the largest total flow, and `lower` holds the one with the smallest in the same form (`edges`, `nodes`, `residual`). |
 | `residual` | Largest violation of any equation below. Should be about 0. |
 

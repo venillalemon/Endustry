@@ -10,7 +10,8 @@ The solver only knows cores, splits and merges. Each facility becomes:
                            item, with the recipe quantity as coefficient. An item that
                            arrives on several links goes through a merge first, a product
                            that leaves on several links through a split afterwards; the
-                           edge between that merge or split and the core is unlimited.
+                           edge between that merge or split and the core is capped at
+                           the sum of those links' caps.
 
 An end with nothing connected is not an error. Where a link is missing, a dead end is put:
 a core with rate 0, so that an input nothing supplies is offered 0 and a product with
@@ -215,7 +216,7 @@ def _machine(n, recipe, ins, outs, items, link_ids, pack, problems, g_nodes, g_e
             continue
         extra = f"{n.id}/in/{item}"
         g_nodes.append({"id": extra, "kind": "merge"})
-        g_edges.append(_edge(extra, extra, n.id, None, None, item))
+        g_edges.append(_edge(extra, extra, n.id, len(links) * link_cap(pack, item), None, item))
         edge_item[extra] = item
         for k in links:
             dst_end[k] = (extra, None)
@@ -225,7 +226,7 @@ def _machine(n, recipe, ins, outs, items, link_ids, pack, problems, g_nodes, g_e
             continue
         extra = f"{n.id}/out/{item}"
         g_nodes.append({"id": extra, "kind": "split"})
-        g_edges.append(_edge(extra, n.id, extra, None, item, None))
+        g_edges.append(_edge(extra, n.id, extra, len(links) * link_cap(pack, item), item, None))
         edge_item[extra] = item
         for k in links:
             src_end[k] = (extra, None)

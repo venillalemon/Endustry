@@ -17,9 +17,6 @@ interface Props {
   label: (id: string) => string | undefined
 }
 
-const ORDER = ['idle', 'starved+blocked', 'blocked', 'starved', 'full']
-const STATE: Record<string, string> = { full: '满载', starved: '缺料', blocked: '堵塞', 'starved+blocked': '缺料 堵塞', idle: '停机' }
-
 export function ResultPanel({ report, shown, which, onWhich, problems, stale, busy, onFocus, label }: Props) {
   const pack = usePack()
 
@@ -62,7 +59,7 @@ export function ResultPanel({ report, shown, which, onWhich, problems, stale, bu
 
   const machines = shown.nodes
     .filter((n) => n.type === 'machine')
-    .sort((a, b) => ORDER.indexOf(a.state ?? '') - ORDER.indexOf(b.state ?? '') || (a.utilization ?? 0) - (b.utilization ?? 0))
+    .sort((a, b) => (a.utilization ?? 0) - (b.utilization ?? 0))
   const supply = shown.power.base_w + shown.power.generated_w
 
   return (
@@ -114,13 +111,12 @@ export function ResultPanel({ report, shown, which, onWhich, problems, stale, bu
       <h2>机器负荷</h2>
       <ul className="machines">
         {machines.map((n) => (
-          <li key={n.id} onClick={() => onFocus(n.id)} title={`${STATE[n.state ?? ''] ?? ''}，点击定位`}>
+          <li key={n.id} onClick={() => onFocus(n.id)} title="点击定位">
             <span>{label(n.id)}</span>
             <i>
               <b style={{ width: `${Math.min(100, (n.utilization ?? 0) * 100)}%` }} />
             </i>
             <em>{fmt((n.utilization ?? 0) * 100)}%</em>
-            <small>{STATE[n.state ?? ''] ?? ''}</small>
           </li>
         ))}
       </ul>

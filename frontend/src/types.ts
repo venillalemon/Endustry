@@ -83,9 +83,6 @@ export interface NodeReport {
   machine: string | null
   rate: number
   utilization: number | null
-  state: string | null
-  starved_by: string[]
-  blocked_by: string[]
 }
 
 export interface LinkReport {

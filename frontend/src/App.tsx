@@ -29,6 +29,9 @@ const EXAMPLE_NAME: Record<string, string> = {
   seed_loop: '锦草种子循环',
   soft_drink: '锦草软饮',
   enriched_copper_component: '赫铜装备原件',
+  enriched_copper_component_sewage_reuse: '赫铜装备原件（污水回用）',
+  sewage_bottling_jam: '污水装瓶（配比不平，停机）',
+  liquid_heavy_xiranite: '液化重息壤',
 }
 const ARROW = { type: MarkerType.ArrowClosed, color: '#111', width: 9, height: 9 }
 const nodeTypes = { facility: FacilityNode }

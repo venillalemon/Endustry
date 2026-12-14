@@ -86,18 +86,18 @@ Compiling fails with a list of problems when:
 - one belt would carry two different items (mixed belts are not supported);
 - a liquid is sent to the depot.
 
-A port with no link is not a problem. An input nothing supplies is offered 0, a product with nowhere to go is accepted at 0: the machine stands still, and the report says which item holds it. The same holds for an unconnected side of a splitter, converger, limiter or depot port. A link between such pieces that nothing feeds has `item: null` in the report.
+A port with no link is not a problem. An input nothing supplies is offered 0, a product with nowhere to go is accepted at 0: the machine stands still. The same holds for an unconnected side of a splitter, converger, limiter or depot port. A link between such pieces that nothing feeds has `item: null` in the report.
 
 ## The report
 
 | Field | Meaning |
 |---|---|
-| `nodes[].utilization`, `state` | How hard each machine runs and why not harder: `full`, `starved`, `blocked`. `starved_by` and `blocked_by` name the items. |
+| `nodes[].utilization` | How hard each machine runs: its rate ÷ its full rate. |
 | `links[].flow` | Units per minute on each belt or pipe, next to its `cap`. |
 | `depot` | Net units per minute into the depot, per item. Negative means drawn down. |
 | `power` | Static check: every machine's nameplate draw against the core plus thermal banks. Power does not affect the flows. |
 | `unique` | `false` when the line has more than one steady state. The report itself is the one with the most flow; `lower` is the one with the least, in the same form (`nodes`, `links`, `depot`, `power`). |
-| depot ports, limiters | Reported like machines: `utilization` against their rate, `state`, and what holds them back. |
+| depot ports, limiters | Reported like machines: `utilization` against their rate. |
 
 ## How a layout becomes a graph
 
@@ -105,7 +105,7 @@ A port with no link is not a problem. An input nothing supplies is offered 0, a 
 |---|---|
 | splitter, converger | one `split`, one `merge` |
 | depot port, limiter | one `core` (rate 30, or the limiter's rate) with ports `in` and/or `out`, coefficient 1 |
-| machine | one `core` with rate `60 / time_s × speed`. It has one port per recipe item, named after the item, with the recipe quantity as coefficient. An item arriving on several links passes through a `merge` first; a product leaving on several links passes through a `split`. The edge between that merge or split and the core has no cap. |
+| machine | one `core` with rate `60 / time_s × speed`. It has one port per recipe item, named after the item, with the recipe quantity as coefficient. An item arriving on several links passes through a `merge` first; a product leaving on several links passes through a `split`. The edge between that merge or split and the core is capped at the sum of those links' caps (two belts: 60). |
 
 Recipe quantities go on the cores; links become edges that only say what they connect and their cap.
 

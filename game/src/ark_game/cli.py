@@ -41,11 +41,7 @@ def main() -> None:
     for n in report.nodes:
         if n.type == "machine":
             name = pack.machine(n.machine).name.get(args.lang, n.machine)
-            why = "; ".join(
-                f"{label} {', '.join(item(i) for i in what)}"
-                for label, what in (("short of", n.starved_by), ("cannot unload", n.blocked_by)) if what
-            )
-            print(f"  {n.id:14s} {name:10s} {n.utilization:6.1%}  {n.rate:7.2f} runs/min  {n.state}{'  (' + why + ')' if why else ''}")
+            print(f"  {n.id:14s} {name:10s} {n.utilization:6.1%}  {n.rate:7.2f} runs/min")
         else:
             print(f"  {n.id:14s} {n.type:10s} {'':6s}  {n.rate:7.2f} /min")
     lower_links = {l.id: l.flow for l in report.lower.links} if report.lower else {}

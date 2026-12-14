@@ -76,8 +76,6 @@ class EdgeResult(BaseModel):
 class NodeResult(BaseModel):
     throughput: float  # core: runs/min (x_n); split/merge: units/min passing through
     utilization: float | None = None  # core: x_n / X_n (0 for a core with rate 0)
-    starved_by: list[str] = []  # core: in-edges that limit it
-    blocked_by: list[str] = []  # core: out-edges that limit it
 
 
 class State(BaseModel):

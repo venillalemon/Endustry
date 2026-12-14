@@ -79,7 +79,6 @@ def test_blocking_travels_upstream(method):
     assert f == approx({"e1": 10, "e2": 10})
     assert res.edges["e1"].offer == pytest.approx(30)
     assert res.edges["e1"].accept == pytest.approx(10)
-    assert res.nodes["src"].blocked_by == ["e1"] and res.nodes["m"].blocked_by == ["e2"]
     assert res.nodes["m"].utilization == pytest.approx(1 / 3)
     assert res.nodes["sink"].utilization == pytest.approx(1)
 
@@ -92,7 +91,7 @@ def test_starving_travels_downstream(method):
     g.edge("e2", "m", "sink", beta=1, alpha=1)
     f, res = flows(g, method)
     assert f == approx({"e1": 10, "e2": 10})
-    assert res.nodes["m"].starved_by == ["e1"] and res.nodes["sink"].starved_by == ["e2"]
+    assert res.edges["e2"].offer == pytest.approx(10) and res.edges["e2"].accept == pytest.approx(30)
 
 
 @pytest.mark.parametrize("method", METHODS)
@@ -113,7 +112,7 @@ def test_recipe_ratio(method):
     g.edge("c", "m", "sink", beta=1, alpha=1)
     f, res = flows(g, method)
     assert f == approx({"a": 12, "b": 6, "c": 6})
-    assert res.nodes["m"].starved_by == ["b"]
+    assert res.nodes["m"].utilization == pytest.approx(0.2)
 
 
 # ------------------------------------------------------------------ split / merge

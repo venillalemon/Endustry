@@ -22,9 +22,6 @@ class NodeReport(BaseModel):
     machine: str | None = None  # machine id from the pack
     rate: float  # machine: runs/min; everything else: units/min
     utilization: float | None = None  # rate / max rate; None for splitters and convergers
-    state: str | None = None  # full | starved | blocked | starved+blocked | idle
-    starved_by: list[str] = []  # items it is short of
-    blocked_by: list[str] = []  # items it cannot get rid of
 
 
 class LinkReport(BaseModel):
@@ -95,21 +92,14 @@ def _state(layout: Layout, pack: GamePack, compiled: Compiled, result) -> StateR
         if r.utilization is None:  # splitter, converger: no rate of its own
             nodes.append(NodeReport(id=n.id, type=n.type, rate=r.throughput))
             continue
-        starved = sorted({compiled.edge_item[e] for e in r.starved_by if e in compiled.edge_item})
-        blocked = sorted({compiled.edge_item[e] for e in r.blocked_by if e in compiled.edge_item})
-        if r.utilization >= 1 - EPS:
-            state = "full"
-        else:
-            state = "+".join(s for s, on in (("starved", starved), ("blocked", blocked)) if on) or "idle"
         if n.type != "machine":  # depot port, limiter
-            nodes.append(NodeReport(id=n.id, type=n.type, rate=r.throughput, utilization=r.utilization,
-                                    state=state, starved_by=starved, blocked_by=blocked))
+            nodes.append(NodeReport(id=n.id, type=n.type, rate=r.throughput, utilization=r.utilization))
             continue
         recipe = pack.recipe(n.recipe)
         machine = pack.machine(recipe.machine)
         nodes.append(NodeReport(
             id=n.id, type=n.type, recipe=recipe.id, machine=recipe.machine, rate=r.throughput,
-            utilization=r.utilization, state=state, starved_by=starved, blocked_by=blocked,
+            utilization=r.utilization,
         ))
         demand += machine.power_w if machine else 0.0
         generated += recipe.power_out_w * r.utilization

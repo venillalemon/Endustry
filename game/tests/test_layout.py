@@ -71,7 +71,8 @@ def test_several_links_of_one_item_get_a_merge_or_split():
     extra = f"shaper/in/{NUGGET}"
     assert nodes[extra] == {"id": extra, "kind": "merge"}
     assert nodes["shaper"]["inputs"] == {NUGGET: 2} and nodes["shaper"]["outputs"] == {BOTTLE: 1}
-    assert edges[extra] == {"id": extra, "source": extra, "target": "shaper", "cap": None, "target_port": NUGGET}
+    # two belts merge here, so the edge into the machine carries at most what the two can bring
+    assert edges[extra] == {"id": extra, "source": extra, "target": "shaper", "cap": 60, "target_port": NUGGET}
     assert edges["l0"] == {"id": "l0", "source": "a", "target": extra, "cap": 30, "source_port": "out"}
     assert edges["l2"]["source_port"] == BOTTLE
 
@@ -131,9 +132,8 @@ def test_parts_and_bottles_example():
     nodes, links = by_id(rep.nodes), by_id(rep.links)
     assert rep.unique is True
     assert rep.depot == pytest.approx({BOTTLE: 7.5, PART: 15, ORE: -30})
-    assert nodes["furnace"].state == "full"
+    assert nodes["furnace"].utilization == pytest.approx(1)
     assert nodes["shaper"].utilization == pytest.approx(0.25)
-    assert nodes["shaper"].state == "starved" and nodes["shaper"].starved_by == [NUGGET]
     assert links["l1"].flow == pytest.approx(30) and links["l1"].cap == 30
     assert rep.power.demand_w == 5 + 20 + 10 and rep.power.ok
 
@@ -155,7 +155,7 @@ def test_same_machines_different_wiring():
     assert wiring(True) == pytest.approx({BOTTLE: 10, PART: 10, NUGGET: -30})
 
 
-def test_blocked_machine_and_limiter():
+def test_limiter_slows_the_machine_before_it():
     rep = evaluate_layout(layout(
         [{"id": "ore", "type": "depot_out", "item": ORE}, machine("f", FURNACE),
          {"id": "valve", "type": "limiter", "rate": 12}, {"id": "out", "type": "depot_in"}],
@@ -163,7 +163,6 @@ def test_blocked_machine_and_limiter():
     ))
     nodes = by_id(rep.nodes)
     assert nodes["f"].utilization == pytest.approx(0.4)
-    assert nodes["f"].state == "blocked" and nodes["f"].blocked_by == [NUGGET]
     assert nodes["valve"].utilization == pytest.approx(1)
     assert rep.depot[NUGGET] == pytest.approx(12)
 
@@ -183,10 +182,9 @@ def test_seed_loop_example_needs_priming():
     assert rep.depot == pytest.approx({"item_plant_grass_1": 30})
     assert rep.lower.depot == pytest.approx({"item_plant_grass_1": 0})
     stalled = by_id(rep.lower.nodes)
-    assert stalled["planter"].state == "starved" and stalled["planter"].rate == 0
-    assert stalled["pump"].state == "blocked" and stalled["pump"].utilization == 0
-    assert nodes["planter"].state == "full"
-    assert nodes["pump"].utilization == pytest.approx(0.5) and nodes["pump"].state == "blocked"
+    assert stalled["planter"].rate == 0 and stalled["pump"].utilization == 0
+    assert nodes["planter"].utilization == pytest.approx(1)
+    assert nodes["pump"].utilization == pytest.approx(0.5)
 
 
 def test_thermal_bank_power():
@@ -213,11 +211,10 @@ def test_soft_drink_example():
         "filler": 15, "packer": 3,
     })
     assert nodes["packer"].utilization == pytest.approx(0.5)
-    assert nodes["grinder"].state == "starved+blocked"
     assert links["powder"].flow == pytest.approx(15) and links["solution"].cap == 120
     assert rep.unique is False  # the seed loop: an empty planter never starts
     assert rep.lower.depot == pytest.approx({"item_bottled_food_4": 0, ORE: 0})
-    assert {n.state for n in rep.lower.nodes if n.type == "depot_out"} == {"blocked"}
+    assert {n.utilization for n in rep.lower.nodes if n.type == "depot_out"} == {0}
     assert rep.power.demand_w == 185 and rep.power.ok
 
 
@@ -228,8 +225,8 @@ def test_enriched_copper_component_example():
     assert rep.depot == pytest.approx({
         "item_copper_ore": -120, "item_iron_powder": -15, "item_xiranite_enr_powder": -3, "item_equip_script_4_2": 1.5,
     })
-    assert nodes["purifier"].state == "full"
-    assert nodes["enrpool"].utilization == pytest.approx(0.5) and nodes["enrpool"].starved_by == ["item_liquid_copper_enr"]
+    assert nodes["purifier"].utilization == pytest.approx(1)
+    assert nodes["enrpool"].utilization == pytest.approx(0.5)
     assert nodes["winder"].utilization == pytest.approx(0.25)
     assert rep.unique is False  # the acid return loop can also sit jammed
 
@@ -242,8 +239,60 @@ def test_enriched_copper_component_full_example():
     assert rep.depot == pytest.approx({
         "item_copper_ore": -240, "item_iron_powder": -30, "item_xiranite_enr_powder": -6, "item_equip_script_4_2": 3,
     })
-    assert {nodes[n].state for n in ("purifierA", "purifierB", "enrpool", "fitting")} == {"full"}
+    assert [nodes[n].utilization for n in ("purifierA", "purifierB", "enrpool", "fitting")] == pytest.approx([1] * 4)
     assert nodes["winder"].utilization == pytest.approx(0.5)  # the component maker itself is still half idle
+    assert rep.unique is False and rep.lower.depot == pytest.approx({k: 0 for k in rep.depot})
+
+
+def test_enriched_copper_component_sewage_reuse_example():
+    """The enriched-copper pool's two products meet again in the component maker: the nuggets through
+    the fitting unit, the sewage through the waste pool and the oven. No directed cycle and no splitter
+    or converger on the undirected one, and both branches need ten pool runs per component."""
+    rep = evaluate_layout(json.loads((EXAMPLES / "enriched_copper_component_sewage_reuse.json").read_text()))
+    nodes = by_id(rep.nodes)
+    assert rep.depot == pytest.approx({
+        "item_iron_powder": -30, "item_xiranite_powder": -60, "item_copper_bottle": -30,
+        "item_fbottle_copper_xiranite_lowpoly": 30, "item_equip_script_4_2": 3,
+    })
+    assert [nodes[n].utilization for n in ("hetonite_pool", "fitting", "waste_pool", "oven")] == pytest.approx([1] * 4)
+    assert nodes["gearing"].utilization == pytest.approx(0.5)
+    # the pool waiting for both products to leave while the component maker waits for both to arrive
+    assert rep.unique is False and rep.lower.depot == pytest.approx({k: 0 for k in rep.depot})
+
+
+def test_sewage_bottling_jam_example():
+    """The same shape with ratios that do not match: the furnace makes one nugget and one sewage per
+    run, a bottle takes two nuggets and holds one sewage. The spare sewage has nowhere to go, so the
+    only steady state is the stopped line."""
+    rep = evaluate_layout(json.loads((EXAMPLES / "sewage_bottling_jam.json").read_text()))
+    nodes = by_id(rep.nodes)
+    assert rep.unique is True
+    assert [link.flow for link in rep.links] == pytest.approx([0] * 6)
+    assert [nodes[n].utilization for n in ("ore", "pump", "furnace", "shaper", "filler", "store")] == pytest.approx([0] * 6)
+
+
+def test_liquid_heavy_xiranite_example():
+    """Liquid heavy xiranite from natural resources only: copper ore, water, acid, and two kinds of field.
+    One heavy oven sets the pace, 6 per minute, bottled in bottles shaped from the line's own nuggets.
+    Six columns turn grass and sandleaf into stabilized carbon for three xiranite ovens: two feed the heavy
+    oven, the third feeds the pool that liquefies xiranite. The effluent comes from the waste pool (24) and
+    from purifying that pool's inert effluent (6); the purifier's water runs a second furnace."""
+    rep = evaluate_layout(json.loads((EXAMPLES / "liquid_heavy_xiranite.json").read_text()))
+    nodes, links = by_id(rep.nodes), by_id(rep.links)
+    # nothing but ore is drawn from the depot
+    assert rep.depot == pytest.approx({
+        "item_copper_ore": -30, "item_copper_nugget": 18, "item_fbottle_copper_xiranite_enr": 6,
+    })
+    assert [nodes[n].utilization for n in ("heavy_oven", "xiranite_oven1", "xiranite_oven2")] == pytest.approx([1] * 3)
+    # the third xiranite oven and everything behind it follow the waste pool
+    follow = ("xiranite_oven3", "stable_furnace5", "stable_furnace6", "grass_planter3", "xiranite_pool", "waste_pool", "furnace")
+    assert [nodes[n].utilization for n in follow] == pytest.approx([0.8] * len(follow))
+    assert nodes["sand_grinder2"].utilization == pytest.approx(26 / 30)
+    tail = ("purifier", "reclaim_furnace", "heavy_pool", "shaper", "filler")
+    assert [nodes[n].utilization for n in tail] == pytest.approx([0.2] * len(tail))
+    assert [links[k].flow for k in ("waste", "waste_reclaimed", "waste_to_oven")] == pytest.approx([24, 6, 30])
+    assert links["liquid_heavy_xiranite"].flow == pytest.approx(6)
+    # the fields need seeds to start
     assert rep.unique is False and rep.lower.depot == pytest.approx({k: 0 for k in rep.depot})
 
 
@@ -256,7 +305,7 @@ def test_wuling_drink_battery_example():
         "item_bottled_food_5": 24, "item_proc_battery_5": 13.5,
         "item_copper_ore": -480, "item_originium_ore": -600, "item_iron_ore": -75,
     })
-    assert nodes["thermal_bank1"].state == "full" and rep.power.ok
+    assert nodes["thermal_bank1"].utilization == pytest.approx(1) and rep.power.ok
     assert rep.power.generated_w == pytest.approx(3200) and rep.power.demand_w == pytest.approx(3320)
     # 150 waste a minute is two and a half crystal pools: the third chain runs at half speed
     below = sorted(n.id for n in rep.nodes if n.type == "machine" and n.utilization < 1 - 1e-6)
@@ -337,22 +386,18 @@ def test_every_corner_example_is_listed():
 
 # ------------------------------------------------------------------ nothing connected
 
-def states(rep):
-    return {n.id: (n.utilization, n.state) for n in rep.nodes}
-
-
 def test_input_nothing_supplies_is_offered_nothing():
     rep = evaluate_layout(layout([machine("f", FURNACE), {"id": "out", "type": "depot_in"}], [("f", "out")]))
     assert rep.unique is True and rep.links[0].flow == 0
     f = next(n for n in rep.nodes if n.id == "f")
-    assert f.utilization == 0 and f.starved_by == [ORE]
+    assert f.utilization == 0
 
 
 def test_product_with_nowhere_to_go_stops_the_machine():
     rep = evaluate_layout(layout([{"id": "ore", "type": "depot_out", "item": ORE}, machine("f", FURNACE)], [("ore", "f")]))
     assert rep.links[0].flow == 0 and rep.links[0].offer == 30 and rep.links[0].accept == 0
     f = next(n for n in rep.nodes if n.id == "f")
-    assert f.utilization == 0 and f.blocked_by == [NUGGET]
+    assert f.utilization == 0
 
 
 def test_open_splitter_outlet_takes_nothing():

@@ -26,7 +26,7 @@ def test_evaluate_returns_the_report():
     assert r.status_code == 200
     body = r.json()
     assert body["depot"]["item_iron_cmpt"] == 15 and body["unique"] is True
-    assert {n["id"]: n["state"] for n in body["nodes"]}["shaper"] == "starved"
+    assert {n["id"]: n["utilization"] for n in body["nodes"]}["shaper"] == 0.25
 
 
 def test_layout_problems_come_back_as_a_list():
