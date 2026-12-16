@@ -20,6 +20,7 @@ from __future__ import annotations
 import highspy
 
 from .model import INF, Model
+from .rules import tree_messages
 
 Term = tuple[object, float]  # (linear expression or constant, upper bound)
 
@@ -44,7 +45,9 @@ class _Builder:
         h = self.h
         const = min((t for t, _ in terms if isinstance(t, (int, float))), default=INF)
         cands: list[Term] = [(t, ub) for t, ub in terms if not isinstance(t, (int, float))]
-        if const < INF:
+        # A constant that is no smaller than the upper bound of some other term is never the
+        # only minimum: leave it out.
+        if const < min((ub for _, ub in cands), default=INF):
             cands.append((const, const))
         if len(cands) == 1:
             h.addConstr(target == cands[0][0])
@@ -71,24 +74,27 @@ _RETRIES: list[dict[str, object]] = [
 ]
 
 
-def solve(m: Model, sense: str | None, time_limit_s: float) -> tuple[list[float], list[float], bool] | None:
+def solve(m: Model, sense: str | None, time_limit_s: float,
+          fixed: tuple[dict[int, float], dict[int, float]] | None = None) -> tuple[list[float], list[float], bool] | None:
     """sense: None (any solution), "max" or "min" (of total flow).
 
     Returns (o, a, proven optimal), or None if no solution was found in time.
     """
+    offers, accepts = fixed if fixed is not None else tree_messages(m)
     for extra in _RETRIES:
-        found = _solve(m, sense, time_limit_s, extra)
+        found = _solve(m, sense, time_limit_s, extra, offers, accepts)
         if found != "infeasible":
             return found
     return None
 
 
-def _solve(m: Model, sense: str | None, time_limit_s: float, extra: dict[str, object]):
+def _solve(m: Model, sense: str | None, time_limit_s: float, extra: dict[str, object],
+           offers: dict[int, float], accepts: dict[int, float]):
     b = _Builder(time_limit_s, extra)
     h = b.h
     E = range(m.n_edges)
-    o = [b.var(m.ub_o[e]) for e in E]
-    a = [b.var(m.ub_a[e]) for e in E]
+    o = [offers[e] if e in offers else b.var(m.ub_o[e]) for e in E]
+    a = [accepts[e] if e in accepts else b.var(m.ub_a[e]) for e in E]
     f: list[object] = [None] * m.n_edges  # per edge: its flow, as an expression
 
     def finite(c: float) -> list[Term]:
@@ -107,12 +113,14 @@ def _solve(m: Model, sense: str | None, time_limit_s: float, extra: dict[str, ob
             x = b.var(X)
             b.set_min(x, [(X, X), *supply.values(), *demand.values()])
             for i in ins:
-                rest = [supply[k] for k in ins if k != i] + list(demand.values())
-                b.set_min(a[i], finite(m.cap[i]) + [(m.alpha[i] * X, m.alpha[i] * X)] + scaled(m.alpha[i], rest))
+                if i not in accepts:
+                    rest = [supply[k] for k in ins if k != i] + list(demand.values())
+                    b.set_min(a[i], finite(m.cap[i]) + [(m.alpha[i] * X, m.alpha[i] * X)] + scaled(m.alpha[i], rest))
                 f[i] = m.alpha[i] * x
             for j in outs:
-                rest = list(supply.values()) + [demand[k] for k in outs if k != j]
-                b.set_min(o[j], finite(m.cap[j]) + [(m.beta[j] * X, m.beta[j] * X)] + scaled(m.beta[j], rest))
+                if j not in offers:
+                    rest = list(supply.values()) + [demand[k] for k in outs if k != j]
+                    b.set_min(o[j], finite(m.cap[j]) + [(m.beta[j] * X, m.beta[j] * X)] + scaled(m.beta[j], rest))
                 f[j] = m.beta[j] * x
             continue
 
@@ -121,15 +129,19 @@ def _solve(m: Model, sense: str | None, time_limit_s: float, extra: dict[str, ob
             one, many = ins[0], outs
             total, total_ub = o[one], m.ub_o[one]  # what arrives
             side, side_ub = a, m.ub_a  # what each branch can take
-            b.set_min(a[one], finite(m.cap[one]) + [(h.qsum([a[j] for j in many]), sum(m.ub_a[j] for j in many))])
-            defined = o
+            if one not in accepts:
+                b.set_min(a[one], finite(m.cap[one]) + [(h.qsum([a[j] for j in many]), sum(m.ub_a[j] for j in many))])
+            defined, fixed_many = o, offers
         else:
             one, many = outs[0], ins
             total, total_ub = a[one], m.ub_a[one]  # what can leave
             side, side_ub = o, m.ub_o  # what each branch can bring
-            b.set_min(o[one], finite(m.cap[one]) + [(h.qsum([o[i] for i in many]), sum(m.ub_o[i] for i in many))])
-            defined = a
+            if one not in offers:
+                b.set_min(o[one], finite(m.cap[one]) + [(h.qsum([o[i] for i in many]), sum(m.ub_o[i] for i in many))])
+            defined, fixed_many = a, accepts
         for e in many:
+            if e in fixed_many:
+                continue
             others = [k for k in many if k != e]
             if others:
                 level = b.var(total_ub)
@@ -164,7 +176,7 @@ def _solve(m: Model, sense: str | None, time_limit_s: float, extra: dict[str, ob
         return None
     clip = lambda v, ub: min(max(v, 0.0), ub)
     return (
-        [clip(h.val(o[e]), m.ub_o[e]) for e in E],
-        [clip(h.val(a[e]), m.ub_a[e]) for e in E],
+        [offers[e] if e in offers else clip(h.val(o[e]), m.ub_o[e]) for e in E],
+        [accepts[e] if e in accepts else clip(h.val(a[e]), m.ub_a[e]) for e in E],
         h.getModelStatus() == highspy.HighsModelStatus.kOptimal,
     )

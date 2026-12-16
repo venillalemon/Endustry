@@ -147,19 +147,42 @@ def _bounds(m: Model) -> tuple[list[float], list[float]]:
     return ub_o, ub_a
 
 
-def is_forest(m: Model) -> bool:
-    """True when the graph has no cycle even ignoring edge directions."""
-    parent = list(range(m.n_nodes))
+def components(m: Model) -> list[tuple[Model, list[int]]]:
+    """The connected pieces of the graph, each as a model of its own, with its edges' indices in `m`.
+
+    Nothing passes between two pieces, so each has its own steady states. The bounds are taken
+    over from `m`: they only ever travel along edges.
+    """
+    piece = list(range(m.n_nodes))
 
     def find(x: int) -> int:
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
+        while piece[x] != x:
+            piece[x] = piece[piece[x]]
+            x = piece[x]
         return x
 
     for e in range(m.n_edges):
-        a, b = find(m.src[e]), find(m.dst[e])
-        if a == b:
-            return False
-        parent[a] = b
-    return True
+        piece[find(m.src[e])] = find(m.dst[e])
+    nodes_of: dict[int, list[int]] = {}
+    for n in range(m.n_nodes):
+        nodes_of.setdefault(find(n), []).append(n)
+    if len(nodes_of) <= 1:
+        return [(m, list(range(m.n_edges)))]
+    edges_of: dict[int, list[int]] = {root: [] for root in nodes_of}
+    for e in range(m.n_edges):
+        edges_of[find(m.src[e])].append(e)
+
+    parts = []
+    for root, nodes in nodes_of.items():
+        edges = edges_of[root]
+        node_at = {n: k for k, n in enumerate(nodes)}
+        edge_at = {e: k for k, e in enumerate(edges)}
+        parts.append((Model(
+            [m.node_ids[n] for n in nodes], [m.edge_ids[e] for e in edges],
+            [m.kind[n] for n in nodes], [m.rate[n] for n in nodes],
+            [[edge_at[e] for e in m.ins[n]] for n in nodes], [[edge_at[e] for e in m.outs[n]] for n in nodes],
+            [node_at[m.src[e]] for e in edges], [node_at[m.dst[e]] for e in edges],
+            [m.cap[e] for e in edges], [m.alpha[e] for e in edges], [m.beta[e] for e in edges],
+            [m.ub_o[e] for e in edges], [m.ub_a[e] for e in edges],
+        ), edges))
+    return parts

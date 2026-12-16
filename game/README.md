@@ -96,7 +96,7 @@ A port with no link is not a problem. An input nothing supplies is offered 0, a 
 | `links[].flow` | Units per minute on each belt or pipe, next to its `cap`. |
 | `depot` | Net units per minute into the depot, per item. Negative means drawn down. |
 | `power` | Static check: every machine's nameplate draw against the core plus thermal banks. Power does not affect the flows. |
-| `unique` | `false` when the line has more than one steady state. The report itself is the one with the most flow; `lower` is the one with the least, in the same form (`nodes`, `links`, `depot`, `power`). |
+| `unique` | `false` when the proven maximum and minimum total flows differ. A skipped or incomplete check on a cyclic component gives `null`. The report itself is the one with the most flow; `lower` is the one with the least, in the same form (`nodes`, `links`, `depot`, `power`). |
 | depot ports, limiters | Reported like machines: `utilization` against their rate. |
 
 ## How a layout becomes a graph

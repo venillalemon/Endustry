@@ -36,6 +36,13 @@ def test_layout_problems_come_back_as_a_list():
     assert any("unknown recipe" in p for p in r.json()["problems"])
 
 
+def test_invalid_solver_method_is_a_request_error():
+    layout = json.loads((EXAMPLES / "seed_loop.json").read_text())
+    r = client.post("/api/evaluate", json={"layout": layout, "options": {"method": "typo"}})
+    assert r.status_code == 422
+    assert r.json()["detail"][0]["loc"] == ["body", "options", "method"]
+
+
 def test_icons_are_served():
     r = client.get("/icons/endfield-1.7/items/item_iron_ore.webp")
     assert r.status_code == 200 and r.content[:4] == b"RIFF"

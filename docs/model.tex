@@ -24,6 +24,7 @@
 \newcommand{\EM}{E_{\mathrm M}}
 \newcommand{\EZ}{E_0}
 \newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
 
 \title{Steady-State Flow in a Production Line}
 \author{}
@@ -230,9 +231,97 @@ Conversely, suppose $G$ contains a cycle with edges $e_1,\dots,e_r$ and nodes $n
 is a directed cycle in $H$, so $H$ is not a DAG.
 \end{proof}
 
+\begin{corollary}\label{cor:leaves}
+Let $n$ be a node incident to exactly one edge $e$. In $H$, the variable on $e$ determined by $n$ has no incoming arc, and the variable on $e$ determined by the opposite endpoint has no outgoing arc.
+\end{corollary}
+
+\begin{proof}
+Every arc into the first variable and every arc out of the second is contributed by $n$, and a node incident to $d$ edges contributes $d(d-1)$ arcs, which is none for $d=1$.
+\end{proof}
+
+The rule for the first variable therefore has only constants on its right-hand side, and the variable takes the same value in every steady state. The second variable appears on the right-hand side of no rule in \Erules{}. It enters only $f_e=\min(o_e,a_e)$ and, when $n$ is a machine, $x_n$ in \eqref{eq:x}. Substitute the value of the first variable as a constant and remove $n$ and $e$ from $G$. This removes the two vertices from $H$ and leaves the dependency graph of the smaller graph, so the corollary applies again to any node now incident to exactly one edge.
+
+\section{Bounds on the variables}\label{sec:bounds}
+
+When $G$ has cycles, the solver first deletes from $G$ a node incident to exactly one edge, together with that edge, and repeats this until no such node is left. Let $G'$ be the remaining graph and $H'$ its dependency graph. By Corollary~\ref{cor:leaves}, at each deletion the variable determined by the deleted node takes the same value in every steady state. The solver computes this value, and we call the variable \emph{known}. The other variable on a deleted edge is not known yet, but it has no arc to a variable of $H'$. The arcs at a node join all pairs of distinct edges incident to it. Hence $H'$ consists of the variables on the edges of $G'$ and all arcs of $H$ between them. The rule for a variable of $H'$ contains only variables of $H'$ and known variables.
+
+An arc $x\to y$ of $H$ is \emph{negative} if it is $a_k\to o_j$ for two outputs $k\ne j$ of a splitter, or $o_k\to a_i$ for two inputs $k\ne i$ of a merger. All other arcs are \emph{positive}, including every arc contributed by a machine. The branches of a splitter share one supply and those of a merger share one outlet, so when one branch takes more, less is left for the others. Let $F_y$ be the right-hand side of the rule for $y$ as a function of the variables $x$ with $x\to y$, where the water level has been eliminated. It is continuous, nondecreasing in $x$ if $x\to y$ is positive, and nonincreasing in $x$ if $x\to y$ is negative. For \eqref{eq:a}, \eqref{eq:o}, \eqref{eq:sa}, and \eqref{eq:mo} this is immediate. At a splitter, the right-hand side of \eqref{eq:sl} increases strictly with $L_{n,j}$ and does not decrease when some $a_k$ increases. Hence $L_{n,j}$ does not decrease when $o_i$ increases and does not increase when $a_k$ increases. The same holds at a merger by \eqref{eq:ml}.
+
+The solver keeps a lower bound $l(x)$ and an upper bound $u(x)$ for every variable $x$. For a known variable both are its value. For every other variable, initially $l(x)=0$ and $u(x)$ is the capacity of the edge carrying $x$. We assume that all capacities are finite. An \emph{update} of a variable $y$ replaces
+\begin{equation}
+ u(y)\leftarrow\min\bigl(u(y),\ F_y(u_+,l_-)\bigr),\qquad
+ l(y)\leftarrow\max\bigl(l(y),\ F_y(l_+,u_-)\bigr).\label{eq:update}
+\end{equation}
+Here $F_y(u_+,l_-)$ is the value of $F_y$ when each $x$ with a positive arc $x\to y$ is replaced by $u(x)$ and each $x$ with a negative arc $x\to y$ by $l(x)$. In $F_y(l_+,u_-)$ the two bounds are interchanged.
+
+\begin{theorem}\label{thm:enclosure}
+After any sequence of updates, $l(x)\le x\le u(x)$ holds for every variable $x$ in every steady state. If $l(x)=u(x)$ for all $x$, there is exactly one steady state.
+\end{theorem}
+
+\begin{proof}
+The initial bounds hold by Corollary~\ref{cor:leaves} and \eqref{eq:cap}. Suppose the bounds hold before an update of $y$. In a steady state, $y=F_y$ evaluated at the values of the variables on its right-hand side. Replacing each of these by its upper bound if its arc to $y$ is positive and by its lower bound if the arc is negative does not decrease $F_y$. Hence $y\le F_y(u_+,l_-)$, and similarly $y\ge F_y(l_+,u_-)$.
+
+If $l(x)=u(x)$ for all $x$, there is at most one steady state. At least one always exists. The right-hand side of each rule lies between $0$ and the capacity of the edge. The rules therefore define a continuous map from the box of all $(o,a)$ with $0\le o_e,a_e\le\capv_e$ to itself, and such a map has a fixed point by Brouwer's theorem.
+\end{proof}
+
+Since $F_y$ lies between $0$ and the capacity, $F_y(u_+,l_-)\le u(y)$ and $F_y(l_+,u_-)\ge l(y)$ hold at the beginning. They remain true, because lowering upper bounds and raising lower bounds can only decrease $F_y(u_+,l_-)$ and increase $F_y(l_+,u_-)$. An update therefore sets $u(y)=F_y(u_+,l_-)$ and $l(y)=F_y(l_+,u_-)$.
+
+If every variable is updated again and again, the upper bounds decrease and the lower bounds increase, so they converge. Let $u^*(x)$ and $l^*(x)$ be the limits. By continuity,
+\begin{equation}
+ u^*(y)=F_y(u^*_+,l^*_-),\qquad l^*(y)=F_y(l^*_+,u^*_-)\label{eq:limit}
+\end{equation}
+for every variable $y$, and Theorem~\ref{thm:enclosure} holds for the limits as well. The implementation in \texttt{bounds.py} starts from upper bounds that already include the machine speeds, which leads to the same limits. It updates a variable again only when a bound on its right-hand side has changed by more than $10^{-11}$. Bounds that differ by at most $10^{-9}$ are treated as equal, and an upper bound of at most $10^{-7}$ is treated as $0$. If the updates do not settle within a fixed limit, the bounds reached are still valid, and the solver continues with the MILP.
+
+\begin{theorem}\label{thm:extremes}
+Suppose $l^*(x)=u^*(x)$ for every variable $x$ from which a negative arc starts. Then $u^*$ and $l^*$ are steady states. Among all steady states, the flow on every edge is largest in $u^*$ and smallest in $l^*$.
+\end{theorem}
+
+\begin{proof}
+By assumption, $l^*$ and $u^*$ agree on all variables that enter $F_y$ through a negative arc. Equation \eqref{eq:limit} therefore says that $u^*(y)=F_y(u^*)$ and $l^*(y)=F_y(l^*)$ for every $y$, so both are steady states. In every steady state, $f_e=\min(o_e,a_e)$ lies between $\min(l^*(o_e),l^*(a_e))$ and $\min(u^*(o_e),u^*(a_e))$ by Theorem~\ref{thm:enclosure}.
+\end{proof}
+
+Under this assumption, $u^*$ has the largest total flow and $l^*$ the smallest, and no optimization problem has to be solved. The case $l^*=u^*$ is included.
+
+The next theorem describes graphs for which the bounds cannot be improved. It depends on the directed cycles of $H'$.
+
+\begin{theorem}\label{thm:cycles}
+Suppose every directed cycle of $H'$ contains an even number of negative arcs. Then there are steady states $s^-$ and $s^+$, possibly equal, such that, for every variable $x$ of $H'$, one of them has $x=l^*(x)$ and the other has $x=u^*(x)$. The steady state is unique if and only if $l^*(x)=u^*(x)$ for all $x$.
+\end{theorem}
+
+\begin{proof}
+We first show that every arc of $H'$ lies on a directed cycle. Let $d_n$ be the number of edges of $G'$ incident to $n$. It is at least $2$ for every endpoint of an edge of $G'$. Give each arc of $H'$ contributed by $n$ the weight $1/(d_n-1)$. A variable that is determined by $n$ and lies on an edge with endpoints $n$ and $m$ has $d_n-1$ incoming arcs, all contributed by $n$, and $d_m-1$ outgoing arcs, all contributed by $m$. The weights of its incoming arcs and those of its outgoing arcs therefore both sum to $1$. Let $x\to y$ be an arc of $H'$, and let $R$ be the set of variables that can be reached from $y$ in $H'$, including $y$. No arc leaves $R$. The arcs ending in $R$ and the arcs starting in $R$ have the same total weight, so no arc enters $R$ either. Hence $x\in R$, and there is a directed path from $y$ back to $x$.
+
+It follows that $H'$ splits into strongly connected components with no arcs between them. In each component choose a variable $z$. For each $x$ in the component, let $\sigma(x)=1$ if a directed path from $z$ to $x$ contains an even number of negative arcs and $\sigma(x)=-1$ otherwise. This does not depend on the path. Indeed, take two paths from $z$ to $x$ and a path from $x$ back to $z$. Each of the first two, followed by the third, is a closed directed walk. Such a walk decomposes into directed cycles and contains an even number of negative arcs by assumption, so the numbers of negative arcs on the two paths have the same parity. Consequently $\sigma(x)=\sigma(y)$ for every positive arc $x\to y$ of $H'$, and $\sigma(x)=-\sigma(y)$ for every negative one.
+
+For each variable $x$ of $H'$, let $s^+$ have the value $u^*(x)$ if $\sigma(x)=1$ and $l^*(x)$ if $\sigma(x)=-1$, and let $s^-$ have the other of the two values. Consider a variable $y$ with $\sigma(y)=1$. Each $x$ with a positive arc $x\to y$ in $H'$ has $\sigma(x)=1$ and the value $u^*(x)$ in $s^+$. Each $x$ with a negative arc has $\sigma(x)=-1$ and the value $l^*(x)$. The first equation in \eqref{eq:limit} therefore says that $s^+$ satisfies the rule for $y$. If $\sigma(y)=-1$, the second equation says the same. The argument for $s^-$ is identical with $u^*$ and $l^*$ interchanged. The variables that are neither known nor in $H'$ lie on no directed cycle of $H$, so they can be computed from their rules one after another, each after those on its right-hand side. This extends $s^+$ and $s^-$ to steady states.
+
+If the steady state is unique, then $s^+=s^-$, so $l^*(x)=u^*(x)$ for all $x$ in $H'$. By \eqref{eq:limit}, the same then holds for the variables computed afterwards. The converse is Theorem~\ref{thm:enclosure}.
+\end{proof}
+
+For such a graph, $l^*(x)$ and $u^*(x)$ are the smallest and the largest value that a variable $x$ of $H'$ takes in any steady state, and a unique steady state is always found from the bounds alone.
+
+\begin{corollary}\label{cor:onecycle}
+Suppose $G$ has exactly one cycle. Let $k$ be the number of nodes on it that are splitters with both cycle edges outgoing or mergers with both cycle edges incoming. Then $H'$ consists of two directed cycles, each with $k$ negative arcs. If $k$ is even, Theorem~\ref{thm:cycles} applies. If $k$ is odd, the steady state is unique.
+\end{corollary}
+
+\begin{proof}
+A connected graph with exactly one cycle has as many edges as nodes, so its nodes are incident to two edges on average. In $G'$, every endpoint of an edge is incident to at least two edges. Hence the edges of $G'$ are those of the cycle. Each node on the cycle contributes two arcs to $H'$, one for each direction around the cycle, and these arcs form two directed cycles. The two arcs at a node are both negative if it is one of the $k$ nodes and both positive otherwise.
+
+Let $k$ be odd. Substituting the rules along one of the directed cycles into each other gives an equation $x=\varphi(x)$ for one variable $x$. Here $\varphi$ is a continuous map from $[0,\capv_e]$ to itself, where $e$ is the edge carrying $x$. It is nonincreasing, because it is composed of an odd number of nonincreasing functions and otherwise of nondecreasing ones. The function $x-\varphi(x)$ is continuous and strictly increasing, at most $0$ at the left end of the interval, and at least $0$ at the right end, so it has exactly one zero. This determines the variables on both directed cycles, and with them the steady state.
+\end{proof}
+
 \section{The solver's optimization problem}
 
 The implementation is in \texttt{backend/src/ark\_solver}. If only one steady state is needed, any solution of \Erules{} with equality suffices. The implementation can retain the equality in \eqref{eq:x} to obtain machine rates directly and recover edge flows from \eqref{eq:f}. When the same graph admits multiple steady states, we can compare their aggregate flow by solving twice with objective $\sum_{e\in E} f_e$, once to maximize it and once to minimize it. Each edge flow is counted once.
+
+The solver treats each connected component of $G$ separately. In what follows, $G$ stands for one component. There are four cases.
+\begin{itemize}
+\item \textbf{$G$ is a forest.} The rules are evaluated in an order given by Theorem~\ref{thm:forest}. The steady state is unique.
+\item \textbf{$G$ has a cycle, and $l^*(x)=u^*(x)$ for every variable $x$.} This is the only steady state, by Theorem~\ref{thm:enclosure}.
+\item \textbf{$l^*(x)\ne u^*(x)$ for some $x$, but $l^*(x)=u^*(x)$ for every $x$ from which a negative arc starts.} By Theorem~\ref{thm:extremes}, $u^*$ is the steady state with the largest total flow and $l^*$ the one with the smallest.
+\item \textbf{All other graphs.} The MILP below is solved twice, for the largest and for the smallest total flow. Every variable $x$ with $l^*(x)=u^*(x)$ is substituted as a constant. These include all known variables. Every other variable of $H$ is a variable of the MILP with upper bound $u^*(x)$.
+\end{itemize}
+In the last two cases the solver compares the two total flows. If they agree, it reports the steady state as unique. Otherwise it reports the one with the largest total flow together with the one with the smallest. In the last case, agreement of the totals does not exclude steady states that distribute the same total differently.
 
 The formulation in \texttt{milp.py} uses \eqref{eq:cm} to reduce the number of flow variables. Let $\EM\subseteq E$ be the set of edges with a machine at one or both ends, and let $\EZ=E\setminus\EM$. For $e\in\EM$, choose an incident machine $n(e)$ and let $c_e$ be the number of items consumed or produced per cycle at that port. If both endpoints are machines, \eqref{eq:cm} gives the same flow at either end. We therefore need an explicit variable $f_e$ only for $e\in\EZ$. In the objective and conservation constraints, write
 \[
@@ -254,11 +343,31 @@ With $o,a,L,x$ and the flows $f$ on $\EZ$ as nonnegative variables, the full opt
 By \hyperref[thm:conservation]{Theorem~\ref*{thm:conservation}}, $\varphi_e=\min(o_e,a_e)$. Every steady state satisfies the conservation constraint in the last line. Including it explicitly helps the solver narrow its search.
 
 \subsection{Linearizing the minimum}
-In \eqref{eq:a} and \eqref{eq:o}, first distribute the positive recipe coefficient over the inner minimum. For example, the candidates in \eqref{eq:a} become $\capv_i$, $\alpha_{n,i}X_n$, the terms $(\alpha_{n,i}/\alpha_{n,k})o_k$ for the other inputs, and the terms $(\alpha_{n,i}/\beta_{n,j})a_j$ for all outputs. If the capacity is $+\infty$, omit that candidate. In each sum in \eqref{eq:sl} and \eqref{eq:ml}, introduce a separate auxiliary variable $p$ for each two-term minimum.
 
-For each resulting equality $y=\min_r t_r$, replace any constant candidates by their smallest value $c$. If only one candidate remains, write the equality directly. Otherwise, introduce a binary variable $z_r$ for each remaining candidate and impose $\sum_r z_r=1$. For every nonconstant candidate, impose
+The encoding uses the upper bound $u^*(x)$ from Section~\ref{sec:bounds} for every variable $x$. For the water levels, \eqref{eq:sl} gives $L_{n,j}\le o_i\le u^*(o_i)$ at a splitter with incoming edge $i$, because the other terms of the sum are nonnegative. Likewise, \eqref{eq:ml} gives $L_{n,i}\le a_j\le u^*(a_j)$ at a merger with outgoing edge $j$.
+
+Each equality to be encoded has the form $y=\min(c,t_1,\dots,t_m)$. Here $c$ is a constant, with $c=+\infty$ if there is none, and each candidate $t_r$ contains variables and has a finite upper bound $U_r$ that holds in every solution. If $c\ge U_r$ for some $r$, then $t_r\le c$ in every solution, so $y=\min(t_1,\dots,t_m)$ and $c$ is omitted. If only one candidate remains, the equality is written directly. Otherwise, introduce a binary variable $z_r$ for each remaining candidate and impose $\sum_r z_r=1$. For every nonconstant candidate, impose
 \[
  y\le t_r,\qquad y\ge t_r-U_r(1-z_r).
 \]
-Here $U_r$ is a finite upper bound on $t_r$, computed in \texttt{model.py} from the variable bounds and coefficients. If there is a constant candidate $c$, also impose $y\le c$ and $y\ge c z_c$. These constraints bound $y$ above by every candidate and force it to equal the selected one. The selected value must therefore be the minimum.
+If the constant $c$ remains, also impose $y\le c$ and $y\ge c z_c$. These constraints bound $y$ above by every candidate and force it to equal the selected one. The selected value must therefore be the minimum. A minimum with $m\ge 2$ nonconstant candidates takes $m+1$ binary variables if $c$ remains and $m$ if $c$ is omitted. With $m=1$ it takes two if $c$ remains and none if $c$ is omitted.
+
+The constant, the candidates, and their bounds are as follows for the three node types.
+\begin{itemize}
+\item \textbf{Machine $n$.} Distribute the recipe coefficient over the inner minimum. For an input $i$, \eqref{eq:a} has the constant $c=\min(\capv_i,\alpha_{n,i}X_n)$ and the candidates
+\[
+ \frac{\alpha_{n,i}}{\alpha_{n,k}}\,o_k\ \ (k\in\In(n)\setminus\{i\}),\qquad
+ \frac{\alpha_{n,i}}{\beta_{n,j}}\,a_j\ \ (j\in\Out(n)),
+\]
+with bounds $(\alpha_{n,i}/\alpha_{n,k})u^*(o_k)$ and $(\alpha_{n,i}/\beta_{n,j})u^*(a_j)$. For an output $j$, \eqref{eq:o} has $c=\min(\capv_j,\beta_{n,j}X_n)$ and the candidates $(\beta_{n,j}/\alpha_{n,i})o_i$ for $i\in\In(n)$ and $(\beta_{n,j}/\beta_{n,k})a_k$ for $k\in\Out(n)\setminus\{j\}$. In \eqref{eq:x}, $c=X_n$ and the candidates are $o_i/\alpha_{n,i}$ and $a_j/\beta_{n,j}$, with bounds $u^*(o_i)/\alpha_{n,i}$ and $u^*(a_j)/\beta_{n,j}$. For a machine with one input $i$ and one output $j$, write $\alpha=\alpha_{n,i}$ and $\beta=\beta_{n,j}$. If all three constants are omitted, the three equalities are
+\[
+ a_i=\frac{\alpha}{\beta}\,a_j,\qquad o_j=\frac{\beta}{\alpha}\,o_i,\qquad
+ x_n=\min\!\left(\frac{o_i}{\alpha},\ \frac{a_j}{\beta}\right),
+\]
+with two binary variables instead of seven.
+\item \textbf{Splitter $n$ with incoming edge $i$.} In \eqref{eq:sa}, $c=\capv_i$ and the only candidate is $\sum_{k\in\Out(n)}a_k$, with bound $\sum_{k\in\Out(n)}u^*(a_k)$. If $\capv_i\ge\sum_{k\in\Out(n)}u^*(a_k)$, the equality is $a_i=\sum_{k\in\Out(n)}a_k$ and needs no binary variable. In \eqref{eq:so}, $c=\capv_j$ and the only candidate is $L_{n,j}$, with bound $u^*(o_i)$. If $\capv_j\ge u^*(o_i)$, the equality is $o_j=L_{n,j}$. In \eqref{eq:sl}, each term $\min(a_k,L_{n,j})$ is an auxiliary variable $p$ with the two candidates $a_k$ and $L_{n,j}$, bounded by $u^*(a_k)$ and $u^*(o_i)$. It has no constant and takes two binary variables.
+\item \textbf{Merger $n$ with outgoing edge $j$.} In \eqref{eq:mo}, $c=\capv_j$ and the only candidate is $\sum_{k\in\In(n)}o_k$, with bound $\sum_{k\in\In(n)}u^*(o_k)$. In \eqref{eq:ma}, $c=\capv_i$ and the only candidate is $L_{n,i}$, with bound $u^*(a_j)$. In \eqref{eq:ml}, each term $\min(o_k,L_{n,i})$ is an auxiliary variable $p$ with the two candidates $o_k$ and $L_{n,i}$, bounded by $u^*(o_k)$ and $u^*(a_j)$.
+\end{itemize}
+
+For $e\in\EZ$, the equality $f_e=\min(o_e,a_e)$ has the two candidates $o_e$ and $a_e$ and no constant. A variable that was evaluated and substituted as a constant before the MILP is a constant wherever it appears on a right-hand side: as a candidate it is merged into $c$, and inside a sum it is a constant term.
 \end{document}

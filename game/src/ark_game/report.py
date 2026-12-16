@@ -6,7 +6,7 @@ from collections import defaultdict
 
 from pydantic import BaseModel
 
-from ark_solver import evaluate
+from ark_solver import Options, evaluate
 
 from .compile import Compiled, compile_layout, link_cap
 from .layout import Layout
@@ -60,7 +60,7 @@ class LayoutReport(StateReport):
     warnings: list[str] = []
 
 
-def evaluate_layout(layout: Layout | dict, pack: GamePack | None = None, options: dict | None = None) -> LayoutReport:
+def evaluate_layout(layout: Layout | dict, pack: GamePack | None = None, options: Options | dict | None = None) -> LayoutReport:
     """Raises LayoutError if the layout cannot be built as described."""
     layout = layout if isinstance(layout, Layout) else Layout.model_validate(layout)
     pack = pack or load_pack(layout.game)

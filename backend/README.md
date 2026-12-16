@@ -61,7 +61,7 @@ A core with no input ports is a source, and one with no output ports is a sink. 
 | `edges[id].accept` | `a`: what the target side could take if the source sent everything. |
 | `nodes[id].throughput` | Core: runs per minute. Split or merge: units per minute. |
 | `nodes[id].utilization` | Core only: runs ÷ `rate`. |
-| `unique` | `false` when the steady state depends on the initial state (a loop that must be primed). Then the result is the steady state with the largest total flow, and `lower` holds the one with the smallest in the same form (`edges`, `nodes`, `residual`). |
+| `unique` | `false` when the proven maximum and minimum total flows differ beyond tolerance. The result holds the maximum, and `lower` holds the one with the smallest in the same form (`edges`, `nodes`, `residual`). |
 | `residual` | Largest violation of any equation below. Should be about 0. |
 
 ## Model
@@ -86,7 +86,14 @@ Conservation (`f_i = α_i·x_n`, `f_j = β_j·x_n`, flow in = flow out at splits
 
 - **`iterate`** applies the equations as updates, starting from the upper bounds, until nothing changes.
 - **`milp`** encodes the same equations for HiGHS, with one binary per `min` branch. Its unknowns are `o`, `a` and the levels. Its objective is the total flow `Σ_e min(o_e, a_e)`. With an objective, flow in = flow out is also written at every split and merge: it follows from the equations and changes no solution, but the solver needs it to prove the optimum quickly on rings of splits and merges.
-- **`auto`** (default) first checks for a cycle, ignoring edge directions. Without one the steady state is unique and is computed directly: hang each tree from a root, then one pass from the leaves to the root and one back, applying each node's equations once per pass. With one it goes straight to the MILPs of the uniqueness check below.
+- **`auto`** (default) first checks for a cycle, ignoring edge directions. Without one the steady state is unique and is computed directly: hang each tree from a root, then one pass from the leaves to the root and one back, applying each node's equations once per pass. With one it computes bounds on every variable (next paragraph), and runs the MILPs of the uniqueness check below only if the bounds do not give the answer. `method` in the result is `direct`, `bounds` or `milp` accordingly. Each connected component is solved independently. If both extrema are proven for every cyclic component, the combined states give the global extrema. If any check times out, `unique` is `null` and the report contains one state.
+
+For a graph with a cycle, the solver first peels leaves from the undirected graph. At each leaf, the variable the leaf determines depends only on branches already processed, so its value is known. `bounds.py` then pushes a lower and an upper bound for every other variable through the equations until they stop changing. What one branch of a split accepts (or one branch of a merge offers) lowers what is left for the other branches, so there the opposite bound is used. Two cases need no MILP (proofs in `docs/model.pdf`):
+
+- All bounds meet: the steady state is unique and this is it.
+- No variable that is still open lowers another one: the upper bounds are the steady state with the largest flow on every edge, the lower bounds the one with the smallest.
+
+Otherwise the MILP takes the variables whose bounds meet as constants and the new upper bounds for the rest. Both objective directions reuse them. Every original edge still counts in the objective.
 
 ### More than one steady state
 
@@ -95,7 +102,7 @@ The equations can have several solutions. Two situations cause it:
 - **A loop that must be primed.** Seeds grow plants that give seeds: "nothing runs" and "everything runs" both satisfy the equations.
 - **A possible deadlock.** One machine sends two products to the same machine: "A waits for B's product to clear, B waits for A's product to arrive" also satisfies them. This needs no directed cycle.
 
-With `check_unique` (default on), two MILPs find the solutions with the largest and the smallest total flow. If they differ, `unique` is `false`, the result reports the largest and `lower` the smallest. The largest is the state a primed, unjammed line runs in.
+With `check_unique` (default on), the solver finds the solutions with the largest and the smallest total flow, from the bounds or with two MILPs. If they differ, `unique` is `false`, the result reports the largest and `lower` the smallest. The comparison measures total edge flow. Different offer or accept values, or different flow distributions with the same total, can share an objective value.
 
 Without the check, a graph with several steady states returns an arbitrary one: where the iteration lands depends on its path. A graph with no cycle even when edge directions are ignored always has exactly one, and skips the check.
 

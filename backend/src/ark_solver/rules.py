@@ -19,6 +19,8 @@ checks any candidate solution against them.
 
 from __future__ import annotations
 
+from collections import deque
+
 from .model import INF, Model
 
 
@@ -77,6 +79,32 @@ def update_node(m: Model, n: int, o: list[float], a: list[float], o_new: list[fl
         o_new[j] = min(m.cap[j], sum(offers))
         for pos, i in enumerate(ins):
             a_new[i] = min(m.cap[i], level(total, offers[:pos] + offers[pos + 1 :]))
+
+
+def tree_messages(m: Model) -> tuple[dict[int, float], dict[int, float]]:
+    """Offers and accepts determined by peeling leaves, directed towards the remaining graph."""
+    remaining = [set(ins + outs) for ins, outs in zip(m.ins, m.outs)]
+    leaves = deque(n for n, edges in enumerate(remaining) if len(edges) == 1)
+    o, a = m.ub_o.copy(), m.ub_a.copy()
+    offers, accepts = {}, {}
+    while leaves:
+        n = leaves.popleft()
+        if not remaining[n]:  # the other end of the last edge of a tree was processed first
+            continue
+        e = remaining[n].pop()
+        # Only the message on e is final. It depends solely on the other incident edges,
+        # whose incoming messages were computed at earlier leaves.
+        update_node(m, n, o, a, o, a)
+        if m.src[e] == n:
+            offers[e] = o[e]
+            neighbour = m.dst[e]
+        else:
+            accepts[e] = a[e]
+            neighbour = m.src[e]
+        remaining[neighbour].remove(e)
+        if len(remaining[neighbour]) == 1:
+            leaves.append(neighbour)
+    return offers, accepts
 
 
 def forest(m: Model) -> tuple[list[float], list[float]]:

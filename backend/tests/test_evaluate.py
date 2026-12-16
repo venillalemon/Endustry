@@ -4,8 +4,11 @@ import pytest
 from fastapi.testclient import TestClient
 
 from ark_solver import GraphError, evaluate
+from ark_solver import milp
 from ark_solver.api import app
-from ark_solver.rules import level
+from ark_solver.graph import Graph
+from ark_solver.model import build
+from ark_solver.rules import level, tree_messages
 
 
 class G:
@@ -339,6 +342,95 @@ def test_tree_is_unique_without_any_milp():
     assert res.unique is True and res.method == "direct"
 
 
+def test_peeling_keeps_the_parallel_cycle_and_uses_downstream_backpressure():
+    g = G()
+    g.core("source", 30), g.merge("join"), g.split("split")
+    g.core("machine", 20), g.core("store", 5)
+    g.edge("feed", "source", "join", beta=1)
+    g.edge("through", "join", "split")
+    g.edge("return", "split", "join")
+    g.edge("branch", "split", "machine", alpha=2)
+    g.edge("product", "machine", "store", beta=1, alpha=1)
+    m = build(Graph.model_validate(g.dict()))
+    offers, accepts = tree_messages(m)
+    assert {m.edge_ids[e]: v for e, v in offers.items()} == {"feed": 30}
+    assert {m.edge_ids[e]: v for e, v in accepts.items()} == {"product": 5, "branch": 10}
+    for sense in ("max", "min"):
+        reference = milp.solve(m, sense, 30, fixed=({}, {}))
+        reduced = milp.solve(m, sense, 30)
+        assert reference[2] and reduced[2]
+        assert list(map(min, *reduced[:2])) == pytest.approx(list(map(min, *reference[:2])))
+
+
+def test_large_fixed_flow_does_not_hide_a_variable_branch():
+    g = G()
+    g.core("source", 1_000_000), g.split("fork"), g.core("sink", 1_000_000)
+    g.core("a", 1), g.core("b", 1), g.core("exit", 1)
+    g.edge("supply", "source", "fork", cap=1_000_000, beta=1)
+    g.edge("main", "fork", "sink", cap=1_000_000, alpha=1)
+    g.edge("branch", "fork", "a", alpha=1)
+    g.edge("p", "a", "b", beta=1, alpha=1)
+    g.edge("q", "a", "b", beta=1, alpha=1)
+    g.edge("output", "b", "exit", beta=1, alpha=1)
+    r = evaluate(g.dict())
+    assert r.unique is False
+    assert r.edges["p"].flow == 1 and r.lower.edges["p"].flow == 0
+
+
+def test_partial_timeout_retains_a_feasible_solution_without_global_extrema(monkeypatch):
+    g = seed_loop()
+    g.split("s"), g.merge("m")
+    g.edge("ring1", "s", "m"), g.edge("ring2", "m", "s")
+    solve = milp.solve
+
+    def timeout(m, sense, time_limit_s, fixed=None):
+        if "ring1" in m.edge_ids:
+            assert sense is not None  # reuse the maximum's incumbent for this component
+            if sense == "min":
+                return None
+            o, a, _ = solve(m, sense, time_limit_s, fixed)
+            return o, a, False
+        return solve(m, sense, time_limit_s, fixed)
+
+    monkeypatch.setattr(milp, "solve", timeout)
+    r = evaluate(g.dict(), {"method": "milp"})
+    assert r.unique is None and r.lower is None and r.residual < 1e-6
+    assert r.edges["ring1"].flow == 30
+    assert any("time limit" in w for w in r.warnings)
+
+
+def test_separate_lines_are_solved_one_by_one():
+    # Three lines in one graph, not connected to each other: a chain, a line with two steady
+    # states (as in test_two_products_into_one_machine), and a second chain.
+    g = G()
+    g.core("src1", 30), g.core("sink1", 10)
+    g.edge("e1", "src1", "sink1", beta=1, alpha=1)
+    g.core("src", 5), g.core("a", 30), g.core("b", 30), g.core("sink", 30)
+    g.edge("in", "src", "a", beta=1, alpha=1)
+    g.edge("p", "a", "b", beta=1, alpha=1)
+    g.edge("q", "a", "b", beta=1, alpha=1)
+    g.edge("out", "b", "sink", beta=1, alpha=1)
+    g.core("src2", 7), g.core("sink2", 30)
+    g.edge("e2", "src2", "sink2", beta=1, alpha=1)
+    f, res = flows(g)
+    assert f == approx({"e1": 10, "in": 5, "p": 5, "q": 5, "out": 5, "e2": 7})
+    assert res.unique is False and res.method == "bounds"
+    # the smallest steady state: the stuck line stands still, the chains run as they must
+    assert {k: v.flow for k, v in res.lower.edges.items()} == approx({"e1": 10, "in": 0, "p": 0, "q": 0, "out": 0, "e2": 7})
+    assert res.lower.residual < 1e-6
+    assert res.nodes["sink1"].utilization == pytest.approx(1) and res.nodes["src2"].utilization == pytest.approx(1)
+
+
+def test_separate_trees_need_no_milp():
+    g = G()
+    g.core("src1", 30), g.core("sink1", 10), g.core("src2", 7), g.core("sink2", 30)
+    g.edge("e1", "src1", "sink1", beta=1, alpha=1)
+    g.edge("e2", "src2", "sink2", beta=1, alpha=1)
+    res = evaluate(g.dict())
+    assert res.unique is True and res.method == "direct"
+    assert {k: v.flow for k, v in res.edges.items()} == approx({"e1": 10, "e2": 7})
+
+
 def random_forest(rng, n_cores):
     """Trees of cores, splits and merges, with the nodes listed in a random order."""
     g = G()
@@ -455,6 +547,41 @@ def test_iteration_and_milp_agree_on_random_graphs():
         for e, r in by_milp.edges.items():
             assert by_iter.edges[e].flow == pytest.approx(r.flow, abs=1e-4)
     assert checked > 30
+
+
+def total(state):
+    return sum(e.flow for e in state.edges.values())
+
+
+def test_bounds_and_milp_agree():
+    rng = random.Random(8)
+    used = {"bounds": 0, "milp": 0}
+    for _ in range(60):
+        g = random_graph(rng, rng.choice([2, 3, 5]))
+        auto, reference = evaluate(g.dict()), evaluate(g.dict(), {"method": "milp"})
+        if auto.method in used:
+            used[auto.method] += 1
+        assert auto.residual < 1e-6 and auto.unique == reference.unique
+        assert total(auto) == pytest.approx(total(reference), abs=1e-4)
+        if not auto.unique:
+            assert total(auto.lower) == pytest.approx(total(reference.lower), abs=1e-4)
+    assert used["bounds"] > 10
+
+
+def test_running_loop_can_carry_less_in_total_than_a_stopped_one():
+    # The loop and a long chain share one source. A running loop takes half of it away from the
+    # chain, so the state reached from the upper bounds is not the one with the largest total.
+    g = G()
+    g.core("src", 30), g.split("s"), g.edge("supply", "src", "s", beta=1)
+    g.core("m", 30), g.core("t", 30)
+    g.edge("raw", "s", "m", alpha=1), g.edge("out", "m", "t", beta=1, alpha=1), g.edge("seed", "t", "m", beta=1, alpha=1)
+    g.core("c0", 30), g.edge("f0", "s", "c0", alpha=1)
+    for k in range(1, 8):
+        g.core(f"c{k}", 30), g.edge(f"f{k}", f"c{k - 1}", f"c{k}", beta=1, alpha=1)
+    res = evaluate(g.dict())
+    assert res.unique is False and res.method == "milp"
+    assert total(res) == pytest.approx(270) and res.edges["seed"].flow == pytest.approx(0)
+    assert total(res.lower) == pytest.approx(195) and res.lower.edges["seed"].flow == pytest.approx(15)
 
 
 # ------------------------------------------------------------------ validation and API

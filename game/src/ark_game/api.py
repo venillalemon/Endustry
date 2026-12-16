@@ -20,7 +20,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from ark_solver import GraphError
+from ark_solver import GraphError, Options
 
 from .compile import LayoutError
 from .layout import Layout
@@ -36,7 +36,7 @@ app = FastAPI(title="ark-game", version="0.1.0")
 
 class EvaluateRequest(BaseModel):
     layout: Layout
-    options: dict | None = None
+    options: Options | None = None
 
 
 @app.get("/api/packs")

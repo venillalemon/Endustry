@@ -54,7 +54,8 @@ class Options(BaseModel):
     method: Literal["auto", "iterate", "milp"] = Field(
         "auto",
         description="auto: a graph with no cycle (ignoring direction) is computed directly in two "
-        "passes, one with a cycle goes to the MILP. iterate: fixed-point iteration only, no "
+        "passes; with a cycle, bounds on every variable are computed first, and the MILP is used "
+        "only if they do not settle the answer. iterate: fixed-point iteration only, no "
         "uniqueness check. milp: MILP only.",
     )
     check_unique: bool = Field(
@@ -89,9 +90,9 @@ class State(BaseModel):
 class Result(State):
     method: str
     unique: bool | None = Field(
-        description="False: several steady states exist; this is the one with the largest "
-        "total flow and `lower` the one with the smallest. None: not checked, so this may be "
-        "any of them."
+        description="True: the graph is a forest or the proven total-flow extrema agree within tolerance. "
+        "False: they differ, with the maximum here and the minimum in `lower`. "
+        "None: the check was skipped or incomplete."
     )
     lower: State | None = None
     warnings: list[str] = []
