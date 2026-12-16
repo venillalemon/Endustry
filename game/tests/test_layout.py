@@ -39,6 +39,15 @@ def test_pack_has_ports_and_defaults():
 # ------------------------------------------------------------------ compiling
 
 
+def test_pack_has_the_waste_treatment_unit():
+    pack = load_pack("endfield-1.7")
+    unit = pack.machine("item_port_liquid_cleaner_1")
+    assert unit.name["zh"] == "废料处理机" and unit.power_w == 50 and unit.ports.pipe_in == 1
+    takes = {r.inputs[0].item: 60 / r.time_s * r.inputs[0].qty for r in pack.recipes if r.machine == unit.id}
+    assert takes == {"item_liquid_sewage": 30, "item_liquid_xiranite_poly": 30,
+                     "item_liquid_xiranite_lowpoly": 30, "item_gas_copper_bright_turbid": 30}
+
+
 def test_single_links_connect_cores_directly():
     c = compile_layout(Layout.model_validate(layout(
         [{"id": "ore", "type": "depot_out", "item": ORE}, machine("f", FURNACE), {"id": "out", "type": "depot_in"}],
@@ -298,19 +307,19 @@ def test_liquid_heavy_xiranite_example():
 
 def test_wuling_drink_battery_example():
     """Premium grass soft drinks and mid-capacity Wuling batteries on one line, sized on four
-    ovens; one thermal bank burning the line's own batteries just covers its power."""
+    ovens; two thermal banks burning the line's own batteries cover its power."""
     rep = evaluate_layout(json.loads((EXAMPLES / "wuling_drink_battery.json").read_text()))
     nodes = by_id(rep.nodes)
     assert rep.depot == pytest.approx({
-        "item_bottled_food_5": 24, "item_proc_battery_5": 13.5,
+        "item_bottled_food_5": 24, "item_proc_battery_5": 12,
         "item_copper_ore": -480, "item_originium_ore": -600, "item_iron_ore": -75,
     })
-    assert nodes["thermal_bank1"].utilization == pytest.approx(1) and rep.power.ok
-    assert rep.power.generated_w == pytest.approx(3200) and rep.power.demand_w == pytest.approx(3320)
+    assert [nodes[f"thermal_bank{k}"].utilization for k in (1, 2)] == pytest.approx([1, 1]) and rep.power.ok
+    assert rep.power.generated_w == pytest.approx(6400) and rep.power.demand_w == pytest.approx(4070)
     # 150 waste a minute is two and a half crystal pools: the third chain runs at half speed
     below = sorted(n.id for n in rep.nodes if n.type == "machine" and n.utilization < 1 - 1e-6)
-    assert below == ["battery_packer3", "crystal_pool3", "drain4", "iron_furnace3", "iron_grinder3", "water_copper8"]
-    assert all(nodes[i].utilization == pytest.approx(0.5) for i in below if i != "drain4")
+    assert below == ["battery_packer3", "crystal_pool3", "drain15", "iron_furnace3", "iron_grinder3", "water_copper8"]
+    assert all(nodes[i].utilization == pytest.approx(0.5) for i in below)
 
 
 def test_wuling_drink_battery_gas_example():
@@ -322,7 +331,7 @@ def test_wuling_drink_battery_gas_example():
         "item_bottled_food_5": 24, "item_proc_battery_5": 13.5,
         "item_copper_ore": -480, "item_originium_ore": -600, "item_iron_ore": -75,
     })
-    assert rep.power.ok and rep.power.demand_w == pytest.approx(2650)
+    assert rep.power.ok and rep.power.demand_w == pytest.approx(3400)
     assert all(nodes[f"oven{k}"].utilization == pytest.approx(1) for k in range(1, 5))
     # the dispersing unit takes 6 of the extractor's 20 inergen a minute
     assert nodes["disperser"].utilization == pytest.approx(1) and nodes["gas_pump"].utilization == pytest.approx(0.3)
@@ -340,6 +349,9 @@ def test_split_ratio_4_1_example():
 CORNERS = [
     ("corner_closed_loop_makeup_jam", True, {}, None),
     ("corner_complete_k4_ring_bus", True, {"item_iron_nugget": 52.8, "item_iron_ore": -52.8}, None),
+    # supply and demand are 10 at every station: how much ore keeps going round is free, the products are not
+    ("corner_k4_ring_bus_free_circulation", False, {"item_iron_nugget": 40, "item_iron_ore": -40},
+     {"item_iron_nugget": 40, "item_iron_ore": -40}),
     ("corner_converger_chain_unfair_shares", True,
      {"item_glass_bottle": 3.75, "item_glass_cmpt": 18.75, "item_quartz_powder": 3.75}, None),
     ("corner_dense_bipartite_k33", True,
@@ -378,6 +390,14 @@ def test_corner_examples(name, unique, depot, lowest):
     assert (rep.lower is None) == (lowest is None)
     if rep.lower:
         assert moving(rep.lower.depot) == pytest.approx(lowest, abs=1e-5)
+
+
+def test_free_circulation_between_four_stations():
+    rep = evaluate_layout(json.loads((EXAMPLES / "corner_k4_ring_bus_free_circulation.json").read_text()))
+    # each station passes on c = 10 to 20 per minute: at most what its belt of 30 leaves beside the
+    # supply of 10, at least as much as its furnace gets from the splitter
+    between = lambda state: sum(l.flow for l in state.links if l.source.startswith("to_others"))
+    assert between(rep) == pytest.approx(4 * 20) and between(rep.lower) == pytest.approx(4 * 10)
 
 
 def test_every_corner_example_is_listed():

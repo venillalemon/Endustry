@@ -1,0 +1,45 @@
+{
+  "game": "endfield-1.7",
+  "source": {
+    "converted_from": "https://github.com/hsyhhssyy/IndustrialPlanner/blob/46b0491749740b232f9bc352a1990c6135a6c1b1/public/blueprints/v1.5-copper-block-bud-needle-line.json",
+    "name": "基于赤铜块的芽针产线",
+    "author": "a member of the planner's feedback group, not named"
+  },
+  "nodes": [
+    {"id": "take_copper_nugget_1", "type": "depot_out", "item": "item_copper_nugget"},
+    {"id": "store_1", "type": "depot_in"},
+    {"id": "cmpt_mc_1", "type": "machine", "recipe": "component_copper_cmpt_1"},
+    {"id": "shaper_1", "type": "machine", "recipe": "shaper_copper_bottle_1"},
+    {"id": "tools_asm_mc_1", "type": "machine", "recipe": "tools_proc_rec_hp_5_1"},
+    {"id": "cmpt_mc_2", "type": "machine", "recipe": "component_copper_cmpt_1"},
+    {"id": "filling_pd_mc_1", "type": "machine", "recipe": "filling_bottled_copper_grass_2"},
+    {"id": "grinder_1", "type": "machine", "recipe": "grinder_plant_grass_powder_2_1"},
+    {"id": "seedcol_1", "type": "machine", "recipe": "seedcollector_plant_grass_2_1"},
+    {"id": "mix_pool_1", "type": "machine", "recipe": "pool_liquid_plant_grass_2_1"},
+    {"id": "planter_1", "type": "machine", "recipe": "planter_plant_grass_2_1"},
+    {"id": "supply_liquid_water_1", "type": "machine", "recipe": "pump:pump_2:item_liquid_water", "speed": 2.0},
+    {"id": "take_copper_nugget_2", "type": "depot_out", "item": "item_copper_nugget"},
+    {"id": "take_copper_nugget_3", "type": "depot_out", "item": "item_copper_nugget"},
+    {"id": "take_copper_nugget_4", "type": "depot_out", "item": "item_copper_nugget"},
+    {"id": "split_1", "type": "splitter"}
+  ],
+  "links": [
+    {"source": "take_copper_nugget_1", "target": "shaper_1", "item": "item_copper_nugget"},
+    {"source": "cmpt_mc_1", "target": "tools_asm_mc_1", "item": "item_copper_cmpt"},
+    {"source": "shaper_1", "target": "filling_pd_mc_1", "item": "item_copper_bottle"},
+    {"source": "tools_asm_mc_1", "target": "store_1", "item": "item_bottled_rec_hp_5"},
+    {"source": "cmpt_mc_2", "target": "tools_asm_mc_1", "item": "item_copper_cmpt"},
+    {"source": "filling_pd_mc_1", "target": "tools_asm_mc_1", "item": "item_fbottle_copper_grass_2"},
+    {"source": "seedcol_1", "target": "planter_1", "item": "item_plant_grass_seed_2"},
+    {"source": "planter_1", "target": "seedcol_1", "item": "item_plant_grass_2"},
+    {"source": "planter_1", "target": "grinder_1", "item": "item_plant_grass_2"},
+    {"source": "supply_liquid_water_1", "target": "split_1", "item": "item_liquid_water"},
+    {"source": "take_copper_nugget_2", "target": "shaper_1", "item": "item_copper_nugget"},
+    {"source": "take_copper_nugget_3", "target": "cmpt_mc_1", "item": "item_copper_nugget"},
+    {"source": "take_copper_nugget_4", "target": "cmpt_mc_2", "item": "item_copper_nugget"},
+    {"source": "split_1", "target": "planter_1", "item": "item_liquid_water"},
+    {"source": "mix_pool_1", "target": "filling_pd_mc_1", "item": "item_liquid_plant_grass_2"},
+    {"source": "split_1", "target": "mix_pool_1", "item": "item_liquid_water"},
+    {"source": "grinder_1", "target": "mix_pool_1", "item": "item_plant_grass_powder_2"}
+  ]
+}

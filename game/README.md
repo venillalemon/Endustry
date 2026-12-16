@@ -125,10 +125,11 @@ A layout may carry a `positions` object (node id → x, y) that the editor uses;
 
 ## Data pack (`data/endfield-1.7.json`)
 
-Built by `scripts/build_endfield_pack.py` from the datamined v1.7 tables (rmxlinux/EndfieldData, via OoWJZZoO/endfield-recipes). The pinned commits are in the pack's `sources`.
+Built by `scripts/build_endfield_pack.py` from the datamined v1.7 tables: [rmxlinux/EndfieldData, folder `TableCfg`](https://github.com/rmxlinux/EndfieldData/tree/3ac2c39c0b9ceafd6d8d656b34b0ba62b988195b/TableCfg). The tables are not in this repository; the script downloads the ones it needs to `data/.cache/` (about 49 MB, not in git). Its docstring says which table gives what, and the pinned commit is in the pack's `sources`. Miners and pumps are machines whose recipes have no inputs (the hydro rig takes water); the waste treatment unit, the sewage inlet, the thermal bank and the gas dispersing unit are machines whose recipes have no outputs.
 
-Three values are not from the tables:
+These values are not from the tables:
 
 - **Depot cap:** a flat 90000 per item, as a placeholder. It is not used by the steady state.
 - **Pump rate:** one unit per second (60/min). The table gives the period only.
+- **Waste treatment rate:** one unit per round, which makes 30/min for the waste treatment unit and 120/min for the sewage inlet. The tables give the period only.
 - **Random recipes:** outputs are expected values.

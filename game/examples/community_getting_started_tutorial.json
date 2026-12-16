@@ -1,0 +1,30 @@
+{
+  "game": "endfield-1.7",
+  "source": {
+    "converted_from": "https://github.com/hsyhhssyy/IndustrialPlanner/blob/46b0491749740b232f9bc352a1990c6135a6c1b1/public/blueprints/getting-started-tutorial.json",
+    "name": "新手入门：重息壤产线",
+    "author": "not stated (built from the planner's beginner tutorial)"
+  },
+  "nodes": [
+    {"id": "take_xiranite_powder_1", "type": "depot_out", "item": "item_xiranite_powder"},
+    {"id": "split_1", "type": "splitter"},
+    {"id": "supply_liquid_water_1", "type": "machine", "recipe": "pump:pump_2:item_liquid_water"},
+    {"id": "mix_pool_1", "type": "machine", "recipe": "pool_liquid_liquid_xiranite_1"},
+    {"id": "mix_pool_2", "type": "machine", "recipe": "pool_liquid_xiranite_poly_1"},
+    {"id": "supply_liquid_sewage_1", "type": "machine", "recipe": "pump:pump_2:item_liquid_sewage", "speed": 2.0},
+    {"id": "xiranite_oven_1", "type": "machine", "recipe": "xiranite_oven_xiranite_enr_powder_1"},
+    {"id": "store_1", "type": "depot_in"},
+    {"id": "liquid_cleaner_1", "type": "machine", "recipe": "liquid_cleaner_1_item_liquid_xiranite_lowpoly_1"}
+  ],
+  "links": [
+    {"source": "mix_pool_1", "target": "mix_pool_2", "item": "item_liquid_xiranite"},
+    {"source": "take_xiranite_powder_1", "target": "split_1", "item": "item_xiranite_powder"},
+    {"source": "split_1", "target": "xiranite_oven_1", "item": "item_xiranite_powder"},
+    {"source": "xiranite_oven_1", "target": "store_1", "item": "item_xiranite_enr_powder"},
+    {"source": "supply_liquid_sewage_1", "target": "mix_pool_2", "item": "item_liquid_sewage"},
+    {"source": "supply_liquid_water_1", "target": "mix_pool_1", "item": "item_liquid_water"},
+    {"source": "mix_pool_2", "target": "liquid_cleaner_1", "item": "item_liquid_xiranite_lowpoly"},
+    {"source": "mix_pool_2", "target": "xiranite_oven_1", "item": "item_liquid_xiranite_poly"},
+    {"source": "split_1", "target": "mix_pool_1", "item": "item_xiranite_powder"}
+  ]
+}

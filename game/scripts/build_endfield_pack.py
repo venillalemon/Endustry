@@ -1,17 +1,22 @@
-"""Build a game pack (data/<id>.json) from Arknights: Endfield datamined tables.
+"""Build a game pack (data/<id>.json) from the datamined tables of Arknights: Endfield.
 
 Nothing else reads the game's own formats: ark_game only reads the pack this script writes.
-When the game updates, bump the refs below (or pass --recipes-ref / --tables-ref) and re-run:
+When the game updates, bump VERSION and TABLES_REF below and re-run:
 
     uv run python scripts/build_endfield_pack.py
 
-Sources
-- recipes/items/facilities: OoWJZZoO/endfield-recipes endfield_recipes.json (MIT), itself
-  extracted from rmxlinux/EndfieldData TableCfg.
-- extractors, ports, hub power, belt/pipe speed: rmxlinux/EndfieldData TableCfg directly.
-- gas: gas extractors from FactoryGasMinerTable; what a gas dispersing unit takes from
-  FactoryVaporizerTable (`consumeRate`, a minute: endfield.wiki.gg/wiki/Gas_Dispersing_Unit says
-  6 units a minute make the environment; the recipes file has it as 6 a second).
+The only source is https://github.com/rmxlinux/EndfieldData, folder TableCfg. The tables are
+downloaded to data/.cache/ (not in git) on the first run:
+- recipes             FactoryMachineCraftTable, FactoryMachineCraftGroupTable (length of a round)
+- sources             FactoryMinerTable, FactoryFluidPumpInTable, FactoryGasMinerTable
+- sinks               FactoryFluidConsumeTable (waste treatment unit), FactorySewageTreatImportTable
+                      (sewage inlet of the water purification node), FactoryFuelItemTable (thermal
+                      bank), FactoryVaporizerTable (gas dispersing unit)
+- power, ports        FactoryBuildingTable, FactoryBuildingItemReverseTable (building -> its item)
+- items, names        ItemTable, FactoryItemTable, I18nTextTable_{CN,EN,JP}
+- hub, belt, pipe     FactoryHubTable, FactoryGridBeltTable, FactoryLiquidPipeTable
+
+A source is a machine whose recipe has no inputs, a sink one whose recipe has no outputs.
 """
 
 from __future__ import annotations
@@ -19,209 +24,204 @@ from __future__ import annotations
 import argparse
 import json
 import urllib.request
+from functools import cache
 from pathlib import Path
 
-RECIPES_REPO = "OoWJZZoO/endfield-recipes"
-RECIPES_REF = "165138ebd0cfa35866cf6c99d82fa9f343bf5a18"
+VERSION = "1.7"
 TABLES_REPO = "rmxlinux/EndfieldData"
 TABLES_REF = "3ac2c39c0b9ceafd6d8d656b34b0ba62b988195b"
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / ".cache"
 
+LANGUAGES = {"zh": "CN", "en": "EN", "ja": "JP"}
+ENV = {1: "stable", 2: "humid", 3: "acidic", 4: "xiranite"}  # gasEnv / genEnv
+CATEGORY = {  # showingType of an item
+    1: "natural_resource", 2: "natural_resource", 4: "industrial_product",
+    5: "consumable_item", 15: "collection_material",
+}
+# The craft table lists what happens to an item inside a formation under the balancer;
+# the machine that makes the formation is the spawner.
+FORMATION_MACHINE = "magic_spawner_1"
 
-def fetch_json(repo: str, ref: str, path: str) -> dict:
-    target = CACHE / repo.replace("/", "__") / ref / path
-    if not target.exists():
-        target.parent.mkdir(parents=True, exist_ok=True)
-        url = f"https://raw.githubusercontent.com/{repo}/{ref}/{path}"
-        with urllib.request.urlopen(url, timeout=60) as resp:
-            target.write_bytes(resp.read())
-    return json.loads(target.read_text(encoding="utf-8"))
+
+class Tables:
+    def __init__(self, ref: str) -> None:
+        self.ref = ref
+
+    @cache
+    def __call__(self, name: str) -> dict:
+        path = f"TableCfg/{name}.json"
+        target = CACHE / TABLES_REPO.replace("/", "__") / self.ref / path
+        if not target.exists():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            url = f"https://raw.githubusercontent.com/{TABLES_REPO}/{self.ref}/{path}"
+            with urllib.request.urlopen(url, timeout=180) as resp:
+                target.write_bytes(resp.read())
+        return json.loads(target.read_text(encoding="utf-8"))
+
+    def names(self, text: dict) -> dict[str, str]:
+        return {lang: self(f"I18nTextTable_{code}")[str(text["id"])] for lang, code in LANGUAGES.items()}
 
 
-# Facilities whose building id cannot be derived from their recipes.
-BUILDING_OF = {"item_port_power_sta_1": "power_station_1"}
+def recipe(rid: str, building: str, time_s: float, inputs: dict[str, float], outputs: dict[str, float],
+           tags: list[str] | None = None, power_out_w: float = 0.0, notes: str | None = None) -> dict:
+    out = {
+        "id": rid, "machine": building, "time_s": float(time_s),
+        "inputs": [{"item": i, "qty": float(q)} for i, q in inputs.items()],
+        "outputs": [{"item": i, "qty": float(q)} for i, q in outputs.items()],
+        "power_out_w": float(power_out_w), "tags": tags or [],
+    }
+    if notes:
+        out["notes"] = notes
+    return out
+
+
+def craft_recipes(t: Tables) -> list[dict]:
+    items, groups = t("ItemTable"), t("FactoryMachineCraftGroupTable")
+    out = []
+    for rid, c in t("FactoryMachineCraftTable").items():
+        inputs = {q["id"]: q["count"] for g in c["ingredients"] for q in g["group"]}
+        outputs = {q["id"]: q["count"] for g in c["outcomes"] for q in g["group"]}
+        tags, notes = [], None
+        if any("item_obtain_activity_formula" in items[i]["noObtainWayId"] for i in outputs):
+            tags.append("event")
+        if c["gasEnv"]:
+            tags += ["needs_env", f"env:{ENV[c['gasEnv']]}"]
+        if c["byproduct"]["id"]:
+            # Each craft yields either the main output or the byproduct.
+            p = c["byproduct"]["prob"] / 100.0
+            outputs = {i: q * (1 - p) for i, q in outputs.items()}
+            outputs[c["byproduct"]["id"]] = c["byproduct"]["count"] * p
+            tags.append("random")
+            notes = "outputs are expected values of a random recipe; needs buffering in layout"
+        building = FORMATION_MACHINE if rid.startswith("formation_") else c["machineId"]
+        seconds = c["progressRound"] * groups[c["formulaGroupId"]]["msPerRound"] / 1000.0
+        out.append(recipe(rid, building, seconds, inputs, outputs, tags, notes=notes))
+    return out
+
+
+def sink_recipes(t: Tables) -> list[dict]:
+    out = []
+    for table in ("FactoryFluidConsumeTable", "FactorySewageTreatImportTable"):
+        for bid, m in t(table).items():
+            for fluid in m["liquidable"]:
+                out.append(recipe(f"{bid}_{fluid}_1", bid, m["msPerRound"] / 1000.0, {fluid: 1}, {},
+                                  notes="volume per round assumed 1 (not in table)"))
+    for bid, m in t("FactoryPowerStationTable").items():
+        for fuel, f in t("FactoryFuelItemTable").items():
+            out.append(recipe(f"thermal_bank_{fuel}_1", bid, f["progressRound"] * m["msPerRound"] / 1000.0,
+                              {fuel: 1}, {}, ["generator"], power_out_w=f["powerProvide"]))
+    for bid, m in t("FactoryVaporizerTable").items():
+        for g in m["groups"]:  # consumeRate is a minute: endfield.wiki.gg/wiki/Gas_Dispersing_Unit
+            env = ENV[g["genEnv"]]
+            out.append(recipe(f"vaporizer_{env}_env_1", bid, 60, {g["consumeItem"]: g["consumeRate"]}, {},
+                              ["env_source", f"provides_env:{env}"]))
+    return out
+
+
+def source_recipes(t: Tables) -> list[dict]:
+    out = []
+    for table, prefix, note in (
+        ("FactoryMinerTable", "mine", "stands on an ore node of that ore"),
+        ("FactoryGasMinerTable", "gas", "stands on a gas vent of that gas"),
+    ):
+        for bid, m in t(table).items():
+            for e in m["mineable"]:
+                uses = e["consumeItem"]
+                out.append(recipe(f"{prefix}:{bid}:{e['miningItemId']}", bid, m["msPerRound"] / 1000.0,
+                                  {uses["id"]: uses["count"]} if uses["id"] else {},
+                                  {e["miningItemId"]: e["produceRate"]}, ["extractor"], notes=note))
+    for bid, m in t("FactoryFluidPumpInTable").items():
+        for fluid in m["enableLiquidIds"]:
+            out.append(recipe(f"pump:{bid}:{fluid}", bid, m["msPerRound"] / 1000.0, {}, {fluid: 1}, ["extractor"],
+                              notes="volume per round assumed 1 (not in table); needs a matching source"))
+    return out
 
 
 def port_counts(building: dict) -> dict:
     counts = {"belt_in": 0, "belt_out": 0, "pipe_in": 0, "pipe_out": 0}
-    for port in building["inputPorts"]:
-        counts["pipe_in" if port.get("isPipe") else "belt_in"] += 1
-    for port in building["outputPorts"]:
-        counts["pipe_out" if port.get("isPipe") else "belt_out"] += 1
+    for side, ports in (("in", building["inputPorts"]), ("out", building["outputPorts"])):
+        for port in ports:
+            counts[f"{'pipe' if port.get('isPipe') else 'belt'}_{side}"] += 1
     return counts
 
 
-def building_id(machine_id: str, recipes: list[dict], craft: dict, buildings: dict) -> str | None:
-    stripped = machine_id.removeprefix("item_port_")
-    if machine_id in BUILDING_OF:
-        return BUILDING_OF[machine_id]
-    if stripped in buildings:
-        return stripped
-    seen = [craft[r["id"]]["machineId"] for r in recipes if r["machine"] == machine_id and r["id"] in craft]
-    return max(set(seen), key=seen.count) if seen else None
+def machine_kind(recipes: list[dict]) -> str:
+    if any("extractor" in r["tags"] for r in recipes):
+        return "extractor"
+    if any("generator" in r["tags"] for r in recipes):
+        return "power"
+    return "utility" if all(not r["outputs"] for r in recipes) else "production"
 
 
-def item_kind(item: dict) -> str:
-    iid = item["id"]
-    if item.get("transportMode") == "pipe" or iid.startswith("item_liquid_"):
-        return "liquid"
-    if iid.startswith("item_gas_"):
-        return "gas"
-    return "solid"
-
-
-def convert_recipe(r: dict) -> dict:
-    tags: list[str] = []
-    notes: list[str] = []
-    outputs = [{"item": o["itemId"], "qty": float(o["amount"])} for o in r["outputs"]]
-
-    if "availability" in r:
-        tags.append("event")
-    if r.get("requiredGasEnv"):
-        tags += ["needs_env", f"env:{r['requiredGasEnv']}"]
-    if r.get("producedGasEnv"):
-        tags += ["env_source", f"provides_env:{r['producedGasEnv']}"]
-    if r.get("producedPowerW"):
-        tags.append("generator")
-
-    if r.get("byproducts"):
-        tags.append("random")
-        if r.get("byproductExclusive"):
-            # Exclusive branches: each craft yields EITHER the main output OR the byproduct.
-            p = sum(b["probability"] for b in r["byproducts"]) / 100.0
-            outputs = [{"item": o["item"], "qty": o["qty"] * (1 - p)} for o in outputs]
-        for b in r["byproducts"]:
-            outputs.append({"item": b["itemId"], "qty": b["amount"] * b["probability"] / 100.0})
-        notes.append("outputs are expected values of a random recipe; needs buffering in layout")
-
-    out = {
-        "id": r["id"],
-        "machine": r["facilityId"],
-        "time_s": float(r["craftingTime"]),
-        "inputs": [{"item": i["itemId"], "qty": float(i["amount"])} for i in r["inputs"]],
-        "outputs": outputs,
-        "power_out_w": float(r.get("producedPowerW", 0)),
-        "tags": tags,
-    }
-    if notes:
-        out["notes"] = "; ".join(notes)
+def item_names(t: Tables, item_ids: list[str]) -> dict[str, dict]:
+    """The game calls every filled bottle by the bottle's name; add what is in it."""
+    items, phase = t("ItemTable"), t("FactoryItemTable")
+    names = {i: t.names(items[i]["name"]) for i in item_ids}
+    out = dict(names)
+    for c in t("FactoryMachineCraftTable").values():
+        if c["machineId"] != "filling_powder_mc_1":
+            continue
+        fluids = [q["id"] for g in c["ingredients"] for q in g["group"] if phase[q["id"]]["phaseType"] != 1]
+        filled = c["outcomes"][0]["group"][0]["id"]
+        if fluids and filled.startswith(("item_fbottle_", "item_gasjar_")):
+            out[filled] = {
+                lang: f"{name} ({names[fluids[0]][lang]})" if lang == "en" else f"{name}（{names[fluids[0]][lang]}）"
+                for lang, name in names[filled].items()
+            }
     return out
-
-
-def extractor_recipes(tables_ref: str, item_ids: set[str]) -> tuple[list[dict], list[dict]]:
-    buildings = fetch_json(TABLES_REPO, tables_ref, "TableCfg/FactoryBuildingTable.json")
-    miners = fetch_json(TABLES_REPO, tables_ref, "TableCfg/FactoryMinerTable.json")
-    pumps = fetch_json(TABLES_REPO, tables_ref, "TableCfg/FactoryFluidPumpInTable.json")
-    gas_miners = fetch_json(TABLES_REPO, tables_ref, "TableCfg/FactoryGasMinerTable.json")
-
-    machines, recipes = [], []
-    for mid, m in miners.items():
-        machines.append({
-            "id": mid, "name": {"zh": f"矿机 {mid}", "en": f"Miner {mid}"},
-            "power_w": float(buildings.get(mid, {}).get("powerConsume", 0)), "kind": "extractor",
-        })
-        for e in m["mineable"]:
-            if e["miningItemId"] not in item_ids:
-                continue
-            ci = e["consumeItem"]
-            recipes.append({
-                "id": f"mine:{mid}:{e['miningItemId']}", "machine": mid,
-                "time_s": m["msPerRound"] / 1000.0,
-                "inputs": [{"item": ci["id"], "qty": float(ci["count"])}] if ci["id"] else [],
-                "outputs": [{"item": e["miningItemId"], "qty": float(e["produceRate"])}],
-                "power_out_w": 0.0, "tags": ["extractor"],
-                "notes": "stands on an ore node of that ore",
-            })
-    for pid, p in pumps.items():
-        machines.append({
-            "id": pid, "name": {"zh": f"水泵 {pid}", "en": f"Pump {pid}"},
-            "power_w": float(buildings.get(pid, {}).get("powerConsume", 0)), "kind": "extractor",
-        })
-        for liq in p["enableLiquidIds"]:
-            if liq not in item_ids:
-                continue
-            recipes.append({
-                "id": f"pump:{pid}:{liq}", "machine": pid, "time_s": p["msPerRound"] / 1000.0,
-                "inputs": [], "outputs": [{"item": liq, "qty": 1.0}],
-                "power_out_w": 0.0, "tags": ["extractor"],
-                "notes": "volume per round assumed 1 (not in table); needs a matching source",
-            })
-    for gid, g in gas_miners.items():
-        machines.append({
-            "id": gid, "name": {"zh": "气体收集泵", "en": "Gas Extractor"},
-            "power_w": float(buildings.get(gid, {}).get("powerConsume", 0)), "kind": "extractor",
-        })
-        for e in g["mineable"]:
-            if e["miningItemId"] not in item_ids:
-                continue
-            recipes.append({
-                "id": f"gas:{gid}:{e['miningItemId']}", "machine": gid, "time_s": g["msPerRound"] / 1000.0,
-                "inputs": [], "outputs": [{"item": e["miningItemId"], "qty": float(e["produceRate"])}],
-                "power_out_w": 0.0, "tags": ["extractor"],
-                "notes": "stands on a gas vent of that gas",
-            })
-    return machines, recipes
-
-
-def fix_dispersers(recipes: list[dict], tables_ref: str) -> None:
-    """A gas dispersing unit takes `consumeRate` of its gas a minute, not a second."""
-    table = fetch_json(TABLES_REPO, tables_ref, "TableCfg/FactoryVaporizerTable.json")
-    rate = {g["consumeItem"]: float(g["consumeRate"]) for v in table.values() for g in v["groups"]}
-    for r in recipes:
-        if "env_source" in r["tags"] and len(r["inputs"]) == 1 and r["inputs"][0]["item"] in rate:
-            r["time_s"] = 60.0
-            r["inputs"][0]["qty"] = rate[r["inputs"][0]["item"]]
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--recipes-ref", default=RECIPES_REF)
     ap.add_argument("--tables-ref", default=TABLES_REF)
     args = ap.parse_args()
+    t = Tables(args.tables_ref)
+    buildings, building_items = t("FactoryBuildingTable"), t("FactoryBuildingItemReverseTable")
+    all_items, factory_items = t("ItemTable"), t("FactoryItemTable")
 
-    src = fetch_json(RECIPES_REPO, args.recipes_ref, "endfield_recipes.json")
-    hubs = fetch_json(TABLES_REPO, args.tables_ref, "TableCfg/FactoryHubTable.json")
-    belts = fetch_json(TABLES_REPO, args.tables_ref, "TableCfg/FactoryGridBeltTable.json")
-    pipes = fetch_json(TABLES_REPO, args.tables_ref, "TableCfg/FactoryLiquidPipeTable.json")
+    crafted = sorted(craft_recipes(t) + sink_recipes(t), key=lambda r: r["id"])
+    sources = source_recipes(t)
+    item_ids = sorted({q["item"] for r in crafted for q in r["inputs"] + r["outputs"]})
+    sources = [r for r in sources if all(q["item"] in item_ids for q in r["inputs"] + r["outputs"])]
+    recipes = crafted + sources
 
+    names = item_names(t, item_ids)
     items = [{
-        "id": i["id"], "name": i["names"], "kind": item_kind(i),
-        "raw": bool(i.get("isBaseResource")), "tier": i.get("tier"), "category": i.get("category"),
-    } for i in src["items"]]
-    item_ids = {i["id"] for i in items}
+        "id": i, "name": names[i],
+        # solid travels on belts, the rest in pipes; phaseType 1 solid, 2 liquid, 4 gas
+        "kind": "solid" if factory_items[i]["phaseType"] == 1 else "liquid",
+        "raw": all_items[i]["showingType"] == 1, "tier": all_items[i]["rarity"],
+        "category": CATEGORY.get(all_items[i]["showingType"]),
+    } for i in item_ids]
 
+    by_building: dict[str, list[dict]] = {}
+    for r in recipes:
+        by_building.setdefault(r["machine"], []).append(r)
+    machine_id = {}
+    for bid, rs in by_building.items():
+        # a machine goes by the id of its item; miners and pumps, and what has no item, by the building's
+        source = machine_kind(rs) == "extractor"
+        machine_id[bid] = bid if source or bid not in building_items else building_items[bid]["itemId"]
     machines = [{
-        "id": f["id"], "name": f["names"], "power_w": float(f.get("powerConsumption", 0)),
-        "kind": f.get("category", "production"),
-    } for f in src["facilities"]]
-    recipes = [convert_recipe(r) for r in src["recipes"]]
-    fix_dispersers(recipes, args.tables_ref)
+        "id": machine_id[bid], "name": t.names(buildings[bid]["name"]),
+        "power_w": float(buildings[bid]["powerConsume"]), "kind": machine_kind(rs),
+        "ports": port_counts(buildings[bid]),
+    } for bid, rs in by_building.items()]
+    machines.sort(key=lambda m: (m["kind"] == "extractor", m["id"]))
+    for r in recipes:
+        r["machine"] = machine_id[r["machine"]]
 
-    ex_machines, ex_recipes = extractor_recipes(args.tables_ref, item_ids)
-    machines += ex_machines
-    recipes += ex_recipes
-
-    buildings = fetch_json(TABLES_REPO, args.tables_ref, "TableCfg/FactoryBuildingTable.json")
-    craft = fetch_json(TABLES_REPO, args.tables_ref, "TableCfg/FactoryMachineCraftTable.json")
-    for machine in machines:
-        bid = building_id(machine["id"], recipes, craft, buildings)
-        machine["ports"] = port_counts(buildings[bid]) if bid in buildings else None
-
-    belt_ms = next(iter(belts.values()))["beltData"]["msPerRound"]
-    pipe = next(iter(pipes.values()))["pipeData"]
-
+    belt_ms = next(iter(t("FactoryGridBeltTable").values()))["beltData"]["msPerRound"]
+    pipe = next(iter(t("FactoryLiquidPipeTable").values()))["pipeData"]
     pack = {
-        "id": f"endfield-{src['gameVersion']}",
+        "id": f"endfield-{VERSION}",
         "game": "Arknights: Endfield",
-        "version": src["gameVersion"],
-        "sources": {
-            RECIPES_REPO: args.recipes_ref,
-            TABLES_REPO: args.tables_ref,
-        },
+        "version": VERSION,
+        "sources": {TABLES_REPO: args.tables_ref},
         "defaults": {
-            "base_power_w": float(hubs["sp_hub_1"]["powerGenerate"]),
+            "base_power_w": float(t("FactoryHubTable")["sp_hub_1"]["powerGenerate"]),
             "depot_port_rate": 60000.0 / belt_ms,  # a depot port is one belt
         },
         "transport": {

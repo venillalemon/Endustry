@@ -32,6 +32,7 @@ cd frontend && npm run build          # type-checks
 - [`backend/README.md`](backend/README.md): the graph format and the equations.
 - [`game/README.md`](game/README.md): the layout format, the data pack, the API.
 - [`game/data/icons/NOTICE.md`](game/data/icons/NOTICE.md): where the icons come from.
+- [`game/examples/NOTICE.md`](game/examples/NOTICE.md): whose blueprints the `community_*` examples were converted from.
 
 ## Disclaimer
 

@@ -13,13 +13,13 @@
     {"id": "iron_powder", "type": "depot_out", "item": "item_iron_powder"},
     {"id": "crystal_store", "type": "depot_in"},
     {"id": "return_split", "type": "splitter"},
-    {"id": "return_drain", "type": "machine", "recipe": "liquid_clean_gate_1_item_liquid_sewage_1"},
+    {"id": "return_drain", "type": "machine", "recipe": "liquid_cleaner_1_item_liquid_sewage_1"},
     {"id": "copper_mine_water", "type": "machine", "recipe": "pump:pump_2:item_liquid_water"},
     {"id": "copper_ore", "type": "depot_out", "item": "item_copper_ore"},
     {"id": "copper_furnace", "type": "machine", "recipe": "furnance_copper_nugget_1"},
     {"id": "copper_store", "type": "depot_in"},
     {"id": "sewage_split", "type": "splitter"},
-    {"id": "drain", "type": "machine", "recipe": "liquid_clean_gate_1_item_liquid_sewage_1"}
+    {"id": "drain", "type": "machine", "recipe": "liquid_cleaner_1_item_liquid_sewage_1"}
   ],
   "links": [
     {"source": "xiranite", "target": "liquefy"},

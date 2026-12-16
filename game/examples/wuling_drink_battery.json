@@ -1188,52 +1188,84 @@
    "recipe": "thermal_bank_item_proc_battery_5_1"
   },
   {
-   "id": "sewage_join1",
-   "type": "converger"
+   "id": "thermal_bank2",
+   "type": "machine",
+   "recipe": "thermal_bank_item_proc_battery_5_1"
   },
   {
    "id": "drain1",
    "type": "machine",
-   "recipe": "liquid_clean_gate_1_item_liquid_sewage_1"
-  },
-  {
-   "id": "sewage_join1b",
-   "type": "converger"
-  },
-  {
-   "id": "sewage_join2",
-   "type": "converger"
+   "recipe": "liquid_cleaner_1_item_liquid_sewage_1"
   },
   {
    "id": "drain2",
    "type": "machine",
-   "recipe": "liquid_clean_gate_1_item_liquid_sewage_1"
-  },
-  {
-   "id": "sewage_join2b",
-   "type": "converger"
-  },
-  {
-   "id": "sewage_join3",
-   "type": "converger"
+   "recipe": "liquid_cleaner_1_item_liquid_sewage_1"
   },
   {
    "id": "drain3",
    "type": "machine",
-   "recipe": "liquid_clean_gate_1_item_liquid_sewage_1"
-  },
-  {
-   "id": "sewage_join3b",
-   "type": "converger"
-  },
-  {
-   "id": "sewage_join4",
-   "type": "converger"
+   "recipe": "liquid_cleaner_1_item_liquid_sewage_1"
   },
   {
    "id": "drain4",
    "type": "machine",
-   "recipe": "liquid_clean_gate_1_item_liquid_sewage_1"
+   "recipe": "liquid_cleaner_1_item_liquid_sewage_1"
+  },
+  {
+   "id": "drain5",
+   "type": "machine",
+   "recipe": "liquid_cleaner_1_item_liquid_sewage_1"
+  },
+  {
+   "id": "drain6",
+   "type": "machine",
+   "recipe": "liquid_cleaner_1_item_liquid_sewage_1"
+  },
+  {
+   "id": "drain7",
+   "type": "machine",
+   "recipe": "liquid_cleaner_1_item_liquid_sewage_1"
+  },
+  {
+   "id": "drain8",
+   "type": "machine",
+   "recipe": "liquid_cleaner_1_item_liquid_sewage_1"
+  },
+  {
+   "id": "drain9",
+   "type": "machine",
+   "recipe": "liquid_cleaner_1_item_liquid_sewage_1"
+  },
+  {
+   "id": "drain10",
+   "type": "machine",
+   "recipe": "liquid_cleaner_1_item_liquid_sewage_1"
+  },
+  {
+   "id": "drain11",
+   "type": "machine",
+   "recipe": "liquid_cleaner_1_item_liquid_sewage_1"
+  },
+  {
+   "id": "drain12",
+   "type": "machine",
+   "recipe": "liquid_cleaner_1_item_liquid_sewage_1"
+  },
+  {
+   "id": "drain13",
+   "type": "machine",
+   "recipe": "liquid_cleaner_1_item_liquid_sewage_1"
+  },
+  {
+   "id": "drain14",
+   "type": "machine",
+   "recipe": "liquid_cleaner_1_item_liquid_sewage_1"
+  },
+  {
+   "id": "drain15",
+   "type": "machine",
+   "recipe": "liquid_cleaner_1_item_liquid_sewage_1"
   }
  ],
  "links": [
@@ -2445,110 +2477,86 @@
   },
   {
    "source": "battery_split",
+   "target": "thermal_bank2"
+  },
+  {
+   "source": "battery_split",
    "target": "battery_store"
   },
   {
    "source": "copper_furnace5",
-   "target": "sewage_join1",
+   "target": "drain1",
    "item": "item_liquid_sewage"
   },
   {
    "source": "copper_furnace6",
-   "target": "sewage_join1",
+   "target": "drain2",
    "item": "item_liquid_sewage"
   },
   {
    "source": "copper_furnace7",
-   "target": "sewage_join1",
+   "target": "drain3",
    "item": "item_liquid_sewage"
-  },
-  {
-   "source": "sewage_join1",
-   "target": "sewage_join1b"
   },
   {
    "source": "copper_furnace8",
-   "target": "sewage_join1b",
+   "target": "drain4",
    "item": "item_liquid_sewage"
   },
   {
-   "source": "sewage_join1b",
-   "target": "drain1"
-  },
-  {
    "source": "copper_furnace9",
-   "target": "sewage_join2",
+   "target": "drain5",
    "item": "item_liquid_sewage"
   },
   {
    "source": "copper_furnace10",
-   "target": "sewage_join2",
+   "target": "drain6",
    "item": "item_liquid_sewage"
   },
   {
    "source": "copper_furnace11",
-   "target": "sewage_join2",
+   "target": "drain7",
    "item": "item_liquid_sewage"
-  },
-  {
-   "source": "sewage_join2",
-   "target": "sewage_join2b"
   },
   {
    "source": "copper_furnace12",
-   "target": "sewage_join2b",
+   "target": "drain8",
    "item": "item_liquid_sewage"
   },
   {
-   "source": "sewage_join2b",
-   "target": "drain2"
-  },
-  {
    "source": "copper_furnace13",
-   "target": "sewage_join3",
+   "target": "drain9",
    "item": "item_liquid_sewage"
   },
   {
    "source": "copper_furnace14",
-   "target": "sewage_join3",
+   "target": "drain10",
    "item": "item_liquid_sewage"
   },
   {
    "source": "copper_furnace15",
-   "target": "sewage_join3",
+   "target": "drain11",
    "item": "item_liquid_sewage"
-  },
-  {
-   "source": "sewage_join3",
-   "target": "sewage_join3b"
   },
   {
    "source": "copper_furnace16",
-   "target": "sewage_join3b",
+   "target": "drain12",
    "item": "item_liquid_sewage"
   },
   {
-   "source": "sewage_join3b",
-   "target": "drain3"
-  },
-  {
    "source": "crystal_pool1",
-   "target": "sewage_join4",
+   "target": "drain13",
    "item": "item_liquid_sewage"
   },
   {
    "source": "crystal_pool2",
-   "target": "sewage_join4",
+   "target": "drain14",
    "item": "item_liquid_sewage"
   },
   {
    "source": "crystal_pool3",
-   "target": "sewage_join4",
+   "target": "drain15",
    "item": "item_liquid_sewage"
-  },
-  {
-   "source": "sewage_join4",
-   "target": "drain4"
   }
  ],
  "zones": {
@@ -2794,16 +2802,21 @@
   "battery_packer2": "电池",
   "battery_packer3": "电池",
   "thermal_bank1": "电池",
-  "sewage_join1": "赤铜块",
   "drain1": "赤铜块",
-  "sewage_join1b": "赤铜块",
-  "sewage_join2": "赤铜块",
   "drain2": "赤铜块",
-  "sewage_join2b": "赤铜块",
-  "sewage_join3": "赤铜块",
   "drain3": "赤铜块",
-  "sewage_join3b": "赤铜块",
-  "sewage_join4": "壤晶",
-  "drain4": "壤晶"
+  "drain4": "赤铜块",
+  "drain5": "赤铜块",
+  "drain6": "赤铜块",
+  "drain7": "赤铜块",
+  "drain8": "赤铜块",
+  "drain9": "赤铜块",
+  "drain10": "赤铜块",
+  "drain11": "赤铜块",
+  "drain12": "赤铜块",
+  "drain13": "壤晶",
+  "drain14": "壤晶",
+  "drain15": "壤晶",
+  "thermal_bank2": "电池"
  }
 }

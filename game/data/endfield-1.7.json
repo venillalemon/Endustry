@@ -3,7 +3,6 @@
  "game": "Arknights: Endfield",
  "version": "1.7",
  "sources": {
-  "OoWJZZoO/endfield-recipes": "165138ebd0cfa35866cf6c99d82fa9f343bf5a18",
   "rmxlinux/EndfieldData": "3ac2c39c0b9ceafd6d8d656b34b0ba62b988195b"
  },
  "defaults": {
@@ -3319,6 +3318,22 @@
    }
   },
   {
+   "id": "item_port_liquid_cleaner_1",
+   "name": {
+    "zh": "废料处理机",
+    "en": "Waste Treatment Unit",
+    "ja": "無害化処理機"
+   },
+   "power_w": 50.0,
+   "kind": "utility",
+   "ports": {
+    "belt_in": 0,
+    "belt_out": 0,
+    "pipe_in": 1,
+    "pipe_out": 0
+   }
+  },
+  {
    "id": "item_port_liquid_purifier_1",
    "name": {
     "zh": "提纯机",
@@ -3534,7 +3549,7 @@
     "ja": "ガス散布機"
    },
    "power_w": 0.0,
-   "kind": "production",
+   "kind": "utility",
    "ports": {
     "belt_in": 0,
     "belt_out": 0,
@@ -3591,10 +3606,27 @@
    }
   },
   {
+   "id": "gas_pump_1",
+   "name": {
+    "zh": "气体收集泵",
+    "en": "Gas Extractor",
+    "ja": "ガス収集ポンプ"
+   },
+   "power_w": 0.0,
+   "kind": "extractor",
+   "ports": {
+    "belt_in": 0,
+    "belt_out": 0,
+    "pipe_in": 0,
+    "pipe_out": 1
+   }
+  },
+  {
    "id": "miner_1",
    "name": {
-    "zh": "矿机 miner_1",
-    "en": "Miner miner_1"
+    "zh": "便携源石矿机",
+    "en": "Portable Originium Rig",
+    "ja": "携帯式採鉱機"
    },
    "power_w": 0.0,
    "kind": "extractor",
@@ -3608,8 +3640,9 @@
   {
    "id": "miner_2",
    "name": {
-    "zh": "矿机 miner_2",
-    "en": "Miner miner_2"
+    "zh": "电驱矿机",
+    "en": "Electric Mining Rig",
+    "ja": "電動採鉱機"
    },
    "power_w": 5.0,
    "kind": "extractor",
@@ -3623,8 +3656,9 @@
   {
    "id": "miner_3",
    "name": {
-    "zh": "矿机 miner_3",
-    "en": "Miner miner_3"
+    "zh": "二型电驱矿机",
+    "en": "Electric Mining Rig Mk II",
+    "ja": "電動採鉱機Ⅱ"
    },
    "power_w": 10.0,
    "kind": "extractor",
@@ -3638,8 +3672,9 @@
   {
    "id": "miner_4",
    "name": {
-    "zh": "矿机 miner_4",
-    "en": "Miner miner_4"
+    "zh": "水驱矿机",
+    "en": "Hydro Mining Rig",
+    "ja": "水力採鉱機"
    },
    "power_w": 0.0,
    "kind": "extractor",
@@ -3653,8 +3688,9 @@
   {
    "id": "pump_1",
    "name": {
-    "zh": "水泵 pump_1",
-    "en": "Pump pump_1"
+    "zh": "水泵",
+    "en": "Fluid Pump",
+    "ja": "液体ポンプ"
    },
    "power_w": 10.0,
    "kind": "extractor",
@@ -3668,25 +3704,11 @@
   {
    "id": "pump_2",
    "name": {
-    "zh": "水泵 pump_2",
-    "en": "Pump pump_2"
+    "zh": "二型耐酸水泵",
+    "en": "Acid Resistant Pump Mk II",
+    "ja": "耐酸性液体ポンプⅡ"
    },
    "power_w": 20.0,
-   "kind": "extractor",
-   "ports": {
-    "belt_in": 0,
-    "belt_out": 0,
-    "pipe_in": 0,
-    "pipe_out": 1
-   }
-  },
-  {
-   "id": "gas_pump_1",
-   "name": {
-    "zh": "气体收集泵",
-    "en": "Gas Extractor"
-   },
-   "power_w": 0.0,
    "kind": "extractor",
    "ports": {
     "belt_in": 0,
@@ -9179,7 +9201,68 @@
    ],
    "outputs": [],
    "power_out_w": 0.0,
-   "tags": []
+   "tags": [],
+   "notes": "volume per round assumed 1 (not in table)"
+  },
+  {
+   "id": "liquid_cleaner_1_item_gas_copper_bright_turbid_1",
+   "machine": "item_port_liquid_cleaner_1",
+   "time_s": 2.0,
+   "inputs": [
+    {
+     "item": "item_gas_copper_bright_turbid",
+     "qty": 1.0
+    }
+   ],
+   "outputs": [],
+   "power_out_w": 0.0,
+   "tags": [],
+   "notes": "volume per round assumed 1 (not in table)"
+  },
+  {
+   "id": "liquid_cleaner_1_item_liquid_sewage_1",
+   "machine": "item_port_liquid_cleaner_1",
+   "time_s": 2.0,
+   "inputs": [
+    {
+     "item": "item_liquid_sewage",
+     "qty": 1.0
+    }
+   ],
+   "outputs": [],
+   "power_out_w": 0.0,
+   "tags": [],
+   "notes": "volume per round assumed 1 (not in table)"
+  },
+  {
+   "id": "liquid_cleaner_1_item_liquid_xiranite_lowpoly_1",
+   "machine": "item_port_liquid_cleaner_1",
+   "time_s": 2.0,
+   "inputs": [
+    {
+     "item": "item_liquid_xiranite_lowpoly",
+     "qty": 1.0
+    }
+   ],
+   "outputs": [],
+   "power_out_w": 0.0,
+   "tags": [],
+   "notes": "volume per round assumed 1 (not in table)"
+  },
+  {
+   "id": "liquid_cleaner_1_item_liquid_xiranite_poly_1",
+   "machine": "item_port_liquid_cleaner_1",
+   "time_s": 2.0,
+   "inputs": [
+    {
+     "item": "item_liquid_xiranite_poly",
+     "qty": 1.0
+    }
+   ],
+   "outputs": [],
+   "power_out_w": 0.0,
+   "tags": [],
+   "notes": "volume per round assumed 1 (not in table)"
   },
   {
    "id": "liquid_purifier_copper_enr_1",
@@ -12537,6 +12620,40 @@
    "notes": "stands on an ore node of that ore"
   },
   {
+   "id": "gas:gas_pump_1:item_gas_inert",
+   "machine": "gas_pump_1",
+   "time_s": 3.0,
+   "inputs": [],
+   "outputs": [
+    {
+     "item": "item_gas_inert",
+     "qty": 1.0
+    }
+   ],
+   "power_out_w": 0.0,
+   "tags": [
+    "extractor"
+   ],
+   "notes": "stands on a gas vent of that gas"
+  },
+  {
+   "id": "gas:gas_pump_1:item_gas_xiranite",
+   "machine": "gas_pump_1",
+   "time_s": 3.0,
+   "inputs": [],
+   "outputs": [
+    {
+     "item": "item_gas_xiranite",
+     "qty": 1.0
+    }
+   ],
+   "power_out_w": 0.0,
+   "tags": [
+    "extractor"
+   ],
+   "notes": "stands on a gas vent of that gas"
+  },
+  {
    "id": "pump:pump_1:item_liquid_water",
    "machine": "pump_1",
    "time_s": 1.0,
@@ -12824,40 +12941,6 @@
     "extractor"
    ],
    "notes": "volume per round assumed 1 (not in table); needs a matching source"
-  },
-  {
-   "id": "gas:gas_pump_1:item_gas_inert",
-   "machine": "gas_pump_1",
-   "time_s": 3.0,
-   "inputs": [],
-   "outputs": [
-    {
-     "item": "item_gas_inert",
-     "qty": 1.0
-    }
-   ],
-   "power_out_w": 0.0,
-   "tags": [
-    "extractor"
-   ],
-   "notes": "stands on a gas vent of that gas"
-  },
-  {
-   "id": "gas:gas_pump_1:item_gas_xiranite",
-   "machine": "gas_pump_1",
-   "time_s": 3.0,
-   "inputs": [],
-   "outputs": [
-    {
-     "item": "item_gas_xiranite",
-     "qty": 1.0
-    }
-   ],
-   "power_out_w": 0.0,
-   "tags": [
-    "extractor"
-   ],
-   "notes": "stands on a gas vent of that gas"
   }
  ]
 }

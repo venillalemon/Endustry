@@ -58,7 +58,7 @@
     {"id": "reclaim_ore", "type": "depot_out", "item": "item_copper_ore"},
     {"id": "reclaim_furnace", "type": "machine", "recipe": "furnance_copper_nugget_1"},
     {"id": "reclaim_nuggets", "type": "depot_in"},
-    {"id": "drain", "type": "machine", "recipe": "liquid_clean_gate_1_item_liquid_sewage_1"},
+    {"id": "drain", "type": "machine", "recipe": "liquid_cleaner_1_item_liquid_sewage_1"},
     {"id": "heavy_oven", "type": "machine", "recipe": "xiranite_oven_xiranite_enr_powder_1"},
     {"id": "acid", "type": "machine", "recipe": "pump:pump_2:item_liquid_acid"},
     {"id": "heavy_pool", "type": "machine", "recipe": "pool_liquid_xiranite_enr_1"},

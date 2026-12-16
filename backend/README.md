@@ -95,6 +95,20 @@ For a graph with a cycle, the solver first peels leaves from the undirected grap
 
 Otherwise the MILP takes the variables whose bounds meet as constants and the new upper bounds for the rest. Both objective directions reuse them. Every original edge still counts in the objective.
 
+### How often each case occurs
+
+The solver treats each connected component by itself, so the unit counted here is the connected component, not the line. Only the components in the last case go to the MILP; the rest of the same line does not.
+
+| Case | Components of player-made lines | Components of random lines |
+|---|---|---|
+| No cycle: computed directly | 80 (62.5%) | 362 (16.3%) |
+| Cycle, all bounds meet | 37 (28.9%) | 1459 (65.8%) |
+| Cycle, no open variable lowers another one | 0 | 118 (5.3%) |
+| Cycle, otherwise: MILP | 11 (8.6%) | 278 (12.5%) |
+| Total | 128 (from 19 lines) | 2217 (from 2000 lines) |
+
+Player-made lines are the `community_*` examples in `../game/examples`. Of the 80 components without a cycle, 57 come from two of the lines, and at least half of the 80 have at most 3 nodes. Random lines come from a generator that joins machines, splits and merges at random.
+
 ### More than one steady state
 
 The equations can have several solutions. Two situations cause it:

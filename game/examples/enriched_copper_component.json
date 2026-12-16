@@ -19,7 +19,7 @@
   {
    "id": "drain1",
    "type": "machine",
-   "recipe": "liquid_clean_gate_1_item_liquid_sewage_1"
+   "recipe": "liquid_cleaner_1_item_liquid_sewage_1"
   },
   {
    "id": "grinder1",
@@ -49,7 +49,7 @@
   {
    "id": "drain2",
    "type": "machine",
-   "recipe": "liquid_clean_gate_1_item_liquid_sewage_1"
+   "recipe": "liquid_cleaner_1_item_liquid_sewage_1"
   },
   {
    "id": "grinder2",
@@ -79,7 +79,7 @@
   {
    "id": "drain3",
    "type": "machine",
-   "recipe": "liquid_clean_gate_1_item_liquid_sewage_1"
+   "recipe": "liquid_cleaner_1_item_liquid_sewage_1"
   },
   {
    "id": "grinder3",
@@ -109,7 +109,7 @@
   {
    "id": "drain4",
    "type": "machine",
-   "recipe": "liquid_clean_gate_1_item_liquid_sewage_1"
+   "recipe": "liquid_cleaner_1_item_liquid_sewage_1"
   },
   {
    "id": "grinder4",
@@ -158,7 +158,7 @@
   {
    "id": "drain5",
    "type": "machine",
-   "recipe": "liquid_clean_gate_1_item_liquid_sewage_1"
+   "recipe": "liquid_cleaner_1_item_liquid_sewage_1"
   },
   {
    "id": "fitting",

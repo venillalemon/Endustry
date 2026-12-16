@@ -1,0 +1,29 @@
+{
+  "game": "endfield-1.7",
+  "source": {
+    "converted_from": "https://github.com/hsyhhssyy/IndustrialPlanner/blob/46b0491749740b232f9bc352a1990c6135a6c1b1/public/blueprints/v1.5-copper-block-separation-core-line.json",
+    "name": "基于赤铜块的分离芯生产线",
+    "author": "戦翼_栄光, in the comments of a video by 一一天然呆w (Bilibili)",
+    "link": "https://www.bilibili.com/video/BV1TDKw6BEpg",
+    "blueprint_code": "EF0170i1O0AU155oO0Ai"
+  },
+  "nodes": [
+    {"id": "take_copper_nugget_1", "type": "depot_out", "item": "item_copper_nugget"},
+    {"id": "take_copper_nugget_2", "type": "depot_out", "item": "item_copper_nugget"},
+    {"id": "take_xiranite_powder_1", "type": "depot_out", "item": "item_xiranite_powder"},
+    {"id": "shaper_1", "type": "machine", "recipe": "shaper_gas_copper_jar_1"},
+    {"id": "tools_asm_mc_1", "type": "machine", "recipe": "tools_proc_filter_core_2"},
+    {"id": "store_1", "type": "depot_in"},
+    {"id": "store_2", "type": "depot_in"},
+    {"id": "supply_gas_inert_1", "type": "machine", "recipe": "gas:gas_pump_1:item_gas_inert", "speed": 6.0}
+  ],
+  "links": [
+    {"source": "take_copper_nugget_1", "target": "shaper_1", "item": "item_copper_nugget"},
+    {"source": "take_copper_nugget_2", "target": "shaper_1", "item": "item_copper_nugget"},
+    {"source": "take_xiranite_powder_1", "target": "tools_asm_mc_1", "item": "item_xiranite_powder"},
+    {"source": "shaper_1", "target": "tools_asm_mc_1", "item": "item_copper_jar"},
+    {"source": "tools_asm_mc_1", "target": "store_1", "item": "item_filter_core"},
+    {"source": "tools_asm_mc_1", "target": "store_2", "item": "item_filter_core"},
+    {"source": "supply_gas_inert_1", "target": "shaper_1", "item": "item_gas_inert"}
+  ]
+}
